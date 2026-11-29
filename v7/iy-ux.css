@@ -17,3 +17,9 @@
 .ih.ux-c .iy-bar .r{ background:#FFE3DB; box-shadow:inset 0 0 0 1px rgba(181,55,29,.25); }
 .ih.ux-c .iy-kept .ux-cap{ margin-top:10px; }
 .ih.ux-c .iy-kept .ux-cap span{ color:#B5371D; }
+
+/* trial (owner, 29.11): a dark veil between the painting and the product, so the painting stays a backdrop and the eye goes to the UI.
+   The veil sits over the painted stage and under the scene (.in-sv is z-index 1). Strength in --veil. */
+.ih.ux-c .ux-vis .in-stage{ --veil:.45; }
+.ih.ux-c .ux-vis .in-stage::before{ content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(180deg, rgba(8,18,34,calc(var(--veil) * .85)), rgba(8,18,34,var(--veil))); }
