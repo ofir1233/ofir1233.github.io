@@ -54,6 +54,20 @@ html body .ux-c .ux-vis .in-stage{ position:relative; top:auto; height:auto; max
 .ux-c .ux-st.ship{ background:#DBEFE3; color:#226A45; }
 .ux-c .ux-st.prop{ background:#fff; color:var(--ux-lilac-ink); box-shadow:inset 0 0 0 1px rgba(122,62,152,.35); }
 
+/* before and after, side by side: the old way on paper, the chosen one ringed in blue */
+.ux-c .ux-ba{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ux-c .ux-ba > div{ padding:14px 16px 16px; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); }
+.ux-c .ux-ba .ux-a{ box-shadow:inset 0 0 0 1.5px var(--ux-blue); }
+.ux-c .ux-ba small{ display:block; font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.ux-c .ux-ba .ux-a small{ color:var(--ux-deep); }
+.ux-c .ux-ba ol{ margin:12px 0 0; padding:0 0 0 18px; font-size:14.5px; line-height:1.4; color:var(--ux-mute); }
+.ux-c .ux-ba ol li + li{ margin-top:6px; }
+.ux-c .ux-ba ol li::marker{ font:500 11px "Geist Mono", ui-monospace, monospace; color:var(--ux-soft); }
+.ux-c .ux-ba .ux-a ol{ list-style:none; padding:0; }
+.ux-c .ux-ba p{ margin:10px 0 0; font-size:14.5px; line-height:1.4; color:var(--ux-mute); }
+
+.ux-c .ux-ba .ux-x small{ color:var(--ux-soft); }
+
 /* numbered rows (what I'd measure, where it stands) */
 .ux-c .ux-km{ list-style:none; margin:24px 0 0; padding:0; counter-reset:k; }
 .ux-c .ux-km li{ counter-increment:k; display:grid; grid-template-columns:36px minmax(0, 1fr); gap:4px 12px; padding:16px 0; border-top:1px solid var(--ux-line); }
@@ -109,6 +123,7 @@ html body .ux-c .ux-vis .in-stage{ position:relative; top:auto; height:auto; max
   .ux-c .ux-flow li + li::after{ left:-7px; }
   .ux-c .ux-flow b{ font-size:13px; }
   .ux-c > .in-next, .ux-c > .aw-next{ margin-top:96px; }
+  .ux-c .ux-ba{ grid-template-columns:1fr; }
   .ux-c .ux-time li{ grid-template-columns:1fr; }
   .ux-c .ux-time time{ grid-row:auto; }
 }
