@@ -13,7 +13,7 @@
   const scenes = holders.map(h => { h.append(tpl.content.cloneNode(true)); return scene(h.querySelector('.in-stage'), +h.dataset.step); });
   addEventListener('resize', () => scenes.forEach(f => f.resize()));
   if ('IntersectionObserver' in window && !reduce) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); scenes[holders.indexOf(e.target)].play(); } }), { threshold: .45 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); scenes[holders.indexOf(e.target)].play(); } }), { rootMargin: '0px 0px -20% 0px', threshold: 0 });
     holders.forEach(h => io.observe(h));
   } else scenes.forEach(f => f.play());
 })();

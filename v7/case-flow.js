@@ -37,12 +37,13 @@
         sv.style.transform = `translate(${m.x + (w - RW * s) / 2 - 30 * s}px, ${m.t + (h - RH * s) / 2 - 40 * s}px) scale(${s})`; };
       const size = () => { frame(); fit(); };
       size(); sc.classList.add('on');
-      return { h, size, play() { const go = () => { sc.classList.add('go'); count(sc); }; if (calm()) go(); else setTimeout(go, 420); } };
+      return { h, size, play() { const go = () => { sc.classList.add('go'); count(sc); }; if (calm()) go(); else setTimeout(go, 200); } };
     });
     addEventListener('resize', () => scenes.forEach(s => s.size()));
     if (document.fonts) document.fonts.ready.then(() => scenes.forEach(s => s.size()));
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= (phone() ? .3 : .5)) { io.unobserve(e.target); scenes.find(s => s.h === e.target).play(); } }), { threshold: [.3, .5] });
+      /* a scene starts as soon as its top is a fifth of the screen into view, so the reader never meets an empty painting */
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); scenes.find(s => s.h === e.target).play(); } }), { rootMargin: '0px 0px -20% 0px', threshold: 0 });
       /* the cover is the first thing seen: it plays as the page opens */
       scenes.forEach(s => { if (s.h.classList.contains('ux-cover')) s.play(); else io.observe(s.h); });
     } else scenes.forEach(s => s.play());
