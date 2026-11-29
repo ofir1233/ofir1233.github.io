@@ -1,14 +1,8 @@
-/* v7 - Topics, the UX layer (owner, 29.11: "show UX knowledge", "the structure like his, content centred"; reference: a case study
-   in one centred column with a quiet opening, a fact strip, named chapters, a chapter list that follows the reader, and diagrams in
-   place of paragraphs).
-   2. Step 03's plot: the thirteen topics by calls and score, the Topics screen's own demo data (as in v7/topics-hf.js).
-   3. The chapter rail in the left margin: it comes in once the opening has gone, marks the chapter being read and fills a hairline
-      with how far the reader is through the case. Shown only where the margin has room for it. */
+/* v7 - Topics, step 03's plot (owner, 29.11): the thirteen topics by calls and score, the Topics screen's own demo data (as in
+   v7/topics-hf.js). The rest of the page's structure is v7/case-flow.js. */
 (() => {
   const page = document.querySelector('.in-page.tq-hf');
   if (!page) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* 2. calls against score */
   const T = [['Online Booking', 4412, 43], ['Trip Status', 3968, 63], ['E-ticket Delivery', 2451, 72], ['Itinerary Questions', 2377, 43],
     ['Changes & Cancellations', 2206, 34], ['Refunds & Credits', 1583, 36], ['Schedule Changes', 1329, 63], ['Seating & Extras', 1061, 49],
@@ -32,50 +26,6 @@
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.innerHTML = g;
   };
 
-  /* 3. the chapter rail */
-  const rail = page.querySelector('.ux-rail');
-  const links = rail ? [...rail.querySelectorAll('a')] : [];
-  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
-  const fill = rail && rail.querySelector('.ux-rail-p span');
-  const wide = () => innerWidth >= 1100;
-  const room = () => { const r = page.querySelector('.ux-hero').getBoundingClientRect(); return wide() && r.left >= 190; };
-  /* where the margin is too narrow for the rail, the chapter reads on from the case's name in the top bar, as a running head:
-     "Topics · 03 The decision". The old line lifts and fades (160ms), the new one rises (220ms, after 60ms), as on the other cases */
-  const runCh = document.querySelector('.tb-run .tb-ch');
-  const names = secs.map(s => { const n = s && s.querySelector('.in-n'); return n ? n.textContent.replace('·', '').replace(/\s+/g, ' ').trim() : ''; });
-  const setRun = txt => {
-    if (!runCh) return;
-    const old = runCh.querySelector('.tb-l:not(.out)');
-    if ((old ? old.textContent : '') === txt) return;
-    runCh.querySelectorAll('.tb-l.out').forEach(n => n.remove());
-    if (old) { if (reduce) old.remove(); else { old.classList.add('out'); setTimeout(() => old.remove(), 220); } }
-    if (!txt) return;
-    const nu = document.createElement('span'); nu.className = 'tb-l' + (reduce ? '' : ' pre'); nu.textContent = txt; runCh.append(nu);
-    if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => nu.classList.remove('pre')));
-  };
-  let raf = 0, cur = -2;
-  const spy = () => {
-    raf = 0; if (!rail) return;
-    const show = room(); rail.classList.toggle('fit', show);
-    const line = innerHeight * .52, first = secs[0].getBoundingClientRect().top, end = secs[secs.length - 1].getBoundingClientRect().bottom;
-    const inside = first < innerHeight * .8 && end > innerHeight * .3;
-    let i = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < line) i = k; });
-    if (i !== cur) { cur = i; links.forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); }
-    setRun(!show && inside ? names[i] : '');
-    if (!show) return;
-    rail.classList.toggle('in', inside);
-    const p = Math.min(1, Math.max(0, (line - first) / (end - first)));
-    if (fill) fill.style.transform = `scaleY(${p.toFixed(3)})`;
-  };
-  links.forEach((a, k) => a.addEventListener('click', e => {
-    e.preventDefault();
-    const r = secs[k].getBoundingClientRect();
-    scrollTo({ top: scrollY + r.top - innerHeight * .52 + 40, behavior: reduce ? 'auto' : 'smooth' });
-  }));
-
-  const all = () => { plot(); spy(); };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(all, 120); });
-  all();
-  addEventListener('load', all);
+  plot();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(plot, 120); });
 })();

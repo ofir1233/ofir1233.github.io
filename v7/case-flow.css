@@ -1,0 +1,106 @@
+/* v7 - the case page as one centred column (owner, 29.11: "the structure like his, content centred"; first on Topics, then every
+   case). Shared by every page whose <main> carries .ux-c; each case keeps only its own diagrams in its own file.
+   The page reads: a quiet opening with a fact strip and a cover scene, then chapters. A chapter is its number and what it does in the
+   process (01 · The problem), a title, its own painted scene across the column, then a short label on the left and the text on the
+   right. A rail of the chapters stands in the left margin and follows the reader (v7/case-flow.js).
+   Drawn on paper beside the painting, never on it: ink hairlines, Geist Mono for labels, Hear blue only for a choice the story
+   makes, coral only for a low score, lilac only for what the AI does. Corners modest. */
+
+.ux-c{ --ux-line:#d9d6d0; --ux-soft:#8a8f96; --ux-mute:#5f656d; --ux-ink:#171b20; --ux-blue:#139FFD; --ux-deep:#0B6FCF; --ux-coral:#FF6F52;
+  --ux-lilac:#F4E5F8; --ux-lilac-ink:#7A3E98; --ux-mono:500 11.5px/1.2 "Geist Mono", ui-monospace, monospace; }
+
+/* the column */
+html body .in-page.hf.ux-c{ display:block; padding-top:136px; }
+.ux-c > .ux-hero, .ux-c > .ux-vis, .ux-c > .ux-ch{ max-width:880px; margin-left:auto; margin-right:auto; }
+html body .in-page.hf.ux-c > .in-hero{ max-width:880px; padding-bottom:0; }
+html body .in-page.hf.ux-c .in-hero h1{ margin-top:18px; font-size:clamp(40px, 4.6vw, 62px); line-height:1.02; letter-spacing:-.035em; max-width:16ch; }
+html body .in-page.hf.ux-c .in-hero p.ux-lead{ margin-top:22px; font-size:20px; line-height:1.45; max-width:42ch; }
+
+/* the facts, as a strip */
+.ux-c .ux-meta{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px 24px; margin:40px 0 0; padding:18px 0 0; border-top:1px solid var(--ux-line); }
+.ux-c .ux-meta div{ min-width:0; }
+.ux-c .ux-meta dt{ font:500 11.5px/1 "Geist Mono", ui-monospace, monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--ux-soft); }
+.ux-c .ux-meta dd{ margin:7px 0 0; font-size:15px; line-height:1.3; color:var(--ux-ink); }
+.ux-c .ux-cover{ margin-top:48px; }
+
+/* a scene is the painted stage, drawn once per chapter at its own step */
+html body .ux-c .ux-vis .in-stage{ position:relative; top:auto; height:auto; max-height:none; aspect-ratio:11 / 8; }
+
+/* a chapter */
+.ux-c .ux-ch{ margin-top:128px; }
+.ux-c .in-n{ letter-spacing:.04em; text-transform:uppercase; font-size:12.5px; }
+.ux-c .ux-ch-h{ margin-bottom:28px; }
+.ux-c .ux-ch-h h2{ margin:12px 0 0; font-size:clamp(28px, 2.6vw, 36px); line-height:1.1; letter-spacing:-.025em; font-weight:600; text-wrap:balance; max-width:24ch; }
+.ux-c .ux-row{ display:grid; grid-template-columns:200px minmax(0, 1fr); column-gap:48px; margin-top:36px; }
+.ux-c .ux-ch-h + .ux-row{ margin-top:0; }
+.ux-c .ux-row h3{ margin:2px 0 0; font-size:17px; line-height:1.3; font-weight:600; letter-spacing:-.01em; color:var(--ux-ink); }
+.ux-c .ux-body > p{ margin:0; font-size:17px; line-height:1.6; color:var(--ux-mute); max-width:58ch; text-wrap:pretty; }
+.ux-c .ux-body > p + p{ margin-top:14px; }
+.ux-c .ux-body > p a{ color:inherit; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px; }
+.ux-c .ux-fig{ margin:28px 0 0; max-width:560px; }
+.ux-c .ux-cap{ display:block; margin-top:8px; font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+
+/* a short chain of cards with arrows between them (steps, clicks, questions) */
+.ux-c .ux-flow{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(var(--n, 3), minmax(0, 1fr)); gap:22px; }
+.ux-c .ux-flow li{ position:relative; display:flex; flex-direction:column; gap:6px; padding:12px 12px 13px; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); }
+.ux-c .ux-flow li + li::before{ content:""; position:absolute; left:-17px; top:50%; width:12px; height:1.5px; background:#a9a49c; }
+.ux-c .ux-flow li + li::after{ content:""; position:absolute; left:-9px; top:calc(50% - 3px); width:5px; height:5px; border-top:1.5px solid #a9a49c; border-right:1.5px solid #a9a49c; transform:rotate(45deg); }
+.ux-c .ux-flow small{ font:500 11px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.ux-c .ux-flow b{ font-size:14px; line-height:1.25; font-weight:500; color:var(--ux-ink); }
+.ux-c .ux-flow li.ai{ background:var(--ux-lilac); box-shadow:inset 0 0 0 1px rgba(122,62,152,.18); }
+.ux-c .ux-flow li.ai small{ color:var(--ux-lilac-ink); }
+/* a status chip on a card: in the product, or still a proposal */
+.ux-c .ux-st{ align-self:flex-start; margin-top:4px; padding:3px 7px; border-radius:999px; font:500 10.5px/1 "Geist Mono", ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; }
+.ux-c .ux-st.ship{ background:#DBEFE3; color:#226A45; }
+.ux-c .ux-st.prop{ background:#fff; color:var(--ux-lilac-ink); box-shadow:inset 0 0 0 1px rgba(122,62,152,.35); }
+
+/* numbered rows (what I'd measure, where it stands) */
+.ux-c .ux-km{ list-style:none; margin:24px 0 0; padding:0; counter-reset:k; }
+.ux-c .ux-km li{ counter-increment:k; display:grid; grid-template-columns:36px minmax(0, 1fr); gap:4px 12px; padding:16px 0; border-top:1px solid var(--ux-line); }
+.ux-c .ux-km li:last-child{ border-bottom:1px solid var(--ux-line); }
+.ux-c .ux-km li::before{ content:"0" counter(k); grid-row:1 / span 2; padding-top:4px; font:500 12px/1 "Geist Mono", ui-monospace, monospace; color:var(--ux-soft); }
+.ux-c .ux-km b{ font-size:17px; line-height:1.3; font-weight:600; color:var(--ux-ink); }
+.ux-c .ux-km span{ font-size:15.5px; line-height:1.45; color:var(--ux-mute); }
+
+.ux-c > .in-next, .ux-c > .aw-next{ margin-top:140px; }
+
+/* the chapter rail in the left margin, only where the margin has room (case-flow.js sets .fit) */
+.ux-c .ux-rail{ display:none; }
+.ux-c .ux-rail.fit{ position:fixed; z-index:5; left:clamp(28px, calc((100vw - 880px) / 2 - 220px), 200px); top:50%; translate:0 -50%;
+  display:flex; flex-direction:column; gap:2px; padding-left:14px; opacity:0; pointer-events:none; transition:opacity .4s ease; }
+.ux-c .ux-rail.fit.in{ opacity:1; pointer-events:auto; }
+.ux-c .ux-rail a{ display:flex; align-items:baseline; gap:8px; padding:5px 0; font-size:13px; line-height:1.2; color:var(--ux-soft); text-decoration:none; transition:color .25s ease; }
+.ux-c .ux-rail a i{ font:500 11px/1 "Geist Mono", ui-monospace, monospace; font-style:normal; letter-spacing:.04em; }
+.ux-c .ux-rail a:hover{ color:var(--ux-mute); }
+.ux-c .ux-rail a[aria-current]{ color:var(--ux-ink); font-weight:600; }
+.ux-c .ux-rail a:focus-visible{ outline:2px solid var(--ux-blue); outline-offset:2px; border-radius:3px; }
+.ux-c .ux-rail-p{ position:absolute; left:0; top:6px; bottom:6px; width:1.5px; border-radius:1px; background:var(--ux-line); overflow:hidden; }
+.ux-c .ux-rail-p span{ position:absolute; inset:0; background:var(--ux-ink); transform-origin:top; transform:scaleY(0); transition:transform .2s linear; }
+@media (prefers-reduced-motion:reduce){ .ux-c .ux-rail, .ux-c .ux-rail a, .ux-c .ux-rail-p span{ transition:none; } }
+
+@media (max-width:860px){
+  html body .in-page.hf.ux-c{ padding-top:104px; }
+  html body .in-page.hf.ux-c .in-hero h1{ font-size:40px; }
+  html body .in-page.hf.ux-c .in-hero p.ux-lead{ font-size:18px; }
+  .ux-c .ux-meta{ grid-template-columns:repeat(2, minmax(0, 1fr)); margin-top:28px; }
+  .ux-c .ux-cover{ margin-top:32px; }
+  html body .ux-c .ux-vis .in-stage{ aspect-ratio:4 / 5; }
+  .ux-c .ux-ch{ margin-top:88px; }
+  .ux-c .ux-ch-h{ margin-bottom:20px; }
+  .ux-c .ux-ch-h h2{ font-size:28px; }
+  .ux-c .ux-row{ display:block; margin-top:24px; }
+  .ux-c .ux-row h3{ margin:0 0 10px; }
+  .ux-c .ux-fig{ margin-top:18px; }
+  .ux-c .ux-flow{ gap:16px; }
+  .ux-c .ux-flow li{ padding:10px; }
+  .ux-c .ux-flow li + li::before{ left:-13px; width:10px; }
+  .ux-c .ux-flow li + li::after{ left:-7px; }
+  .ux-c .ux-flow b{ font-size:13px; }
+  .ux-c > .in-next, .ux-c > .aw-next{ margin-top:96px; }
+}
+/* on a narrow phone a chain of three cards stacks, each arrow pointing down to the next */
+@media (max-width:520px){
+  .ux-c .ux-flow{ grid-template-columns:1fr; gap:14px; }
+  .ux-c .ux-flow li + li::before{ left:24px; top:-12px; width:1.5px; height:10px; }
+  .ux-c .ux-flow li + li::after{ left:21.5px; top:-7px; transform:rotate(135deg); }
+}
