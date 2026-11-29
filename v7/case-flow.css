@@ -25,6 +25,12 @@ html body .in-page.hf.ux-c .in-hero p.ux-lead{ margin-top:22px; font-size:20px; 
 
 /* a scene is the painted stage, drawn once per chapter at its own step */
 html body .ux-c .ux-vis .in-stage{ position:relative; top:auto; height:auto; max-height:none; aspect-ratio:11 / 8; }
+/* a dark ink veil between the painting and the product (owner, 29.11: "the backgrounds pull too much attention"), so the painting
+   stays a backdrop and the windows lead. It sits over the painted stage and under the scene (.in-sv is z-index 1); a little deeper
+   at the foot, where the scenery is busiest */
+html body .ux-c .ux-vis .in-stage{ --veil:.45; }
+html body .ux-c .ux-vis .in-stage::before{ content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(180deg, rgba(8,18,34,calc(var(--veil) * .85)), rgba(8,18,34,var(--veil))); }
 
 /* a chapter */
 .ux-c .ux-ch{ margin-top:128px; }
