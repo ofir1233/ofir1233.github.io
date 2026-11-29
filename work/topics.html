@@ -41,6 +41,7 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/intro.css?v=3">
 <link rel="stylesheet" href="../v7/hf-story.css?v=11">
 <link rel="stylesheet" href="../v7/topics-hf.css?v=4">
+<link rel="stylesheet" href="../v7/topics-ux.css?v=1">
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
 <body>
@@ -59,7 +60,12 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <p class="in-tag">Topics</p>
     <h1>The whole center, on one screen</h1>
     <p>A dashboard for a contact center manager: see all 22,150 calls by topic, then open the topic with the most to gain in two steps.</p>
-    <p class="in-note">Only designer at Hear. My vision for the screen, built in Hear Design Lab. The numbers here are demo data.</p>
+    <dl class="ux-meta">
+      <div><dt>Role</dt><dd>Only designer at Hear</dd></div>
+      <div><dt>Built in</dt><dd>Hear Design Lab</dd></div>
+      <div><dt>Status</dt><dd>My vision for the screen</dd></div>
+      <div><dt>Data</dt><dd>Demo numbers</dd></div>
+    </dl>
   </header>
 
   <section class="in-sl" aria-label="Topics, four steps">
@@ -88,28 +94,62 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     </div>
 
     <ol class="in-steps">
-      <li class="in-st on">
-        <span class="in-n">01</span>
+      <li class="in-st on" id="problem">
+        <span class="in-n">01 · The problem</span>
         <h2>One place to see it all</h2>
         <p>The brief: give a contact center manager one place to see what’s happening, and an easy way to dig into what matters. What they had was a table of 22,150 calls, each scored by AI. A table hides the topics, and nothing in it tells you where to start.</p>
       </li>
-      <li class="in-st">
-        <span class="in-n">02</span>
+      <li class="in-st" id="exploration">
+        <span class="in-n">02 · Exploration</span>
         <h2>Why boxes</h2>
-        <p>I took the idea from Fin’s public Topics Explorer, which shows topics as boxes sized by volume. I tried four shapes on Hear’s data: a list, a flow, circles and boxes. I chose boxes: the whole center fits on one screen, and every box is a way in. Size is the number of calls. Shade is the score: darker is lower.</p>
+        <p>I took the idea from Fin’s public Topics Explorer, which shows topics as boxes sized by volume, and tried four shapes on Hear’s data. Boxes won: the whole center fits on one screen, and every box is a way in.</p>
+        <figure class="ux-fig ux-shapes" aria-label="Four shapes tried on Hear’s data: a list, a flow, circles and boxes. Boxes chosen.">
+          <div class="ux-sh"><svg viewBox="0 0 80 56" aria-hidden="true"><g class="ln"><path d="M6 9h68M6 20h68M6 31h68M6 42h68"/></g><g class="bk"><path d="M6 9h40M6 20h30M6 31h22M6 42h14"/></g></svg><span>List</span></div>
+          <div class="ux-sh"><svg viewBox="0 0 80 56" aria-hidden="true"><g class="ln"><path d="M8 12c26 0 30 10 64 4M8 12c26 0 30 18 64 22M8 30c26 0 30-10 64-14M8 30c26 0 30 14 64 16M8 44c26 0 34-8 64-10"/></g><g class="bk"><path d="M6 8v8M6 26v8M6 40v8M74 12v8M74 30v8M74 42v8"/></g></svg><span>Flow</span></div>
+          <div class="ux-sh"><svg viewBox="0 0 80 56" aria-hidden="true"><g class="ln"><circle cx="28" cy="28" r="18"/><circle cx="55" cy="21" r="11"/><circle cx="57" cy="40" r="8"/><circle cx="69" cy="33" r="4.5"/><circle cx="44" cy="46" r="5"/></g></svg><span>Circles</span></div>
+          <div class="ux-sh on"><svg viewBox="0 0 80 56" aria-hidden="true"><g class="fl"><rect x="4" y="4" width="32" height="27" rx="2" class="d"/><rect x="4" y="34" width="32" height="18" rx="2"/><rect x="39" y="4" width="21" height="22" rx="2"/><rect x="63" y="4" width="13" height="22" rx="2" class="d"/><rect x="39" y="29" width="17" height="23" rx="2" class="d"/><rect x="59" y="29" width="17" height="11" rx="2"/><rect x="59" y="43" width="17" height="9" rx="2" class="m"/></g></svg><span>Boxes <b>Chosen</b></span></div>
+        </figure>
       </li>
-      <li class="in-st">
-        <span class="in-n">03</span>
+      <li class="in-st" id="decision">
+        <span class="in-n">03 · The decision</span>
         <h2>The most to gain, not the lowest score</h2>
-        <p>My early version pointed to the lowest score: Changes &amp; Cancellations at 34. But Online Booking has twice the calls and a score of 43. Its weak spot is handle time, scored 9, and the likely cause is a long verification process. A shorter script is a small fix on the topic with the most calls, so I point there instead: effort against impact.</p>
+        <p>My early version pointed to the lowest score: Changes &amp; Cancellations at 34. But Online Booking has twice the calls and a score of 43. Its weak spot is handle time, scored 9, likely from a long verification process. A shorter script is a small fix on the topic with the most calls, so I point there instead.</p>
+        <figure class="ux-fig ux-plot" aria-label="The thirteen topics by calls and score. Changes and Cancellations has the lowest score, 34, on 2,206 calls. Online Booking scores 43 on 4,412 calls, the most calls of any topic."><svg class="ux-pl" aria-hidden="true"></svg><figcaption>13 topics · calls against score · <span>shaded: many calls, low score</span></figcaption></figure>
       </li>
-      <li class="in-st">
-        <span class="in-n">04</span>
+      <li class="in-st" id="interaction">
+        <span class="in-n">04 · The interaction</span>
         <h2>Ask AI explains why</h2>
-        <p>It takes two small steps to dig in. Hover a topic and its three scores open. Click one, and Ask AI explains it from the calls behind it. Here it gives three likely causes for the 5.9-minute handle time, one of them long verification steps, and a first fix to try: a shorter script that could cut about 40 seconds a call. How a score connects back to its calls is the next case: <a href="compliance.html">Compliance</a>.</p>
+        <p>It takes two small steps to dig in, and Ask AI answers from the calls behind the score. For the 5.9-minute handle time it gives three likely causes and a first fix: a shorter script that could cut about 40 seconds a call.</p>
+        <ol class="ux-fig ux-flow" aria-label="Two steps">
+          <li><small>Hover</small><b>3 scores open</b></li>
+          <li><small>Click</small><b>Handle time</b></li>
+          <li class="ai"><small>Ask AI</small><b>3 causes, 1 fix</b></li>
+        </ol>
       </li>
     </ol>
   </section>
+
+  <section class="ux-out" id="outcome" aria-labelledby="ux-out-h">
+    <div class="ux-out-h">
+      <span class="in-n">05 · Outcome</span>
+      <h2 id="ux-out-h">What I’d measure</h2>
+      <p>This is a vision on demo data, so there are no results yet. If it ships, three numbers tell whether it works.</p>
+    </div>
+    <ol class="ux-km">
+      <li><b>Time to the first topic opened</b><span>Does the manager know where to start?</span></li>
+      <li><b>Visits that reach Ask AI</b><span>Do the two steps feel small?</span></li>
+      <li><b>Handle time on Online Booking</b><span>After the shorter script: did the most to gain pay off?</span></li>
+    </ol>
+  </section>
+
+  <nav class="ux-rail" aria-label="Chapters">
+    <a href="#problem"><i>01</i>Problem</a>
+    <a href="#exploration"><i>02</i>Exploration</a>
+    <a href="#decision"><i>03</i>Decision</a>
+    <a href="#interaction"><i>04</i>Interaction</a>
+    <a href="#outcome"><i>05</i>Outcome</a>
+    <span class="ux-rail-p" aria-hidden="true"><span></span></span>
+  </nav>
 
   <div class="in-next">
     <a class="next" href="compliance.html" aria-label="Next case study: Compliance. Every AI score connects back to the calls behind it"><span class="next-t"><span class="label">Next case study</span><span class="next-name">Compliance</span><span class="next-line">Every AI score connects back to the calls behind it</span><span class="next-go">Read next</span></span><span class="next-thumb whole" aria-hidden="true"><img src="../img/v7s-es-grid.webp?v=1" width="2060" height="1327" alt="" loading="lazy" decoding="async"></span></a>
@@ -154,5 +194,6 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <script src="case.js?v=8"></script>
 <script src="../v7/foot.js?v=224" defer></script>
 <script src="../v7/topics-hf.js?v=6" defer></script>
+<script src="../v7/topics-ux.js?v=1" defer></script>
 </body>
 </html>

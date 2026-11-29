@@ -1,0 +1,100 @@
+/* v7 - Topics, the UX layer (v7/topics-ux.js; owner, 29.11). Drawn on paper, beside the painting, never on it: ink hairlines,
+   Geist Mono for labels, Hear blue only for the choice the story makes, coral only for the lowest score. Corners modest. */
+
+.tq-hf{ --ux-line:#d9d6d0; --ux-soft:#8a8f96; --ux-mute:#5f656d; --ux-ink:#171b20; --ux-blue:#139FFD; --ux-deep:#0B6FCF; --ux-coral:#FF6F52; }
+
+/* 1. the opening: headline, one sentence, and the facts as a strip, not a note */
+.tq-hf .ux-meta{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 24px; margin:28px 0 0; padding:18px 0 0; border-top:1px solid var(--ux-line); max-width:440px; }
+.tq-hf .ux-meta div{ min-width:0; }
+.tq-hf .ux-meta dt{ font:500 11.5px/1 "Geist Mono", ui-monospace, monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--ux-soft); }
+.tq-hf .ux-meta dd{ margin:7px 0 0; font-size:15px; line-height:1.3; color:var(--ux-ink); }
+@media (min-width:1100px){
+  /* the opening takes the first screen; its facts sit level with the stage's foot (min-height from topics-ux.js) */
+  html body .in-page.tq-hf > .in-hero{ display:flex; flex-direction:column; padding-bottom:0; box-sizing:border-box; }
+  html body .in-page.tq-hf > .in-hero .ux-meta{ margin-top:auto; }
+  html body .in-page.tq-hf > .in-hero > p:not(.in-tag){ margin-bottom:40px; }
+  html body .in-page.tq-hf .in-st:first-child{ padding-top:14vh; }
+}
+
+/* 2. a step's label says what the step does in the process, not only its number */
+.tq-hf .in-n{ letter-spacing:.04em; text-transform:uppercase; font-size:12.5px; }
+
+/* the diagrams under a step's text */
+.tq-hf .ux-fig{ margin:24px 0 0; max-width:440px; }
+
+/* step 02: the four shapes tried */
+.tq-hf .ux-shapes{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+.tq-hf .ux-sh{ display:flex; flex-direction:column; gap:8px; }
+.tq-hf .ux-sh svg{ display:block; width:100%; height:auto; aspect-ratio:80 / 56; padding:8px; box-sizing:border-box; border-radius:8px; box-shadow:inset 0 0 0 1px var(--ux-line); background:#fff; }
+.tq-hf .ux-sh .ln{ fill:none; stroke:#c4c0b9; stroke-width:1.5; stroke-linecap:round; }
+.tq-hf .ux-sh .bk{ fill:none; stroke:#8f8a82; stroke-width:3; stroke-linecap:round; }
+.tq-hf .ux-sh .fl rect{ fill:#DCEFFE; }
+.tq-hf .ux-sh .fl rect.d{ fill:#63BEFE; }
+.tq-hf .ux-sh .fl rect.m{ fill:#A9DAFE; }
+.tq-hf .ux-sh span{ font:500 11.5px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.tq-hf .ux-sh.on svg{ box-shadow:inset 0 0 0 1.5px var(--ux-blue); }
+.tq-hf .ux-sh.on span{ color:var(--ux-ink); }
+.tq-hf .ux-sh span b{ display:block; margin-top:3px; font-weight:500; color:var(--ux-deep); }
+
+/* step 03: calls against score */
+.tq-hf .ux-plot{ padding:0; }
+.tq-hf .ux-pl{ display:block; max-width:100%; height:auto; overflow:visible; font-family:"Geist Mono", ui-monospace, monospace; }
+.tq-hf .ux-pl .gr{ stroke:var(--ux-line); stroke-width:1; }
+.tq-hf .ux-pl .ax{ font-size:10.5px; fill:var(--ux-soft); }
+.tq-hf .ux-pl .zone{ fill:color-mix(in srgb, #DCEFFE 70%, transparent); }
+.tq-hf .ux-pl .zt{ font-size:10.5px; letter-spacing:.03em; fill:var(--ux-deep); }
+.tq-hf .ux-pl .pt{ fill:#fff; stroke:#8f8a82; stroke-width:1.5; }
+.tq-hf .ux-pl .pt.gain{ fill:var(--ux-blue); stroke:#fff; stroke-width:2; }
+.tq-hf .ux-pl .pt.low{ fill:var(--ux-coral); stroke:#fff; stroke-width:2; }
+.tq-hf .ux-pl .lb{ font-size:11px; font-weight:500; }
+.tq-hf .ux-pl .lb.gain{ fill:var(--ux-deep); }
+.tq-hf .ux-pl .lb.low{ fill:#B5371D; }
+.tq-hf .ux-plot figcaption{ margin-top:6px; font:500 11.5px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+
+/* step 04: the two steps, then the answer */
+.tq-hf .ux-flow{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px; counter-reset:f; }
+.tq-hf .ux-flow li{ position:relative; display:flex; flex-direction:column; gap:6px; padding:12px 12px 13px; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); }
+.tq-hf .ux-flow li + li::before{ content:""; position:absolute; left:-17px; top:50%; width:12px; height:1.5px; background:#a9a49c; }
+.tq-hf .ux-flow li + li::after{ content:""; position:absolute; left:-9px; top:calc(50% - 3px); width:5px; height:5px; border-top:1.5px solid #a9a49c; border-right:1.5px solid #a9a49c; transform:rotate(45deg); }
+.tq-hf .ux-flow small{ font:500 11px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.tq-hf .ux-flow b{ font-size:14px; line-height:1.25; font-weight:500; color:var(--ux-ink); }
+.tq-hf .ux-flow li.ai{ background:#F4E5F8; box-shadow:inset 0 0 0 1px rgba(122,62,152,.18); }
+.tq-hf .ux-flow li.ai small{ color:#7A3E98; }
+
+/* 5. the outcome: two columns, as the rest of the page */
+.tq-hf .ux-out{ display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 7fr); column-gap:clamp(28px, 3.4vw, 48px); margin-top:120px; }
+.tq-hf .ux-out-h h2{ margin:14px 0 0; font-size:clamp(24px, 2.1vw, 30px); line-height:1.14; letter-spacing:-.025em; font-weight:600; }
+.tq-hf .ux-out-h p{ margin:14px 0 0; font-size:17px; line-height:1.55; color:var(--ux-mute); max-width:36ch; }
+.tq-hf .ux-km{ list-style:none; margin:0; padding:0; counter-reset:k; align-self:start; }
+.tq-hf .ux-km li{ counter-increment:k; display:grid; grid-template-columns:40px minmax(0, 1fr) minmax(0, 1fr); gap:16px; align-items:baseline; padding:18px 0; border-bottom:1px solid var(--ux-line); }
+.tq-hf .ux-km li:first-child{ border-top:1px solid var(--ux-line); }
+.tq-hf .ux-km li::before{ content:"0" counter(k); font:500 12px/1 "Geist Mono", ui-monospace, monospace; color:var(--ux-soft); }
+.tq-hf .ux-km b{ font-size:17px; line-height:1.3; font-weight:600; color:var(--ux-ink); }
+.tq-hf .ux-km span{ font-size:15.5px; line-height:1.45; color:var(--ux-mute); }
+@media (max-width:860px){
+  .tq-hf .ux-out{ display:block; margin-top:72px; }
+  .tq-hf .ux-km{ margin-top:24px; }
+  .tq-hf .ux-km li{ grid-template-columns:32px minmax(0, 1fr); gap:4px 10px; padding:14px 0; }
+  .tq-hf .ux-km span{ grid-column:2; }
+  .tq-hf .ux-fig{ margin-top:18px; }
+  .tq-hf .ux-flow{ gap:16px; }
+  .tq-hf .ux-flow li{ padding:10px; }
+  .tq-hf .ux-flow li + li::before{ left:-13px; width:10px; }
+  .tq-hf .ux-flow li + li::after{ left:-7px; }
+  .tq-hf .ux-flow b{ font-size:13px; }
+}
+
+/* 3. the chapter rail in the left margin, only where the margin has room (topics-ux.js sets .fit) */
+.tq-hf .ux-rail{ display:none; }
+.tq-hf .ux-rail.fit{ position:fixed; z-index:5; left:clamp(28px, calc((100vw - 1160px) / 2 - 140px), 160px); top:50%; translate:0 -50%;
+  display:flex; flex-direction:column; gap:2px; padding-left:14px; opacity:0; pointer-events:none; transition:opacity .4s ease; }
+.tq-hf .ux-rail.fit.in{ opacity:1; pointer-events:auto; }
+.tq-hf .ux-rail a{ display:flex; align-items:baseline; gap:8px; padding:5px 0; font-size:13px; line-height:1.2; color:var(--ux-soft); text-decoration:none; transition:color .25s ease; }
+.tq-hf .ux-rail a i{ font:500 11px/1 "Geist Mono", ui-monospace, monospace; font-style:normal; letter-spacing:.04em; }
+.tq-hf .ux-rail a:hover{ color:var(--ux-mute); }
+.tq-hf .ux-rail a[aria-current]{ color:var(--ux-ink); font-weight:600; }
+.tq-hf .ux-rail a:focus-visible{ outline:2px solid var(--ux-blue); outline-offset:2px; border-radius:3px; }
+.tq-hf .ux-rail-p{ position:absolute; left:0; top:6px; bottom:6px; width:1.5px; border-radius:1px; background:var(--ux-line); overflow:hidden; }
+.tq-hf .ux-rail-p span{ position:absolute; inset:0; background:var(--ux-ink); transform-origin:top; transform:scaleY(0); transition:transform .2s linear; }
+@media (prefers-reduced-motion:reduce){ .tq-hf .ux-rail, .tq-hf .ux-rail a, .tq-hf .ux-rail-p span{ transition:none; } }
+.tq-hf .ux-plot figcaption span{ color:var(--ux-deep); }
