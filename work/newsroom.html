@@ -42,6 +42,8 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/wf-story.css?v=3">
 <link rel="stylesheet" href="../v7/hf-story.css?v=11">
 <link rel="stylesheet" href="../v7/news-hf.css?v=3">
+<link rel="stylesheet" href="../v7/case-flow.css?v=3">
+<link rel="stylesheet" href="../v7/nw-ux.css?v=1">
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
 <body>
@@ -55,18 +57,10 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
   <span class="progress" aria-hidden="true"></span>
 </header>
 
-<main id="main" class="in-page hf nw">
-  <header class="in-hero">
-    <p class="in-tag">Newsroom</p>
-    <h1>AI stories you can check against the calls</h1>
-    <p>Hear’s AI reads every call a contact center takes. I designed Newsroom, a concept for a feed of what it finds. It tells what changed as short stories, and each story shows what it is based on.</p>
-    <p class="in-note">Only designer at Hear. A concept, not part of Hear’s product. Built in Hear Design Lab, on demo data.</p>
-  </header>
-
-  <section class="in-sl" aria-label="Newsroom, five steps">
-    <div class="in-stw">
-      <div class="in-stage">
-        <div class="in-sv" id="in-sv" data-s="0" aria-hidden="true">
+<main id="main" class="in-page hf nw ux-c">
+  <template id="case-stage">
+    <div class="in-stage">
+        <div class="in-sv" data-s="0" aria-hidden="true">
           <div class="aw">
 
             <div class="aw-sc nw-s1">
@@ -167,45 +161,107 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 
           </div>
         </div>
-        <div class="in-meter" aria-label="Steps"></div>
       </div>
-    </div>
+  </template>
 
-    <ol class="in-steps">
-      <li class="in-st on">
-        <span class="in-n">01</span>
-        <h2>Four parts of Hear, one front page</h2>
-        <p>Four parts of Hear raise findings from calls: signals, agent evaluations, compliance checks and alerts. One signal here is Cancellation intent: calls where the customer says they want to cancel. Newsroom puts all four on one front page as short stories, with a tab for each source. Here, the last 7 days hold 31 stories.</p>
-      </li>
-      <li class="in-st">
-        <span class="in-n">02</span>
-        <h2>An AI headline can sound more certain than the data</h2>
-        <p>On 7 Sep 2026, I checked my design against Hear’s production code. I found a customer’s AI report whose chart drew a range with two exact percentages. Behind it, Hear stores a sentence comparing two periods, plus a yes or no for a drastic change. It stores no low or high for the range. The AI wrote them into the page.</p>
-      </li>
-      <li class="in-st">
-        <span class="in-n">03</span>
-        <h2>Every story shows what it is based on</h2>
-        <p>I gave the lead story four things: its source and time, a dated peak, a usual day drawn as a dashed line to measure the rise against, and one line on why the story is here, with its strength and a link to its calls. The card has no buttons. A click opens the story. Its counts (58, 17, 211) are an example of how a trend reads once its numbers are stored. Step 04 says why.</p>
-      </li>
-      <li class="in-st">
-        <span class="in-n">04</span>
-        <h2>Only as exact as the data</h2>
-        <p>I set aside one option: a number on every story. A trend has no threshold anyone set, and today Hear keeps its change only in words. So a trend story uses words too, over a window like “since Oct 11”. Alerts, compliance checks and evaluations name the real threshold someone set. The lead story’s 3.4 times, 58 and 17 are for when a trend’s numbers are stored. I wrote this rule into Newsroom’s code in July 2026, two months before the check in step 02.</p>
-      </li>
-      <li class="in-st">
-        <span class="in-n">05</span>
-        <h2>The month, played as a story</h2>
-        <p>Once a month the front page carries a recap. Here it is September, in three short slides. I made it start only when you press Play. It counts 38,214 calls, 9% more than August, marks the busiest day, Monday Sep 21, and names the biggest change: refund calls doubled for one week, from 963 to 2,014. It gives the dates and no cause.</p>
-      </li>
-    </ol>
+  <header class="in-hero ux-hero">
+    <p class="in-tag">Newsroom</p>
+    <h1>AI stories you can check against the calls</h1>
+    <p class="ux-lead">Hear’s AI reads every call a contact center takes. Newsroom tells what changed as short stories, and each story shows what it is based on.</p>
+    <dl class="ux-meta">
+      <div><dt>Role</dt><dd>Only designer at Hear</dd></div>
+      <div><dt>Status</dt><dd>A concept, not in the product</dd></div>
+      <div><dt>Built</dt><dd>With Claude Code, July 2026</dd></div>
+      <div><dt>Data</dt><dd>Demo numbers</dd></div>
+    </dl>
+  </header>
+  <div class="ux-vis ux-cover" data-step="0" aria-hidden="true"></div>
+
+  <section class="ux-ch" id="context" aria-labelledby="h-context">
+    <header class="ux-ch-h"><span class="in-n">01 · The context</span><h2 id="h-context">Four parts of Hear, one front page</h2></header>
+    <div class="ux-row"><h3>Four sources, one feed</h3><div class="ux-body">
+      <p>Four parts of Hear raise findings from calls: signals, agent evaluations, compliance checks and alerts. One signal here is Cancellation intent: calls where the customer says they want to cancel. Newsroom puts all four on one front page as short stories, with a tab for each source. Here, the last 7 days hold 31 stories.</p>
+      <div class="ux-fig nx-src" aria-label="Four sources feed one front page">
+        <ul><li>Signals</li><li>Agent evaluations</li><li>Compliance checks</li><li>Alerts</li></ul>
+        <i aria-hidden="true"></i>
+        <div class="nx-fp"><small>One front page</small><b>31 stories</b><span>Last 7 days, a tab for each source</span></div>
+      </div>
+    </div></div>
   </section>
 
-  <section class="aw-end" aria-labelledby="aw-end-h">
-    <h2 id="aw-end-h">Where it stands</h2>
-    <p>Not in the product: Newsroom is a concept, built in Hear Design Lab on demo data.</p>
-    <p>What I did: designed and built it with Claude Code in July 2026, ran it in Hebrew, right to left, and checked it against the production code in September.</p>
-    <p>Want the spec or the code behind this? <a href="mailto:ofirnona123@gmail.com?subject=Hi%20Ofir">Email me</a> or see <a href="../ofir-nona-cv.pdf" target="_blank" rel="noopener">my CV</a>.</p>
+  <section class="ux-ch" id="problem" aria-labelledby="h-problem">
+    <header class="ux-ch-h"><span class="in-n">02 · The problem</span><h2 id="h-problem">An AI headline can sound more certain than the data</h2></header>
+    <div class="ux-vis" data-step="1" aria-hidden="true"></div>
+    <div class="ux-row"><h3>Found in the production code</h3><div class="ux-body">
+      <p>On 7 Sep 2026, I checked my design against Hear’s production code. I found a customer’s AI report whose chart drew a range with two exact percentages. Behind it, Hear stores a sentence comparing two periods, plus a yes or no for a drastic change. It stores no low or high for the range. The AI wrote them into the page.</p>
+      <div class="ux-fig ux-ba nx-gap" aria-label="What Hear stores, against what the AI drew">
+        <div class="ux-b"><small>What Hear stores</small><ol><li>A sentence comparing two periods</li><li>Yes or no: a drastic change</li></ol></div>
+        <div class="ux-a"><small>What the AI drew</small><ol><li>A range with two exact percentages</li><li>A low and a high nobody stored</li></ol></div>
+      </div>
+    </div></div>
   </section>
+
+  <section class="ux-ch" id="decision" aria-labelledby="h-decision">
+    <header class="ux-ch-h"><span class="in-n">03 · The decision</span><h2 id="h-decision">Every story shows what it is based on</h2></header>
+    <div class="ux-vis" data-step="2" aria-hidden="true"></div>
+    <div class="ux-row"><h3>Four things on the lead story</h3><div class="ux-body">
+      <p>I gave the lead story four things: its source and time, a dated peak, a usual day drawn as a dashed line to measure the rise against, and one line on why the story is here, with its strength and a link to its calls. The card has no buttons. A click opens the story. Its counts (58, 17, 211) are an example of how a trend reads once its numbers are stored. Step 04 says why.</p>
+      <ol class="ux-km nx-four" aria-label="What the lead story shows">
+        <li><b>Source and time</b><span>Where the story came from, and when</span></li>
+        <li><b>A dated peak</b><span>The day it happened</span></li>
+        <li><b>A usual day</b><span>A dashed line to measure the rise against</span></li>
+        <li><b>Why it is here</b><span>Its strength, and a link to its calls</span></li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="ux-ch" id="rule" aria-labelledby="h-rule">
+    <header class="ux-ch-h"><span class="in-n">04 · The rule</span><h2 id="h-rule">Only as exact as the data</h2></header>
+    <div class="ux-vis" data-step="3" aria-hidden="true"></div>
+    <div class="ux-row"><h3>Set aside: a number on every story</h3><div class="ux-body">
+      <p>I set aside one option: a number on every story. A trend has no threshold anyone set, and today Hear keeps its change only in words. So a trend story uses words too, over a window like “since Oct 11”. Alerts, compliance checks and evaluations name the real threshold someone set. The lead story’s 3.4 times, 58 and 17 are for when a trend’s numbers are stored. I wrote this rule into Newsroom’s code in July 2026, two months before the check in step 02.</p>
+      <div class="ux-fig ux-ba nx-rule" aria-label="A trend speaks in words; an alert, a compliance check or an evaluation names its threshold">
+        <div class="ux-b"><small>A trend · no threshold set</small><p>Words, over a window: “since Oct 11”</p></div>
+        <div class="ux-b"><small>Alert · compliance · evaluation</small><p>The real threshold someone set</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="ux-ch" id="recap" aria-labelledby="h-recap">
+    <header class="ux-ch-h"><span class="in-n">05 · The interaction</span><h2 id="h-recap">The month, played as a story</h2></header>
+    <div class="ux-vis" data-step="4" aria-hidden="true"></div>
+    <div class="ux-row"><h3>It starts on Play</h3><div class="ux-body">
+      <p>Once a month the front page carries a recap. Here it is September, in three short slides. I made it start only when you press Play. It counts 38,214 calls, 9% more than August, marks the busiest day, Monday Sep 21, and names the biggest change: refund calls doubled for one week, from 963 to 2,014. It gives the dates and no cause.</p>
+      <ol class="ux-fig ux-flow" aria-label="September's recap, three slides">
+        <li><small>Slide 1 · calls</small><b>38,214, 9% more than August</b></li>
+        <li><small>Slide 2 · busiest day</small><b>Monday Sep 21</b></li>
+        <li><small>Slide 3 · biggest change</small><b>Refund calls 963 → 2,014, one week</b></li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="ux-ch" id="outcome" aria-labelledby="h-outcome">
+    <header class="ux-ch-h"><span class="in-n">06 · Outcome</span><h2 id="h-outcome">Where it stands</h2></header>
+    <div class="ux-row"><h3>Built, checked, a concept</h3><div class="ux-body">
+      <ol class="ux-fig ux-time" aria-label="What I did, in order">
+        <li class="ship"><time>Jul 2026</time><b>Designed and built with Claude Code</b><span>Run in Hebrew, right to left, too.</span></li>
+        <li class="ship"><time>Jul 2026</time><b>The rule in the code</b><span>A story is only as exact as the data behind it.</span></li>
+        <li class="ship"><time>7 Sep 2026</time><b>Checked against Hear’s production code</b><span>Where the AI report drew a range nobody stored.</span></li>
+        <li class="prop"><time>Today</time><b>A concept</b><span>Not part of Hear’s product. Built in Hear Design Lab, on demo data.</span></li>
+      </ol>
+      <p class="ux-ask">Want the spec or the code behind this? <a href="mailto:ofirnona123@gmail.com?subject=Hi%20Ofir">Email me</a> or see <a href="../ofir-nona-cv.pdf" target="_blank" rel="noopener">my CV</a>.</p>
+    </div></div>
+  </section>
+
+  <nav class="ux-rail" aria-label="Chapters">
+    <a href="#context"><i>01</i>Context</a>
+    <a href="#problem"><i>02</i>Problem</a>
+    <a href="#decision"><i>03</i>Decision</a>
+    <a href="#rule"><i>04</i>Rule</a>
+    <a href="#recap"><i>05</i>Interaction</a>
+    <a href="#outcome"><i>06</i>Outcome</a>
+    <span class="ux-rail-p" aria-hidden="true"><span></span></span>
+  </nav>
 
   <div class="aw-next">
     <a class="next" href="data.html" aria-label="Next case study: Data. Finding the few calls that matter among thousands"><span class="next-t"><span class="label">Next case study</span><span class="next-name">Data</span><span class="next-line">A dense call table that stays easy to slice</span><span class="next-go">Read next</span></span><span class="next-thumb whole" aria-hidden="true"><img src="../img/v7s-data-table.webp?v=6" width="2060" height="1327" alt="" loading="lazy" decoding="async"></span></a>
@@ -248,6 +304,6 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 </footer>
 <script src="case.js?v=8"></script>
 <script src="../v7/foot.js?v=224" defer></script>
-<script src="../v7/wf-story.js?v=9" defer></script>
+<script src="../v7/case-flow.js?v=1" defer></script>
 </body>
 </html>

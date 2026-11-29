@@ -127,3 +127,4 @@
 - 29.11 Compliance (work/compliance.html) now in the same centred column as Topics. Shared parts moved to v7/case-flow.css|js (column, fact strip, chapters, rail/running head, card chains, numbered rows, one painted scene per chapter for .aw-sc stories from <template id="case-stage">); Compliance's own diagrams in v7/es-ux.css|js; Topics loads case-flow too. Actions, Data, Newsroom and the Introduction still use wf-story.js unchanged.
 - 29.11 Workflows (work/actions.html) moved to the centred column (case-flow), its diagrams in v7/an-ux.css; the timeline is shared as .ux-time (Compliance uses it too).
 - 29.11 Data (work/data.html) moved to the centred column, its diagrams in v7/da-ux.css; before/after is shared as .ux-ba (Workflows uses it too).
+- 29.11 Newsroom (work/newsroom.html) moved to the centred column (case-flow); its diagrams in v7/nw-ux.css use the nx- prefix (news-hf.css already owns nw-src, nw-fp, nw-rule).
