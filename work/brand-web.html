@@ -17,7 +17,7 @@ addEventListener('hashchange',function(){setTimeout(strip,0);});
 addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){}});
 }catch(e){}})();</script>
 <title>Brand &amp; website · Ofir Nona</title>
-<meta name="description" content="A new brand for Hear, an AI platform that reads every customer call, built on one idea: the message lives inside the picture. A mark, nine colors, one typeface and a painted city, taken to the marketing site, a LinkedIn campaign, a station sign and a tote.">
+<meta name="description" content="A proposed brand for Hear, an AI platform that reads every customer call, built on one idea: the message lives inside the picture. A mark, ten colours, one typeface and a painted city, with guidelines, a method and the marketing site. A proposal.">
 <link rel="canonical" href="https://ofir1233.github.io/work/brand-web.html">
 <meta name="theme-color" content="#faf9f7">
 <meta property="og:type" content="article">
@@ -39,131 +39,11 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/font.css?v=3">
 <link rel="stylesheet" href="../v7/case.css?v=46">
 <link rel="stylesheet" href="../v7/case-r16.css?v=3">
-<link rel="stylesheet" href="../v7/cs2.css?v=6">
-<style>
-/* brand-web: page-only pieces on the cs2 page. A brand has no single screen, so the hero still is a board built in HTML from
-   the brand's own parts (one painting, the mark, the palette), and the applied work is one static grid labelled staging or mockup. */
-/* the hero board: one painting beside the mark and the palette */
-.c2 .bw-board{ display:grid; grid-template-columns:minmax(0, 1.62fr) minmax(0, 1fr); gap:12px; padding:12px; background:#fff; }
-.c2 .bw-tile{ position:relative; border-radius:10px; overflow:hidden; }
-.c2 .bw-tile > img{ width:100%; height:100%; object-fit:cover; }
-.c2 .bw-side{ display:grid; grid-template-rows:1fr 1fr; gap:12px; }
-.c2 .bw-mark{ display:grid; place-items:center; background:#faf9f7; }
-.c2 .bw-mark img{ width:min(56%, 230px); height:auto; }
-.c2 .bw-chips{ display:grid; grid-template-columns:2fr 2fr 2fr 3fr; gap:10px; align-content:center; padding:18px 18px 18px 52px; background:#faf9f7; }
-.c2 .bw-chips > div{ display:grid; gap:6px; }
-.c2 .bw-chips > div > span{ font:500 11.5px/1 var(--body); color:var(--mute); }
-.c2 .bw-chips p{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:5px; }
-.c2 .bw-chips i{ display:block; aspect-ratio:1 / 1.5; border-radius:6px; background:var(--c); box-shadow:inset 0 0 0 1px rgba(23,27,32,.08); }
-/* the system board: the palette by role, the logo, the type */
-.c2 .bw-sys{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:14px; margin-top:32px; }
-.c2 .bw-card{ border-radius:16px; background:var(--card); box-shadow:0 0 0 1px var(--line); }
-.c2 .bw-pal{ grid-column:1 / -1; display:grid; grid-template-columns:2fr 2fr 2fr 3fr; gap:clamp(14px, 2.2vw, 30px); padding:clamp(18px, 2.4vw, 28px); }
-.c2 .bw-g > span{ display:block; margin-bottom:12px; font:600 13px/1 var(--body); color:var(--mute); }
-.c2 .bw-g > div{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:8px; }
-.c2 .bw-c i{ display:block; aspect-ratio:1 / .9; border-radius:10px; background:var(--c); box-shadow:inset 0 0 0 1px rgba(23,27,32,.08); }
-.c2 .bw-c b{ display:block; margin-top:9px; font:600 13.5px/1.2 var(--body); }
-.c2 .bw-c code{ font:400 12px/1.5 "Geist Mono", ui-monospace, monospace; color:var(--mute); }
-.c2 .bw-logo{ display:grid; place-items:center; min-height:200px; }
-.c2 .bw-logo img{ width:min(60%, 220px); height:auto; }
-.c2 .bw-type{ display:grid; gap:16px; padding:clamp(20px, 2.6vw, 30px); }
-.c2 .bw-type p{ letter-spacing:-.02em; line-height:1.1; }
-.c2 .bw-type small{ display:block; margin-top:6px; font:400 13px/1.3 var(--body); letter-spacing:0; color:var(--mute); }
-.c2 .bw-type .w7{ font-weight:700; font-size:clamp(24px, 2.8vw, 36px); }
-.c2 .bw-type .w5{ font-weight:500; font-size:clamp(19px, 2vw, 25px); }
-.c2 .bw-type .w4{ font-weight:400; font-size:clamp(17px, 1.6vw, 20px); }
-.c2 .bw-rules{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:0 48px; margin-top:24px; }
-.c2 .bw-rules h3{ font:600 13px/1.3 var(--body); letter-spacing:.03em; color:var(--mute); margin-bottom:4px; }
-.c2 .bw-rules li{ padding:11px 0; border-top:1px solid var(--line); font:400 15.5px/1.5 var(--body); color:var(--ink2); }
-.c2 .bw-rules li b{ color:var(--ink); }
-/* step one of the stepper is a sentence, not a picture */
-.c2 .bw-idea{ display:grid; gap:18px; width:100%; max-width:560px; padding:clamp(22px, 3vw, 34px); border-radius:12px; background:#fff; box-shadow:0 18px 40px -22px rgba(11,79,138,.45); }
-.c2 .bw-idea dt{ font:600 12.5px/1.3 var(--body); letter-spacing:.03em; color:var(--mute); margin-bottom:5px; }
-.c2 .bw-idea dd{ font:400 16px/1.45 var(--body); color:var(--ink2); }
-.c2 .bw-idea dd.big{ font:600 clamp(20px, 2vw, 25px)/1.2 var(--body); letter-spacing:-.015em; color:var(--ink); }
-/* the key decision (round 2): the rejected and the approved newspaper page as one before/after the reader drags.
-   The two pages are the same 640px painting, so the slider is as large as the screen's height allows (about 1.15x) rather than
-   the full column, which would blur the very sharpness of the rejected print it exists to show. The rejected page is on the left,
-   and its words sit beside (desktop) or under (phone) the left half; the approved page's words sit on the right. Moved only by
-   the reader: drag anywhere on the picture, the arrow keys on the focused line, or the two buttons; no motion on its own. */
-.c2 .bw-ba{ display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); gap:clamp(20px, 2vw, 28px); align-items:center; margin-top:clamp(32px, 4vw, 48px); }
-.c2 .bw-side-t{ display:grid; gap:10px; align-content:center; justify-items:start; text-align:left; word-spacing:normal; }
-.c2 .bw-side-t em{ font:600 12.5px/1 var(--body); font-style:normal; letter-spacing:.03em; color:var(--mute); }
-.c2 .bw-side-t.r em{ color:var(--deep); }
-.c2 .bw-side-t h3{ font:600 clamp(19px, 1.7vw, 23px)/1.2 var(--body); letter-spacing:-.012em; }
-.c2 .bw-side-t.l h3{ color:var(--ink2); }
-.c2 .bw-side-t p{ font:400 16px/1.5 var(--body); color:var(--ink2); }
-.c2 .bw-side-t.l p{ color:var(--mute); }
-.c2 .bw-show{ display:inline-block; height:40px; margin-top:4px; padding:0 14px; line-height:40px; white-space:nowrap; word-spacing:normal; text-align:left; border:0; border-radius:99px; background:#fff; color:var(--ink); font:600 14px/1 var(--body); cursor:pointer;
-  box-shadow:inset 0 0 0 1px #cfd6de; transition:box-shadow .2s, background .2s; }
-.c2 .bw-show:hover{ box-shadow:inset 0 0 0 1.5px var(--ink); }
-.c2 .bw-show[aria-pressed="true"]{ background:var(--ink); color:#fff; box-shadow:none; }
-.c2 .bw-show:focus-visible, .c2 .bw-handle:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
-.c2 .bw-cmp{ --pos:50%; position:relative; width:min(680px, calc(100svh - 150px), 48vw); aspect-ratio:640 / 641; border-radius:16px; overflow:hidden; background:#e8eef4;
-  box-shadow:0 0 0 1px rgba(23,27,32,.08), 0 30px 60px -34px rgba(11,79,138,.5); touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none; }
-.c2 .bw-cmp img{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; -webkit-user-drag:none; }
-.c2 .bw-cmp .bw-no{ clip-path:inset(0 calc(100% - var(--pos)) 0 0); }
-.c2 .bw-cmp.is-ease .bw-no{ transition:clip-path .32s cubic-bezier(.3,.7,.3,1); }
-.c2 .bw-cmp.is-ease .bw-line, .c2 .bw-cmp.is-ease .bw-handle{ transition:left .32s cubic-bezier(.3,.7,.3,1); }
-.c2 .bw-tagl, .c2 .bw-tagr{ position:absolute; top:14px; z-index:2; padding:6px 11px 7px; border-radius:99px; font:600 13px/1 var(--body); pointer-events:none; transition:opacity .2s; }
-.c2 .bw-tagl{ left:14px; background:rgba(255,255,255,.94); color:var(--ink2); box-shadow:0 1px 2px rgba(23,40,70,.12); }
-.c2 .bw-tagr{ right:14px; background:var(--deep); color:#fff; }
-.c2 .bw-cmp.no-l .bw-tagl, .c2 .bw-cmp.no-r .bw-tagr{ opacity:0; }
-.c2 .bw-line{ position:absolute; top:0; bottom:0; left:var(--pos); z-index:3; width:0; }
-.c2 .bw-line::before{ content:""; position:absolute; top:0; bottom:0; left:-1.5px; width:3px; background:#fff; box-shadow:0 0 0 1px rgba(23,27,32,.12), 0 0 14px rgba(10,20,30,.25); }
-.c2 .bw-handle{ position:absolute; z-index:4; top:50%; left:clamp(26px, var(--pos), calc(100% - 26px)); width:52px; height:52px; margin:-26px 0 0 -26px; display:grid; place-items:center; border-radius:50%; background:#fff; color:var(--ink); cursor:ew-resize;
-  box-shadow:0 0 0 1px rgba(23,27,32,.1), 0 8px 20px -6px rgba(10,20,30,.4); }
-.c2 .bw-handle svg{ width:26px; height:26px; }
-.c2 .bw-why{ max-width:64ch; margin:clamp(32px, 4vw, 48px) auto 0; text-align:center; font:400 clamp(18px, 1.5vw, 20px)/1.55 var(--body); color:var(--ink); text-wrap:pretty; }
-.c2 .bw-why b{ color:var(--deep); }
-@media (prefers-reduced-motion: reduce){ .c2 .bw-cmp.is-ease .bw-no, .c2 .bw-cmp.is-ease .bw-line, .c2 .bw-cmp.is-ease .bw-handle{ transition:none; } }
-/* applied: one static grid, each piece labelled with where it stands */
-.c2 .bw-apps{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px 16px; margin-top:32px; }
-.c2 .bw-th{ position:relative; aspect-ratio:16 / 10; border-radius:14px; overflow:hidden; background:#eef3f8; box-shadow:0 0 0 1px rgba(23,27,32,.08); }
-.c2 .bw-th img{ width:100%; height:100%; object-fit:cover; object-position:var(--o, 50% 50%); }
-.c2 .bw-tag{ position:absolute; left:10px; top:10px; padding:5px 10px 6px; border-radius:99px; background:#fff; font:600 12.5px/1 var(--body); color:var(--ink); box-shadow:0 1px 2px rgba(23,40,70,.12), 0 6px 14px -8px rgba(23,40,70,.4); }
-.c2 .bw-tag::before{ content:""; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#9aa1a8; vertical-align:1px; }
-.c2 .bw-tag.st::before{ background:var(--blue); }
-.c2 .bw-apps figcaption{ margin-top:12px; font:400 15px/1.5 var(--body); color:var(--ink2); }
-.c2 .bw-apps figcaption b{ color:var(--ink); }
-.c2 .bw-go{ margin-top:28px; }
-@media (max-width: 900px){
-  .c2 .bw-board{ grid-template-columns:1fr; }
-  .c2 .bw-side{ grid-template-rows:none; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); min-height:120px; }
-  .c2 .bw-sys{ grid-template-columns:1fr; }
-  .c2 .bw-pal{ grid-template-columns:1fr 1fr; row-gap:22px; }
-  .c2 .bw-rules{ grid-template-columns:1fr; }
-  .c2 .bw-rules > div + div{ margin-top:20px; }
-  .c2 .bw-apps{ grid-template-columns:1fr 1fr; }
-}
-@media (max-width: 1100px){
-  /* the slider takes the column; the two sides' words sit under it, each under its own half */
-  .c2 .bw-ba{ max-width:640px; margin-inline:auto; grid-template-columns:1fr 1fr; gap:18px 16px; align-items:start; }
-  .c2 .bw-cmp{ grid-column:1 / -1; grid-row:1; width:100%; }
-}
-@media (max-width: 560px){
-  .c2 .bw-board{ padding:8px; gap:8px; }
-  .c2 .bw-side{ grid-template-columns:1fr; gap:8px; }
-  .c2 .bw-mark{ min-height:96px; }
-  .c2 .bw-mark img{ width:150px; }
-  .c2 .bw-chips{ padding:16px 14px 16px 46px; }
-  .c2 .bw-pal{ column-gap:14px; }
-  .c2 .bw-g > div{ gap:6px; }
-  .c2 .bw-c b{ font-size:12.5px; }
-  .c2 .bw-c code{ font-size:10.5px; }
-  .c2 .bw-logo{ min-height:110px; }
-  .c2 .bw-logo img{ width:170px; }
-  .c2 .bw-side-t h3{ font-size:17px; }
-  .c2 .bw-side-t p{ font-size:14.5px; }
-  .c2 .bw-show{ padding:0 14px; font-size:14px; }
-  .c2 .bw-x{ display:none; }
-  .c2 .bw-tagl, .c2 .bw-tagr{ top:10px; padding:5px 9px 6px; font-size:12px; }
-  .c2 .bw-tagl{ left:10px; } .c2 .bw-tagr{ right:10px; }
-  .c2 .bw-handle{ left:clamp(23px, var(--pos), calc(100% - 23px)); width:46px; height:46px; margin:-23px 0 0 -23px; }
-  .c2 .bw-apps{ gap:22px 12px; }
-  .c2 .bw-apps figcaption{ font-size:14px; }
-}
-</style>
+<link rel="stylesheet" href="../v7/intro.css?v=3">
+<link rel="stylesheet" href="../v7/hf-story.css?v=11">
+<link rel="stylesheet" href="../v7/case-flow.css?v=5">
+<link rel="stylesheet" href="../v7/bw-ux.css?v=3">
+
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
 <body>
@@ -177,165 +57,284 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
   <span class="progress" aria-hidden="true"></span>
 </header>
 
-<main id="main" class="c2">
-  <header class="c2-hero">
-    <div class="c2-w">
-      <p class="c2-kick">Case study · <b>Brand &amp; website</b></p>
-      <h1>Hear's new brand puts the message inside the picture</h1>
-      <p class="c2-ctx">Hear is an AI platform that reads every call a company's contact center takes. I gave it a new identity on one idea: the line is part of the painted scene, never a caption on top.</p>
-      <dl class="c2-sum">
-        <div><dt>For</dt><dd>Strangers meeting Hear for the first time: in the feed, on the site, on a station wall.</dd></div>
-        <div><dt>The problem</dt><dd>One brand for screens and print, where a single picture tells a stranger what Hear does.</dd></div>
-        <div><dt>What I did</dt><dd>The mark, nine colors, one typeface and a painted city. I designed and built the site.</dd></div>
-        <div><dt>Where it stands</dt><dd>The site is on staging, before release. The campaign, the sign and the tote are mockups.</dd></div>
-      </dl>
-      <figure class="c2-fig">
-        <div class="c2-shot"><div class="bw-board">
-          <div class="bw-tile"><img src="../img/cw-plane.webp" width="1200" height="628" alt="Painting of a woman on a terrace looking at the city. A plane has written 100% coverage in the sky." fetchpriority="high" decoding="async"><span class="c2-pin" style="--x:94%;--y:27%" aria-hidden="true">1</span></div>
-          <div class="bw-side">
-            <div class="bw-tile bw-mark"><img src="../hear-v7/hear-logo.svg" width="126" height="34" alt="The Hear logo: the mark and the name, dark on a light ground" decoding="async"><span class="c2-pin" style="--x:30px;--y:30px" aria-hidden="true">2</span></div>
-            <div class="bw-tile bw-chips" role="img" aria-label="The nine brand colors: Paper, Sky, Glass Gray, Ink, Hear Blue, Deep Blue, Coral, Green and Lilac"><div><p><i style="--c:#faf9f7;box-shadow:inset 0 0 0 1px rgba(23,27,32,.14)"></i><i style="--c:#CFE4F6"></i></p></div><div><p><i style="--c:#CBD3DA"></i><i style="--c:#181818"></i></p></div><div><p><i style="--c:#139FFD"></i><i style="--c:#0B6FCF"></i></p></div><div><p><i style="--c:#FF6F52"></i><i style="--c:#4BA373"></i><i style="--c:#D59BE0"></i></p></div><span class="c2-pin" style="--x:30px;--y:30px" aria-hidden="true">3</span></div>
-          </div>
-        </div></div>
-        <figcaption><ol class="c2-key">
-          <li><i aria-hidden="true">1</i><span><b>The message lives inside the picture.</b> A plane writes the claim, 100% coverage, across the sky.</span></li>
-          <li><i aria-hidden="true">2</i><span><b>One mark,</b> dark on paper, on the site, the posts and the tote.</span></li>
-          <li><i aria-hidden="true">3</i><span><b>Nine colors,</b> shared by the screens and the paintings.</span></li>
-        </ol></figcaption>
-      </figure>
-    </div>
+<main id="main" class="in-page hf ux-c bw">
+  <header class="in-hero ux-hero">
+    <p class="in-tag">Brand &amp; website</p>
+    <h1>Hear’s new brand puts the message inside the picture</h1>
+    <p class="ux-lead">Hear is an AI platform that reads every call a contact center takes. I proposed a new identity on one idea: the world in the picture writes the message, and never a caption on top.</p>
+    <dl class="ux-meta m3">
+      <div><dt>Role</dt><dd>My own proposal<br>Strategy, identity, site, campaign</dd></div>
+      <div><dt>Made</dt><dd>Paintings directed by me<br>Site designed and built by me</dd></div>
+      <div><dt>Status</dt><dd>A proposal, not adopted yet<br>Site on staging</dd></div>
+    </dl>
   </header>
+  <figure class="ux-vis ux-cover bw-cover"><img src="../img/cw-balloons.webp" width="1200" height="628" alt="Painting of a promenade. A small cart with two balloons carries a sign, 2%. Beside it a cart is lifted off the ground by a huge bunch of balloons with foil numbers, 100%." fetchpriority="high" decoding="async"></figure>
+  <p class="ux-cvcap">The brand in one picture: a sample hears 2% of calls (a figure not yet verified), Hear hears 100%, and the numbers are the only words.</p>
 
-  <section class="c2-sec" id="idea" data-ch="The idea">
-    <div class="c2-w">
-      <p class="c2-n">The idea</p>
-      <h2>Hear hears every call, not a sample, and the painting shows it</h2>
-      <p class="c2-lede">Hear's case in one line: "A sample hears 2%. Hear hears 100%." Checking a sample of calls means hearing only a small share of them; Hear's AI reads all of them. The post for that line doesn't caption the claim. It paints it.</p>
-      <figure class="c2-fig">
-        <div class="c2-shot"><img src="../img/cw-balloons.webp" width="1200" height="628" alt="Painting of a promenade. A small cart with two balloons carries a sign, 2%. Beside it a cart is lifted off the ground by a huge bunch of balloons with foil numbers, 100%. People watch from the front." loading="lazy" decoding="async">
-          <span class="c2-pin" style="--x:30.4%;--y:73%" aria-hidden="true">1</span><span class="c2-pin" style="--x:54%;--y:30%" aria-hidden="true">2</span><span class="c2-pin" style="--x:9%;--y:88%" aria-hidden="true">3</span></div>
-        <figcaption><ol class="c2-key">
-          <li><i aria-hidden="true">1</i><span><b>2%:</b> a cart with two balloons, the share a sample hears.</span></li>
-          <li><i aria-hidden="true">2</i><span><b>100%:</b> a cart lifted off the ground by a hundred. The numbers are the only words.</span></li>
-          <li><i aria-hidden="true">3</i><span><b>Seen from the crowd, at eye level.</b> A rule for every painting: we look from a spot inside the scene, here among the people watching.</span></li>
-        </ol></figcaption>
-      </figure>
-    </div>
+  <section class="ux-ch" id="brief" aria-labelledby="h-brief">
+    <header class="ux-ch-h"><span class="in-n">01 · The brief</span><h2 id="h-brief">A stuck market talks technology. Hear should talk about people.</h2></header>
+    <div class="ux-row"><h3>Where Hear stood</h3><div class="ux-body">
+      <p>Contact centers have long checked <b>a sample of calls</b>. Hear’s case is simple to say: <b>it hears every call</b>, and tells a team <b>what customers actually said</b>.</p>
+      <p>The brand’s job: <b>a stranger understands what Hear does from one picture</b>, and leaves feeling the market can move.</p>
+    </div></div>
+    <div class="ux-row"><h3>The shift I’m proposing</h3><div class="ux-body">
+      <table class="ux-fig bw-ft">
+        <thead><tr><th scope="col">From</th><th scope="col">To</th></tr></thead>
+        <tbody>
+          <tr><td>Another AI analytics tool</td><td>The company that hears every customer</td></tr>
+          <tr><td>Scores and dashboards</td><td>What your customers actually said</td></tr>
+          <tr><td>A sample of calls</td><td>Every call</td></tr>
+          <tr><td>Grey enterprise software</td><td>A bright city on a good day</td></tr>
+        </tbody>
+      </table>
+    </div></div>
   </section>
 
-  <section class="c2-sec" id="system" data-ch="The system">
-    <div class="c2-w">
-      <p class="c2-n">The system</p>
-      <h2>One family of colors and one typeface make a screen and a painting look related</h2>
-      <p class="c2-lede">The same values run through the product and the site. In the paintings the colors are oil paint, not fixed values, but they are the same family: a blue sky, coral, lilac and green.</p>
-      <div class="bw-sys">
-        <div class="bw-card bw-pal" role="img" aria-label="The nine colors in four roles. Ground: Paper and Sky. Structure: Glass Gray and Ink. Voice: Hear Blue and Deep Blue. Meaning: Coral, Green and Lilac."><div class="bw-g"><span>Ground</span><div><div class="bw-c" style="--c:#faf9f7"><i></i><b>Paper</b><code>#faf9f7</code></div><div class="bw-c" style="--c:#CFE4F6"><i></i><b>Sky</b><code>#CFE4F6</code></div></div></div><div class="bw-g"><span>Structure</span><div><div class="bw-c" style="--c:#CBD3DA"><i></i><b>Glass Gray</b><code>#CBD3DA</code></div><div class="bw-c" style="--c:#181818"><i></i><b>Ink</b><code>#181818</code></div></div></div><div class="bw-g"><span>Voice</span><div><div class="bw-c" style="--c:#139FFD"><i></i><b>Hear Blue</b><code>#139FFD</code></div><div class="bw-c" style="--c:#0B6FCF"><i></i><b>Deep Blue</b><code>#0B6FCF</code></div></div></div><div class="bw-g"><span>Meaning</span><div><div class="bw-c" style="--c:#FF6F52"><i></i><b>Coral</b><code>#FF6F52</code></div><div class="bw-c" style="--c:#4BA373"><i></i><b>Green</b><code>#4BA373</code></div><div class="bw-c" style="--c:#D59BE0"><i></i><b>Lilac</b><code>#D59BE0</code></div></div></div></div>
-        <div class="bw-card bw-logo"><img src="../hear-v7/hear-logo.svg" width="126" height="34" alt="The Hear logo: the mark and the name, dark on a light ground" loading="lazy" decoding="async"></div>
-        <div class="bw-card bw-type">
-          <p class="w7">What your customers actually said.<small>Bold 700 · headlines inside paintings and ads</small></p>
-          <p class="w5">Every conversation. Not a sample.<small>Medium 500 · small headings and buttons</small></p>
-          <p class="w4">Run your contact center on what customers actually say.<small>Regular 400 · the site's large headlines and running text</small></p>
-        </div>
+  <section class="ux-ch" id="workshop" aria-labelledby="h-workshop">
+    <header class="ux-ch-h"><span class="in-n">02 · The workshop</span><h2 id="h-workshop">Four exercises to agree on who Hear is</h2></header>
+    <div class="ux-row"><h3>As I’d run it <span class="bw-prop">Proposed</span></h3><div class="ux-body">
+      <p>The whole brand is <b>my proposal</b>, so this is the half-day workshop I’d run with Hear’s founders, sales and product to agree on it before anything is painted. Each exercise ends in <b>one decision on the wall</b>.</p>
+      <ol class="ux-fig bw-ag">
+        <li><i>01</i><b>Is / is not</b><span>Sort words onto two walls.</span></li>
+        <li><i>02</i><b>From / to</b><span>How Hear is seen today, and how it should be.</span></li>
+        <li><i>03</i><b>Personality sliders</b><span>Place Hear on five scales.</span></li>
+        <li><i>04</i><b>The one-sentence test</b><span>What does a stranger understand?</span></li>
+      </ol>
+    </div></div>
+    <div class="ux-row"><h3>My starting answers, for the room to test</h3><div class="ux-body">
+      <p>The positions are mine, taken from the brand’s voice rules; the workshop is where the team would move them.</p>
+      <div class="ux-fig bw-isnot">
+        <div><small>Hear is</small><ul><li>Celebrating</li><li>Witty</li><li>Optimistic</li><li>About customers</li><li>Grown-up</li></ul></div>
+        <div class="n"><small>Hear is not</small><ul><li>Technical</li><li>Live, in the call</li><li>A dashboard</li><li>Childish</li><li>Numbers it can’t prove</li></ul></div>
       </div>
-      <div class="bw-rules">
-        <div><h3>Color</h3><ul>
-          <li><b>One accent per screen.</b> A page is not improved by more colors and tags.</li>
-          <li><b>Coral is a signature,</b> used sparingly, never as a background.</li>
-          <li><b>A painted sky</b> before a flat fill of brand color.</li>
-        </ul></div>
-        <div><h3>Type: one typeface, Byrd</h3><ul>
-          <li><b>Sentence case.</b> No headline is set in capitals.</li>
-          <li><b>Our typeface inside the picture.</b> The object never picks the font, and the writing is large.</li>
-          <li><b>Tight headlines;</b> running text keeps normal spacing.</li>
-        </ul></div>
+      <div class="ux-fig bw-sl" aria-label="Hear on five scales">
+        <p><span>Formal</span><i style="--v:72"></i><span>Playful</span></p>
+        <p><span>Technical</span><i style="--v:85"></i><span>Human</span></p>
+        <p><span>Quiet</span><i style="--v:70"></i><span>Celebrating</span></p>
+        <p><span>Cautious</span><i style="--v:78"></i><span>Optimistic</span></p>
+        <p><span>Childlike</span><i style="--v:80"></i><span>Grown-up</span></p>
       </div>
+    </div></div>
+  </section>
+
+  <section class="ux-ch" id="platform" aria-labelledby="h-platform">
+    <header class="ux-ch-h"><span class="in-n">03 · The platform</span><h2 id="h-platform">One promise, said many ways</h2></header>
+    <div class="ux-row"><h3>The core</h3><div class="ux-body">
+      <dl class="ux-fig bw-pf">
+        <div class="k"><dt>Promise</dt><dd>We hear every call.</dd></div>
+        <div><dt>Position</dt><dd>The optimistic answer to a stuck market.</dd></div>
+        <div><dt>Personality</dt><dd>Celebrating, witty, optimistic.</dd></div>
+        <div><dt>We talk about</dt><dd>What customers said, never the technology.</dd></div>
+      </dl>
+    </div></div>
+    <div class="ux-row"><h3>Voice rules</h3><div class="ux-body">
+      <ul class="ux-fig bw-vr">
+        <li><b>Short sentences.</b> The energy comes from a short line and a real number, not from adjectives.</li>
+        <li><b>After the call, never during it.</b> Hear analyzes calls once they end; the brand never describes stepping in live.</li>
+        <li><b>No invented numbers, customers or features.</b> A number that isn’t verified is marked as such.</li>
+        <li><b>Sentence case.</b> No headline in capitals.</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="ux-ch" id="idea" aria-labelledby="h-idea">
+    <header class="ux-ch-h"><span class="in-n">04 · The idea</span><h2 id="h-idea">The world writes the message</h2></header>
+    <div class="ux-row"><h3>One picture, one idea</h3><div class="ux-body">
+      <p>Every picture is <b>one scene from Hear’s city</b>, and the words are <b>an object or an event in it</b>: a receipt on a table, a plane’s trail, balloon letters, a newspaper headline. Nothing is pasted on top. Each one passes one test: <b>what does a stranger understand about Hear?</b> No sentence, no idea.</p>
+    </div></div>
+    <div class="bw-grid">
+      <figure><img src="../img/cw-parade.webp" width="1200" height="628" alt="A parade down an avenue, with giant coral balloon letters that spell Hear Studio and a plane writing New feature release" loading="lazy" decoding="async"><figcaption><b>Hear Studio is here.</b> A parade launches a feature.</figcaption></figure>
+      <figure><img src="../img/cw-receipt.webp" width="1200" height="628" alt="A café table with a coffee, a croissant and a Hear receipt that ends with Just growth delivered" loading="lazy" decoding="async"><figcaption><b>Just growth delivered.</b> The bill lists what Hear brought.</figcaption></figure>
+      <figure><img src="../img/cw-plane.webp" width="1200" height="628" alt="A woman on a terrace looking at the city while a plane writes 100% coverage in the sky" loading="lazy" decoding="async"><figcaption><b>100% coverage.</b> Written across the sky.</figcaption></figure>
+      <figure><img src="../img/cw-rome.webp" width="1600" height="837" alt="A street in Rome. A telephone handset rests on the Colosseum and a marble sign gives the hall and booth number" loading="lazy" decoding="async"><figcaption><b>We hear every call. Even here.</b> A real event, FX World in Rome.</figcaption></figure>
+      <figure><img src="../img/cw-paper.webp" width="1600" height="837" alt="Hands holding a morning newspaper whose headline reads What your customers actually said" loading="lazy" decoding="async"><figcaption><b>What your customers actually said.</b> The morning paper.</figcaption></figure>
+      <figure><img src="../img/cw-cover.webp" width="2256" height="382" alt="A row of agents from behind facing a window, with clouds forming the words Every customer call, heard" loading="lazy" decoding="async"><figcaption><b>Every customer call, heard.</b> The LinkedIn cover.</figcaption></figure>
     </div>
   </section>
 
-  <section class="c2-sec" id="process" data-ch="How a picture is made">
-    <div class="c2-w">
-      <p class="c2-n">How a picture is made</p>
-      <h2>Every picture starts as one sentence and ends at the size it is seen</h2>
-      <p class="c2-lede">No picture is made before its idea and its composition are chosen. Here is one post, announcing a new feature called Hear Studio, through the four steps.</p>
-      <div class="c2-steps">
-        <div class="c2-side">
-          <div class="c2-tabs" role="tablist" aria-label="Four steps">
-            <button type="button" class="c2-tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><i>1</i><div><b>One sentence</b><span>What you see, where the words live in the scene, and what a stranger understands about Hear.</span></div></button>
-            <button type="button" class="c2-tab" role="tab" id="t2" aria-controls="p2" aria-selected="false"><i>2</i><div><b>Gray sketches</b><span>Three compositions in gray, in the final format, with one color for the place of the words.</span></div></button>
-            <button type="button" class="c2-tab" role="tab" id="t3" aria-controls="p3" aria-selected="false"><i>3</i><div><b>The painting</b><span>Painted only after a composition is chosen, then fixed one problem at a time: thick paint with clear edges, bright daylight, full edge to edge.</span></div></button>
-            <button type="button" class="c2-tab" role="tab" id="t4" aria-controls="p4" aria-selected="false"><i>4</i><div><b>Feed check</b><span>Inside a mockup of the LinkedIn feed, at the size a post is really seen.</span></div></button>
-          </div>
-          <p class="c2-quote">If there is no one sentence, there is no idea.</p>
-        </div>
-        <div class="c2-stage">
-          <figure class="c2-panel" role="tabpanel" id="p1" aria-labelledby="t1"><div class="c2-shot"><dl class="bw-idea">
-              <div><dt>The line</dt><dd class="big">New feature release: Hear Studio is here.</dd></div>
-              <div><dt>Where the words live</dt><dd>In giant balloon letters over a parade, and in a plane's trail.</dd></div>
-              <div><dt>The test</dt><dd>What does a stranger understand about Hear from this picture?</dd></div>
-            </dl></div><figcaption><b>The idea, in words.</b> Every idea has to pass the test before anything is drawn.</figcaption></figure>
-          <figure class="c2-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="c2-shot wide"><img src="../img/v7b-lofi-parade.webp" width="1100" height="318" alt="Three gray composition sketches of the parade: from the crowd looking down the avenue, at the curb as the parade passes in front of us, and looking up at the balloon between the towers. The place of the words is blue." loading="lazy" decoding="async"></div><figcaption><b>Three gray compositions.</b> I chose the one at the curb, where the parade passes in front of us, and set it at more of an angle.</figcaption></figure>
-          <figure class="c2-panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="c2-shot wide"><img src="../img/cw-parade.webp" width="1200" height="628" alt="The finished painting of the parade: coral balloon letters spell Hear Studio over the avenue, and a plane writes New feature release in the sky" loading="lazy" decoding="async"></div><figcaption><b>The painting, after the fixes.</b> The balloon letters carry the name; the plane's trail carries the news.</figcaption></figure>
-          <figure class="c2-panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="c2-shot"><img src="../img/v7b-feed.webp" width="1100" height="746" alt="The parade painting inside a mockup of a LinkedIn feed, as one post among others" loading="lazy" decoding="async"></div><figcaption><b>At feed size.</b> The words have to read at the size a post is really seen, among other posts.</figcaption></figure>
-          <div class="c2-nav"><button type="button" data-go="-1" aria-label="Previous step"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" data-go="1" aria-label="Next step"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><span aria-live="polite">1 of 4</span></div>
-        </div>
+  <section class="ux-ch" id="guidelines" aria-labelledby="h-guidelines">
+    <header class="ux-ch-h"><span class="in-n">05 · The guidelines</span><h2 id="h-guidelines">One family for screens and paintings</h2></header>
+    <div class="ux-row"><h3>Logo</h3><div class="ux-body">
+      <div class="ux-fig bw-logos">
+        <figure class="lt"><img src="../hear-v7/plan/brand/hear-logo.svg" width="126" height="34" alt="The Hear logo, dark on paper" loading="lazy"><figcaption>Dark on paper: the site, documents, ads on a light ground</figcaption></figure>
+        <figure class="dk"><img src="../hear-v7/plan/brand/hear-logo-light.svg" width="126" height="34" alt="The Hear logo, light on a dark ground" loading="lazy"><figcaption>Light on a dark ground</figcaption></figure>
+        <figure class="cl"><img src="../img/cw-cloud.webp" width="320" height="320" alt="The Hear mark painted as a cloud on a deep blue sky" loading="lazy" decoding="async"><figcaption>The mark as a cloud: profile picture and social</figcaption></figure>
       </div>
-    </div>
-  </section>
-
-  <section class="c2-sec" id="applied" data-ch="Applied">
-    <div class="c2-w">
-      <p class="c2-n">Applied</p>
-      <h2>The same painted world carries the site, the feed, a station and a tote</h2>
-      <div class="bw-apps">
-        <figure><div class="bw-th" style="--o:50% 0"><span class="bw-tag st">Staging</span><img src="../img/v7b-site-hero.webp" width="2160" height="1350" alt="The Hear homepage: the line Run your contact center on what customers actually say, two buttons, and a painting of a contact center with a wall of windows onto a city" loading="lazy" decoding="async"></div><figcaption><b>The homepage.</b> One line, then the painted contact center, so the city appears before any product.</figcaption></figure>
-        <figure><div class="bw-th" style="--o:50% 0"><span class="bw-tag st">Staging</span><img src="../img/v7b-site-roles.webp" width="2160" height="1350" alt="The By role section: four tall portrait cards; three are in gray and the open one, Sales and Marketing, is in color" loading="lazy" decoding="async"></div><figcaption><b>Built for every role.</b> Four teams as four portraits, and only the open one takes color.</figcaption></figure>
-        <figure><div class="bw-th"><span class="bw-tag">Mockup</span><img src="../img/cw-receipt.webp" width="1200" height="628" alt="Painting of a café table with a coffee, a croissant and a Hear receipt that ends with Just growth delivered" loading="lazy" decoding="async"></div><figcaption><b>Your bill, please.</b> A café receipt carries the line, seen from the seat at the table.</figcaption></figure>
-        <figure><div class="bw-th"><span class="bw-tag">Mockup</span><img src="../img/cw-rome.webp" width="1200" height="628" alt="Painting of a street in Rome. A telephone handset rests on the Colosseum, a banner reads We hear every call. Even here, and a street sign gives the hall and booth number" loading="lazy" decoding="async"></div><figcaption><b>A trade-show invitation.</b> Another city, the same hand: the banner and a street sign give the way to the stand in Rome.</figcaption></figure>
-        <figure><div class="bw-th"><span class="bw-tag">Mockup</span><img src="../img/v7b-station.webp" width="1800" height="1005" alt="Mockup of the ad on a station wall: a wall of small gray painted portraits with one in color, the line One of them told you what to build next, and a passer-by in front of it" loading="lazy" decoding="async"></div><figcaption><b>A station sign.</b> One customer in color among the gray: "One of them told you what to build next."</figcaption></figure>
-        <figure><div class="bw-th" style="--o:50% 62%"><span class="bw-tag">Mockup</span><img src="../img/v7b-tote.webp" width="1100" height="1366" alt="Mockup of a tote bag on a person's shoulder in the street, printed with a speech bubble of painted sky and the words Said out loud, above the Hear logo" loading="lazy" decoding="async"></div><figcaption><b>A tote.</b> "Said out loud." in a speech bubble of painted sky.</figcaption></figure>
+      <p class="ux-rule"><b>The logo is never redrawn or filled with paint.</b> Inside a painting it is print on an object, like a newspaper’s masthead, never a sticker on top. One exception: the mark as a cloud, checked at profile size. Only the logo, never “hear.ai” beside it.</p>
+    </div></div>
+    <div class="ux-row"><h3>Colour</h3><div class="ux-body">
+      <div class="ux-fig bw-pal">
+        <div class="g"><small>Ground</small><div class="bw-sw"><i style="--c:#F4F3F1"></i><b>Paper</b><code>#F4F3F1</code><span>Behind everything</span></div><div class="bw-sw"><i style="--c:#FFFFFF"></i><b>White</b><code>#FFFFFF</code><span>Cards</span></div></div>
+        <div class="g"><small>Text</small><div class="bw-sw"><i style="--c:#181818"></i><b>Charcoal</b><code>#181818</code><span>Text</span></div><div class="bw-sw"><i style="--c:#464646"></i><b>Light charcoal</b><code>#464646</code><span>Secondary text</span></div></div>
+        <div class="g"><small>Voice</small><div class="bw-sw"><i style="--c:#139FFD"></i><b>Sky blue</b><code>#139FFD</code><span>The site’s sky, active state</span></div><div class="bw-sw"><i style="--c:#1779F7"></i><b>Cobalt</b><code>#1779F7</code><span>Links and actions in the product</span></div></div>
+        <div class="g"><small>Meaning</small><div class="bw-sw"><i style="--c:#FF7056"></i><b>Coral</b><code>#FF7056</code><span>The brand colour, used sparingly</span></div><div class="bw-sw"><i style="--c:#4BA373"></i><b>Green</b><code>#4BA373</code><span>Positive</span></div><div class="bw-sw"><i style="--c:#D799E2"></i><b>Lilac</b><code>#D799E2</code><span>Highlight</span></div></div>
+        <div class="g"><small>Accent</small><div class="bw-sw"><i style="--c:#455F61"></i><b>Dark teal</b><code>#455F61</code><span>Accent</span></div></div>
       </div>
-      <p class="bw-go"><a class="c2-btn" href="https://hear-public-staging-v7.vercel.app/" target="_blank" rel="noopener" aria-label="Open the site on staging, opens in a new tab"><span>Open the site</span><span aria-hidden="true">↗︎</span></a></p>
-    </div>
-  </section>
-
-  <section class="c2-sec is-key" id="decision" data-ch="The key decision">
-    <div class="c2-w">
-      <p class="c2-n">The key decision</p>
-      <h2>The words are painted into the scene, never pasted on top</h2>
-      <p class="c2-lede">The same newspaper page, twice. Drag the line across the headline and watch the print change.</p>
-      <div class="bw-ba">
-        <div class="bw-side-t l">
-          <em>Rejected</em>
-          <h3>Print that looked pasted</h3>
-          <p>Smooth, sharp type on a painted page reads as a sticker.</p>
-          <button type="button" class="bw-show" data-to="100" aria-pressed="false">Show <span class="bw-x">the </span>rejected<span class="bw-x"> page</span></button>
-        </div>
-        <div class="bw-cmp" id="bw-cmp">
-          <img class="bw-ok" src="../img/v7b-ok-print.webp" width="640" height="641" alt="Approved: the newspaper page, What your customers actually said, with the ink painted in knife strokes, the lines bending with the paper and a shadow of leaves across it" loading="lazy" decoding="async">
-          <img class="bw-no" src="../img/v7b-no-print.webp" width="640" height="641" alt="Rejected: the same newspaper page with smooth, sharp print laid on the painted paper" loading="lazy" decoding="async">
-          <span class="bw-tagl" aria-hidden="true">Pasted on top</span>
-          <span class="bw-tagr" aria-hidden="true">Painted into the scene</span>
-          <div class="bw-line"></div><div class="bw-handle" role="slider" tabindex="0" aria-label="Compare the rejected page, on the left, with the approved page, on the right" aria-controls="bw-cmp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half and half"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="m15 7 5 5-5 5"/></svg></div>
-        </div>
-        <div class="bw-side-t r">
-          <em>Approved</em>
-          <h3>The same page, repainted</h3>
-          <p>The ink is painted with the knife, and the lines bend with the paper.</p>
-          <button type="button" class="bw-show" data-to="0" aria-pressed="false">Show <span class="bw-x">the </span>approved<span class="bw-x"> page</span></button>
-        </div>
+      <p class="ux-rule"><b>One accent per screen.</b> Coral is a signature, never a background, and a painted sky comes before a flat fill of brand colour.</p>
+    </div></div>
+    <div class="ux-row"><h3>Type</h3><div class="ux-body">
+      <div class="ux-fig bw-type">
+        <p class="w7">What your customers actually said.<small>Byrd Bold 700 · headlines inside paintings and ads</small></p>
+        <p class="w6">We hear every call. Even here.<small>Byrd SemiBold 600 · subheads, emphasis</small></p>
+        <p class="w5">Every conversation. Not a sample.<small>Byrd Medium 500 · small headings, buttons</small></p>
+        <p class="w4">Run your contact center on what customers actually say.<small>Byrd Regular 400 · the site’s large headlines, running text</small></p>
       </div>
-      <p class="bw-why"><b>Why:</b> the whole idea is that the world writes the message: a receipt, a plane's trail, balloon letters, a headline. Words that look laid on top read as a sticker, and the idea is lost.</p>
+      <p class="ux-rule"><b>One typeface, Byrd, everywhere</b>: the site, the product, the ads and the writing inside the paintings. Hebrew is set in Noto Sans Hebrew, as in the product.</p>
+    </div></div>
+    <div class="ux-row"><h3>Painting</h3><div class="ux-body">
+      <ul class="ux-fig bw-vr">
+        <li><b>Thick oil, laid with a knife.</b> Sharp patches with clear edges; nothing smooth, sprayed or photographic.</li>
+        <li><b>Bright daylight, full colour.</b> Glass towers, a blue sky with heavy clouds, coral, lilac, green, flowers and people.</li>
+        <li><b>A person’s point of view.</b> A spectator in the crowd, a customer at a table; people small or from behind.</li>
+        <li><b>Full to the edges.</b> The world is never emptied for the message; only the space around the words stays open.</li>
+        <li><b>Grown-up realism.</b> Not a cartoon, not a children’s book.</li>
+      </ul>
+    </div></div>
+      <div class="ux-row"><h3>Message bank</h3><div class="ux-body">
+      <table class="ux-fig bw-mb">
+        <thead><tr><th scope="col">Line</th><th scope="col">Where it lives</th><th scope="col">Whose</th></tr></thead>
+        <tbody>
+          <tr><td>We hear every call. Even here.</td><td>Rome, the billboard</td><td>Mine</td></tr>
+          <tr><td>Just growth delivered.</td><td>The café receipt</td><td>Mine</td></tr>
+          <tr><td>100% coverage</td><td>The plane</td><td>Mine</td></tr>
+          <tr><td>New feature release · Hear Studio</td><td>The parade</td><td>Mine</td></tr>
+          <tr><td>What your customers actually said.</td><td>The morning paper</td><td>Mine</td></tr>
+          <tr><td>Every customer call, heard.</td><td>LinkedIn cover</td><td>Mine</td></tr>
+          <tr><td>A sample hears 2%. Hear hears 100%.</td><td>The balloons</td><td>Mine · 2% not verified</td></tr>
+          <tr><td>Stop fighting fires. Start growing.</td><td>End of both films</td><td>From the approved films</td></tr>
+          <tr><td>Run your contact center on what customers actually say.</td><td>The site’s headline</td><td>From the site</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <section class="ux-ch" id="process" aria-labelledby="h-process">
+    <header class="ux-ch-h"><span class="in-n">06 · The method</span><h2 id="h-process">No picture before the idea is agreed</h2></header>
+    <div class="ux-row"><h3>Seven steps</h3><div class="ux-body">
+      <ol class="ux-fig bw-steps">
+        <li><b>The idea, in words</b><span>What you see, where the words live, what a stranger understands.</span></li>
+        <li><b>Three grey sketches</b><span>In the final format, one colour for the words. Built in code, free.</span></li>
+        <li><b>One composition chosen</b></li>
+        <li><b>One painting</b><span>Only now is an image made.</span></li>
+        <li><b>Focused fixes</b><span>One edit per problem, always from the clean base.</span></li>
+        <li><b>Checked at feed size</b><span>Inside a mockup of the real feed.</span></li>
+        <li><b>Approved, then filed</b></li>
+      </ol>
+      <p class="ux-rule"><b>A gate no picture passes:</b> nothing is painted, not even a sketch of the idea, before the idea and the composition are approved.</p>
+      <div class="ux-fig bw-ck">
+        <p>Before anyone sees it</p>
+        <ul>
+          <li>One sentence says what a stranger understands about Hear</li>
+          <li>The message is an object or an event in the world, not a layer</li>
+          <li>Every word and number spelled right, checked at zoom</li>
+          <li>Nothing covers a letter; no building or cloud crosses the message</li>
+          <li>Everything knife-painted: the sky, the letters, the plane</li>
+          <li>The objects that carry the message are counted</li>
+          <li>Grown-up, not childish</li>
+          <li>What wasn’t checked, and what is my own wording, is said</li>
+        </ul>
+      </div>
+    </div></div>
+    <div class="bw-trio">
+      <figure><img src="../img/v7b-lofi-parade.webp" width="1100" height="318" alt="Three grey composition sketches of the parade" loading="lazy" decoding="async"><figcaption><b>02 · Sketches.</b> Three compositions in grey.</figcaption></figure>
+      <figure><img src="../img/cw-parade.webp" width="1200" height="628" alt="The finished parade painting with Hear Studio in coral balloon letters" loading="lazy" decoding="async"><figcaption><b>04–05 · The painting.</b> After the fixes.</figcaption></figure>
+      <figure><img src="../img/v7b-feed.webp" width="1100" height="746" alt="The parade painting inside a mockup of a LinkedIn feed" loading="lazy" decoding="async"><figcaption><b>06 · At feed size.</b> Where a post is really seen.</figcaption></figure>
     </div>
   </section>
 
-  <section class="c2-sec c2-end" id="stands" data-ch="Where it stands">
-    <div class="c2-w">
-      <p class="c2-coda">Same page, same words: pasted on, it reads as a sticker; <em>painted in, it reads as Hear.</em></p>
-      <p class="c2-status"><b>Where it stands:</b> I designed the brand, and designed and built the marketing site, which runs on staging. The LinkedIn campaign, the station sign and the tote are mockups; the campaign has not been published.</p>
+  <section class="ux-ch" id="rejected" aria-labelledby="h-rejected">
+    <header class="ux-ch-h"><span class="in-n">07 · What I rejected</span><h2 id="h-rejected">Five rules that came from pictures that failed</h2></header>
+    <div class="ux-row"><h3>The lessons</h3><div class="ux-body">
+      <p>Five of the rules were <b>learned from a real attempt that didn’t work</b>. Each is shown beside the version I approved.</p>
+    </div></div>
+    <div class="ux-dd">
+      <div class="ux-pair">
+        <figure class="ux-cd no"><span class="ux-tg"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/no-pasted-print.jpg" width="640" height="641" alt="The newspaper page with smooth, sharp print laid on the painted paper" loading="lazy" decoding="async"></div>
+          <figcaption>Smooth print on painted paper reads as a sticker.</figcaption></figure>
+        <figure class="ux-cd yes"><span class="ux-tg"><i aria-hidden="true">✓</i>Do</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/ok-painted-print.jpg" width="640" height="641" alt="The same page with the ink painted in knife strokes, bending with the paper" loading="lazy" decoding="async"></div>
+          <figcaption>The ink is painted with the knife and bends with the page.</figcaption></figure>
+      </div>
+      <p class="ux-rule"><b>Words are painted into the scene, never pasted on top.</b> Words that look laid on top read as a sticker, and the idea is lost.</p>
+      <div class="ux-pair">
+        <figure class="ux-cd no"><span class="ux-tg"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/no-roman-caps.jpg" width="640" height="785" alt="A marble sign in Rome lettered in Roman capitals" loading="lazy" decoding="async"></div>
+          <figcaption>The sign chose its own font: Roman capitals.</figcaption></figure>
+        <figure class="ux-cd yes"><span class="ux-tg"><i aria-hidden="true">✓</i>Do</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/ok-rome.jpg" width="1200" height="628" alt="The Rome scene with the sign lettered in Hear’s typeface" loading="lazy" decoding="async"></div>
+          <figcaption>The writing in the world is always Byrd.</figcaption></figure>
+      </div>
+      <p class="ux-rule"><b>The object never picks the font.</b> Marble, cloth or sky, the letters are Hear’s own, large and in sentence case.</p>
+      <div class="ux-pair">
+        <figure class="ux-cd no"><span class="ux-tg"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/no-flat.jpg" width="1100" height="614" alt="The plane scene with a smooth, pale sky and a low city for readability" loading="lazy" decoding="async"></div>
+          <figcaption>A flat sky and a low city, emptied for readability.</figcaption></figure>
+        <figure class="ux-cd yes"><span class="ux-tg"><i aria-hidden="true">✓</i>Do</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/ok-plane.jpg" width="1100" height="576" alt="The approved plane scene with a painted sky and a full city" loading="lazy" decoding="async"></div>
+          <figcaption>The sky is painted too, and the world is full.</figcaption></figure>
+      </div>
+      <p class="ux-rule"><b>Never empty the world for the message.</b> Richness everywhere, except the space around the words.</p>
+      <div class="ux-pair">
+        <figure class="ux-cd no"><span class="ux-tg"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/no-stretched.jpg" width="1100" height="614" alt="Hear Studio letters stretched along the whole avenue, with sharp edges" loading="lazy" decoding="async"></div>
+          <figcaption>Letters along the whole avenue, edges like signage.</figcaption></figure>
+        <figure class="ux-cd yes"><span class="ux-tg"><i aria-hidden="true">✓</i>Do</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/ok-parade.jpg" width="1100" height="576" alt="The approved parade with one compact group of coral balloon letters" loading="lazy" decoding="async"></div>
+          <figcaption>The name is one compact exhibit, made of real balloons.</figcaption></figure>
+      </div>
+      <p class="ux-rule"><b>The name is one thing in the scene,</b> made of a real material, not a row of sign letters.</p>
+      <div class="ux-pair">
+        <figure class="ux-cd no"><span class="ux-tg"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/no-cloud-pale-sky.jpg" width="700" height="700" alt="The cloud mark on a sky that fades lighter towards the bottom" loading="lazy" decoding="async"></div>
+          <figcaption>The sky lightens below and the cloud dissolves.</figcaption></figure>
+        <figure class="ux-cd yes"><span class="ux-tg"><i aria-hidden="true">✓</i>Do</span>
+          <div class="ux-scr bw-scr"><img src="../hear-v7/plan/playbook/ok-cloud-mark.jpg" width="900" height="900" alt="The approved cloud mark on an even deep blue" loading="lazy" decoding="async"></div>
+          <figcaption>A real cloud, on an even deep blue.</figcaption></figure>
+      </div>
+      <p class="ux-rule"><b>“Made of cloud” means a cloud first.</b> The logo’s shape comes second, close and not exact.</p>
     </div>
   </section>
 
-  <div class="c2-w c2-next">
+  <section class="ux-ch" id="applied" aria-labelledby="h-applied">
+    <header class="ux-ch-h"><span class="in-n">08 · Applied</span><h2 id="h-applied">The same city carries the site, the feed and the films</h2></header>
+    <div class="ux-row"><h3>One world everywhere</h3><div class="ux-body">
+      <p>The site I designed and built runs on <b>staging, before release</b>. The campaign images are <b>mockups</b>; nothing has been published.</p>
+    </div></div>
+    <div class="bw-apps">
+      <figure class="w"><img src="../img/v7b-site-hero.webp" width="2160" height="1350" alt="The Hear homepage: Run your contact center on what customers actually say, over a painting of a contact center" loading="lazy" decoding="async"><figcaption><span class="bw-t st">Staging</span><b>The site.</b> The headline over the painted contact center.</figcaption></figure>
+      <figure><img src="../img/v7b-site-roles.webp" width="2160" height="1350" alt="The By role section: four tall portrait cards, three in grey and the open one in colour" loading="lazy" decoding="async"><figcaption><span class="bw-t st">Staging</span><b>By role.</b> The open card is the one in colour.</figcaption></figure>
+      <figure><img src="../img/cw-film-1.webp" width="1200" height="675" alt="A still from one of Hear’s two films, in the same painted world" loading="lazy" decoding="async"><figcaption><span class="bw-t">Film</span><b>Two films,</b> in the same painted world.</figcaption></figure>
+    </div>
+    <p class="bw-go"><a class="bw-btn" href="https://hear-public-staging-v7.vercel.app/" target="_blank" rel="noopener">Open the site on staging <span aria-hidden="true">↗︎</span></a></p>
+  </section>
+
+  <section class="ux-ch" id="stands" aria-labelledby="h-stands">
+    <header class="ux-ch-h"><span class="in-n">09 · Where it stands</span><h2 id="h-stands">A proposal, ready to review</h2></header>
+    <div class="ux-row"><h3>Done and open</h3><div class="ux-body">
+      <ol class="ux-fig ux-time">
+        <li class="ship"><time>Done</time><b>Identity, guidelines and a method</b><span>Logo, colour, type, painting, voice, and seven steps from idea to approved picture.</span></li>
+        <li class="ship"><time>Done</time><b>Seven world pictures, two films, the site</b><span>The site runs on staging; the campaign items are mockups.</span></li>
+        <li class="prop"><time>Open</time><b>Still to decide</b><span>Clear space and minimum size for the logo; the logo on a full painting; Hebrew writing inside a painting; the Byrd files are a trial licence; the 2% figure and the receipt’s churn line aren’t verified; the second film’s product claim isn’t checked against the product.</span></li>
+      </ol>
+      <p class="ux-ask">Want the guidelines or the site’s code? <a href="mailto:ofirnona123@gmail.com?subject=Hi%20Ofir">Email me</a> or see <a href="../ofir-nona-cv.pdf" target="_blank" rel="noopener">my CV</a>.</p>
+    </div></div>
+  </section>
+
+  <nav class="ux-rail" aria-label="Chapters">
+    <a href="#brief"><i>01</i>Brief</a>
+    <a href="#workshop"><i>02</i>Workshop</a>
+    <a href="#platform"><i>03</i>Platform</a>
+    <a href="#idea"><i>04</i>Idea</a>
+    <a href="#guidelines"><i>05</i>Guidelines</a>
+    <a href="#process"><i>06</i>Method</a>
+    <a href="#rejected"><i>07</i>Rejected</a>
+    <a href="#applied"><i>08</i>Applied</a>
+    <a href="#stands"><i>09</i>Where it stands</a>
+    <span class="ux-rail-p" aria-hidden="true"><span></span></span>
+  </nav>
+
+  <div class="in-next">
     <a class="next" href="fyi.html" aria-label="Next case study: FYI. FYI, a messenger for creative crews"><span class="next-t"><span class="label">Next case study</span><span class="next-name">FYI</span><span class="next-line">FYI, a messenger for creative crews</span><span class="next-go">Read next</span></span><span class="next-thumb phones" aria-hidden="true"><img src="../img/fyi-proto-3.webp" width="590" height="1279" alt="" loading="lazy" decoding="async"><img src="../img/fyi-proto-1-l.webp" width="786" height="1704" alt="" loading="lazy" decoding="async"><img src="../img/fyi-proto-4.webp" width="590" height="1279" alt="" loading="lazy" decoding="async"></span></a>
   </div>
 </main>
@@ -416,7 +415,7 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
   set(50);
 })();</script>
 <script src="case.js?v=8"></script>
-<script src="../v7/cs2.js?v=3" defer></script>
+<script src="../v7/case-flow.js?v=2" defer></script>
 <script src="../v7/foot.js?v=224" defer></script>
 </body>
 </html>
