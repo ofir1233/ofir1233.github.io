@@ -41,7 +41,7 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/intro.css?v=3">
 <link rel="stylesheet" href="../v7/hf-story.css?v=11">
 <link rel="stylesheet" href="../v7/topics-hf.css?v=5">
-<link rel="stylesheet" href="../v7/case-flow.css?v=4">
+<link rel="stylesheet" href="../v7/case-flow.css?v=5">
 <link rel="stylesheet" href="../v7/topics-ux.css?v=3">
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
@@ -84,27 +84,28 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <p class="in-tag">Topics</p>
     <h1>The whole center, on one screen</h1>
     <p class="ux-lead">A dashboard for a contact center manager: see all 22,150 calls by topic, then open the topic with the most to gain in two steps.</p>
-    <dl class="ux-meta">
-      <div><dt>Role</dt><dd>Only designer at Hear</dd></div>
-      <div><dt>Built in</dt><dd>Hear Design Lab</dd></div>
-      <div><dt>Status</dt><dd>My vision for the screen</dd></div>
-      <div><dt>Data</dt><dd>Demo numbers</dd></div>
+    <dl class="ux-meta m3">
+      <div><dt>Role</dt><dd>Hear’s only designer<br>Built in Hear Design Lab</dd></div>
+      <div><dt>Shipped</dt><dd>The canvas, Jul 2026<br>Its colour spec, Sep 2026</dd></div>
+      <div><dt>Status</dt><dd>Ask AI is my vision<br>Demo data on this page</dd></div>
     </dl>
   </header>
   <div class="ux-vis ux-cover" data-step="0" aria-hidden="true"></div>
+  <p class="ux-cvcap">Where the manager started: a table of 22,150 calls, each scored by AI.</p>
 
   <section class="ux-ch" id="problem" aria-labelledby="h-problem">
-    <header class="ux-ch-h"><span class="in-n">01 · The problem</span><h2 id="h-problem">One place to see it all</h2></header>
+    <header class="ux-ch-h"><span class="in-n">01 · Where to start</span><h2 id="h-problem">A table of 22,150 calls hides where to start</h2></header>
     <div class="ux-row"><h3>The brief</h3><div class="ux-body">
-      <p>Give a contact center manager one place to see what’s happening, and an easy way to dig into what matters. What they had was a table of 22,150 calls, each scored by AI. A table hides the topics, and nothing in it tells you where to start.</p>
+      <p>Give a contact center manager <b>one place to see what’s happening</b>, and <b>an easy way to dig into what matters</b>. What they had was a table of 22,150 calls, each scored by AI. A table hides the topics, and <b>nothing in it tells you where to start</b>.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="exploration" aria-labelledby="h-exploration">
-    <header class="ux-ch-h"><span class="in-n">02 · Exploration</span><h2 id="h-exploration">Why boxes</h2></header>
+    <header class="ux-ch-h"><span class="in-n">02 · Exploration</span><h2 id="h-exploration">Boxes fit the whole center on one screen</h2></header>
     <div class="ux-vis" data-step="1" aria-hidden="true"></div>
     <div class="ux-row"><h3>Four shapes, one chosen</h3><div class="ux-body">
-      <p>I took the idea from Fin’s public Topics Explorer, which shows topics as boxes sized by volume, and tried four shapes on Hear’s data. Boxes won: the whole center fits on one screen, and every box is a way in. Size is the number of calls; shade is the score, darker is lower.</p>
+      <p>I took the idea from <b>Fin’s public Topics Explorer</b>, which shows topics as boxes sized by volume, and tried <b>four shapes on Hear’s data: a list, a flow, circles and boxes</b>. Boxes won: the whole center fits on one screen, and every box is a way in.</p>
+      <p class="ux-rule"><b>Size is calls, shade is score.</b> Darker is lower, so the biggest dark box is where a manager looks first.</p>
     </div></div>
   </section>
 
@@ -112,23 +113,24 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <header class="ux-ch-h"><span class="in-n">03 · The decision</span><h2 id="h-decision">The most to gain, not the lowest score</h2></header>
     <div class="ux-vis" data-step="2" aria-hidden="true"></div>
     <div class="ux-row"><h3>Effort against impact</h3><div class="ux-body">
-      <p>My early version pointed to the lowest score: Changes &amp; Cancellations at 34. But Online Booking has twice the calls and a score of 43. Its weak spot is handle time, scored 9, likely from a long verification process. A shorter script is a small fix on the topic with the most calls, so I point there instead.</p>
+      <p>My early version pointed to <b>the lowest score: Changes &amp; Cancellations at 34</b>. But <b>Online Booking has twice the calls</b> and a score of 43. Its weak spot is <b>handle time, scored 9</b>, and Ask AI points to long verification steps (step 04). A shorter script is <b>a small fix on the topic with the most calls</b>, so I point there instead.</p>
       <figure class="ux-fig ux-plot" aria-label="The thirteen topics by calls and score. Changes and Cancellations has the lowest score, 34, on 2,206 calls. Online Booking scores 43 on 4,412 calls, the most calls of any topic."><svg class="ux-pl" aria-hidden="true"></svg><figcaption>13 topics · calls against score · <span>shaded: many calls, low score</span></figcaption></figure>
+      <p class="ux-rule"><b>Point to the most to gain, not the worst number.</b> A small fix on many calls beats a big push on a few.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="interaction" aria-labelledby="h-interaction">
-    <header class="ux-ch-h"><span class="in-n">04 · The interaction</span><h2 id="h-interaction">Ask AI explains why</h2></header>
+    <header class="ux-ch-h"><span class="in-n">04 · Two small steps</span><h2 id="h-interaction">Ask AI explains why</h2></header>
     <div class="ux-vis" data-step="3" aria-hidden="true"></div>
-    <div class="ux-row"><h3>Two small steps</h3><div class="ux-body">
-      <p>Hover a topic and its three scores open. Click one, and Ask AI explains it from the calls behind it. For the 5.9-minute handle time it gives three likely causes and a first fix: a shorter script that could cut about 40 seconds a call. How a score connects back to its calls is the next case: <a href="compliance.html">Compliance</a>.</p>
+    <div class="ux-row"><h3>Hover, then click</h3><div class="ux-body">
+      <p><b>Hover a topic and its three scores open.</b> Click one, and <b>Ask AI explains it from the calls behind it</b>. For the 5.9-minute handle time it gives three likely causes and a first fix: a shorter script that could cut about 40 seconds a call. How a score connects back to its calls is the next case: <a href="compliance.html">Compliance</a>.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="outcome" aria-labelledby="h-outcome">
-    <header class="ux-ch-h"><span class="in-n">05 · Outcome</span><h2 id="h-outcome">What I’d measure</h2></header>
-    <div class="ux-row"><h3>If it ships</h3><div class="ux-body">
-      <p>This is a vision on demo data, so there are no results yet. Three numbers would tell whether it works.</p>
+    <header class="ux-ch-h"><span class="in-n">05 · What I’d measure</span><h2 id="h-outcome">Three numbers will say if it works</h2></header>
+    <div class="ux-row"><h3>No results yet</h3><div class="ux-body">
+      <p>Nothing is measured yet, and I won’t show a number I don’t have. These three would tell whether the screen does its job.</p>
       <ol class="ux-km">
       <li><b>Time to the first topic opened</b><span>Does the manager know where to start?</span></li>
       <li><b>Visits that reach Ask AI</b><span>Do the two steps feel small?</span></li>
@@ -138,11 +140,11 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
   </section>
 
   <nav class="ux-rail" aria-label="Chapters">
-    <a href="#problem"><i>01</i>Problem</a>
+    <a href="#problem"><i>01</i>Where to start</a>
     <a href="#exploration"><i>02</i>Exploration</a>
     <a href="#decision"><i>03</i>Decision</a>
-    <a href="#interaction"><i>04</i>Interaction</a>
-    <a href="#outcome"><i>05</i>Outcome</a>
+    <a href="#interaction"><i>04</i>Two small steps</a>
+    <a href="#outcome"><i>05</i>What I’d measure</a>
     <span class="ux-rail-p" aria-hidden="true"><span></span></span>
   </nav>
 

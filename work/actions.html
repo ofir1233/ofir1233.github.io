@@ -42,8 +42,8 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/wf-story.css?v=3">
 <link rel="stylesheet" href="../v7/hf-story.css?v=11">
 <link rel="stylesheet" href="../v7/actions-hf.css?v=4">
-<link rel="stylesheet" href="../v7/case-flow.css?v=4">
-<link rel="stylesheet" href="../v7/an-ux.css?v=3">
+<link rel="stylesheet" href="../v7/case-flow.css?v=5">
+<link rel="stylesheet" href="../v7/an-ux.css?v=4">
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
 <body>
@@ -149,52 +149,44 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <p class="in-tag">Workflows</p>
     <h1>Every finding from a call gets an owner and an outcome</h1>
     <p class="ux-lead">Hear’s AI raises findings from calls, and Hear already has a board that turns them into tasks. My redesign shows who needs you and how each task ended.</p>
-    <dl class="ux-meta">
-      <div><dt>Role</dt><dd>Only designer at Hear</dd></div>
-      <div><dt>Scope</dt><dd>Redesign of Hear’s board</dd></div>
-      <div><dt>Status</dt><dd>Built, live for specific customers</dd></div>
-      <div><dt>Data</dt><dd>Demo numbers</dd></div>
+    <dl class="ux-meta m3">
+      <div><dt>Role</dt><dd>Hear’s only designer<br>Redesign of Hear’s board</dd></div>
+      <div><dt>Time</dt><dd>First board, 30 Mar 2026<br>This version, built after it</dd></div>
+      <div><dt>Status</dt><dd>Live for specific customers<br>Demo data on this page</dd></div>
     </dl>
   </header>
   <div class="ux-vis ux-cover" data-step="0" aria-hidden="true"></div>
+  <p class="ux-cvcap">The Refund refused alert from Oct 13: it says what happened, not who is on it or how it ended.</p>
 
   <section class="ux-ch" id="problem" aria-labelledby="h-problem">
-    <header class="ux-ch-h"><span class="in-n">01 · The problem</span><h2 id="h-problem">A finding alone goes nowhere</h2></header>
+    <header class="ux-ch-h"><span class="in-n">01 · The orphan alert</span><h2 id="h-problem">A finding alone goes nowhere</h2></header>
     <div class="ux-row"><h3>Two answers missing</h3><div class="ux-body">
-      <p>Hear’s AI raises findings from calls: an alert the team set up, or a score for the agent who took the call. Here, a customer asked twice for a refund on Oct 13 and was offered only a voucher, so the Refund refused alert fired. But a finding only says what happened. It doesn’t say who owns it, or how it ended.</p>
-      <ul class="ux-fig an-say" aria-label="What a finding says, and what it does not">
-        <li class="y"><i></i><b>What happened</b><span>Refund refused, Oct 13, 02:41</span></li>
-        <li class="n"><i></i><b>Who owns it</b><span>The finding does not say</span></li>
-        <li class="n"><i></i><b>How it ended</b><span>The finding does not say</span></li>
-      </ul>
+      <p>Hear’s AI raises findings from calls: <b>an alert the team set up, or a score</b> for the agent who took the call. Here, a customer asked twice for a refund on Oct 13 and was offered only a voucher, so the Refund refused alert fired. But a finding only says what happened. It doesn’t say <b>who owns it, or how it ended</b>.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="model" aria-labelledby="h-model">
     <header class="ux-ch-h"><span class="in-n">02 · The model</span><h2 id="h-model">Every finding becomes a task</h2></header>
     <div class="ux-vis" data-step="1" aria-hidden="true"></div>
-    <div class="ux-row"><h3>One card, four states</h3><div class="ux-body">
-      <p>On my board, each finding is a card with three things: where it came from, the customer’s own words with their time in the call, and who owns it. Until someone takes it, the card says Not assigned. Cards move from Pending to In progress, then end in Done or Cancelled.</p>
+    <div class="ux-row"><h3>Three things on every card</h3><div class="ux-body">
+      <p>On my board, each finding is a card with three things: <b>where it came from</b>, <b>the customer’s own words</b> with their time in the call, and <b>who owns it</b>. Until someone takes it, the card says Not assigned. Cards move from <b>Pending to In progress</b>, then end in <b>Done or Cancelled</b>.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="decision" aria-labelledby="h-decision">
-    <header class="ux-ch-h"><span class="in-n">03 · The decision</span><h2 id="h-decision">You see where you’re needed first</h2></header>
+    <header class="ux-ch-h"><span class="in-n">03 · Who needs me</span><h2 id="h-decision">You see where you’re needed first</h2></header>
     <div class="ux-vis" data-step="2" aria-hidden="true"></div>
     <div class="ux-row"><h3>A mention is a request</h3><div class="ux-body">
-      <p>In Hear today, to see tasks that mention you, you open the Assignee menu, switch it to Mentioned and find your own face. My first board, on 30 March 2026, kept that. In this version I made Mentions me its own filter, beside Assigned to me, because a mention means someone needs you. One tap takes Alex Ward to the refund task, where Maya Collins asked for him.</p>
-      <div class="ux-fig ux-ba" aria-label="Finding the tasks that mention you: three steps in Hear today, one tap in my version">
-        <div class="ux-b"><small>Hear today · 3 steps</small><ol><li>Open the Assignee menu</li><li>Switch it to Mentioned</li><li>Find your own face</li></ol></div>
-        <div class="ux-a"><small>My version · 1 tap</small><ol><li><span class="an-chip">Mentions me</span></li></ol><p>Its own filter, beside Assigned to me</p></div>
-      </div>
+      <p>In Hear today, to see tasks that mention you, you <b>open the Assignee menu, switch it to Mentioned and find your own face</b>. My first board, on 30 March 2026, kept that. In this version I made <b>Mentions me its own filter</b>, beside Assigned to me, because a mention means someone needs you. One tap takes Alex Ward to the refund task, where Maya Collins asked for him.</p>
+      <p class="ux-rule"><b>A mention is a request.</b> Someone needs you, so it gets its own filter beside Assigned to me, not a setting inside a menu.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="task" aria-labelledby="h-task">
-    <header class="ux-ch-h"><span class="in-n">04 · The interaction</span><h2 id="h-task">The task has what you need to finish it</h2></header>
+    <header class="ux-ch-h"><span class="in-n">04 · The card</span><h2 id="h-task">The task has what you need to finish it</h2></header>
     <div class="ux-vis" data-step="3" aria-hidden="true"></div>
     <div class="ux-row"><h3>Done without leaving the card</h3><div class="ux-body">
-      <p>Open the card and you see the alert it came from, its owner, and the call itself, with the two moments the customer asked for a refund. Daniel Brooks listens, refunds the customer, books coaching for the agent, writes the outcome in one line and closes it as Resolved. The team comments on the task itself: @ a teammate, or @AI.</p>
+      <p>Open the card and you see <b>the alert it came from, its owner, and the call itself</b>, with the two moments the customer asked for a refund. Daniel Brooks listens, refunds the customer, books coaching for the agent, <b>writes the outcome in one line</b> and closes it as Resolved. The team comments on the task itself: <b>@ a teammate, or @AI</b>.</p>
     </div></div>
   </section>
 
@@ -202,29 +194,40 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <header class="ux-ch-h"><span class="in-n">05 · The ending</span><h2 id="h-closing">Closed work keeps the reason</h2></header>
     <div class="ux-vis" data-step="4" aria-hidden="true"></div>
     <div class="ux-row"><h3>The reason on the card</h3><div class="ux-body">
-      <p>Hear already asks for a reason when a task closes: Resolved, Duplicate, Not actionable, Escalated or Other. I show that reason on every closed card, so the board itself says how the work ended. The refund card lands in Done with its outcome: refunded, coaching set for Oct 15.</p>
+      <p>Hear already asks for a reason when a task closes: <b>Resolved, Duplicate, Not actionable, Escalated or Other</b>. I show that reason <b>on every closed card</b>, so the board itself says how the work ended. The refund card lands in Done with its outcome: refunded, coaching set for Oct 15.</p>
     </div></div>
+    <div class="ux-dd">
+      <div class="ux-pair">
+        <figure class="ux-cd no"><span class="ux-tg"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="ux-scr"><div class="ux-w"><p class="h">Done</p><p class="r"><span>Refund refused</span><span class="pill">Done</span></p><p class="mu" style="margin-top:6px">How did it end?</p></div></div>
+          <figcaption>The card says only that it closed.</figcaption></figure>
+        <figure class="ux-cd yes"><span class="ux-tg"><i aria-hidden="true">✓</i>Do</span>
+          <div class="ux-scr"><div class="ux-w"><p class="h">Done</p><p class="r"><span>Refund refused</span><span class="pill blue">Resolved</span></p><p class="mu" style="margin-top:6px">Refunded · coaching set for Oct 15</p></div></div>
+          <figcaption>The card keeps the reason and the outcome.</figcaption></figure>
+      </div>
+      <p class="ux-rule"><b>Closed is not an answer; the card keeps the reason.</b></p>
+    </div>
   </section>
 
   <section class="ux-ch" id="outcome" aria-labelledby="h-outcome">
-    <header class="ux-ch-h"><span class="in-n">06 · Outcome</span><h2 id="h-outcome">Where it stands</h2></header>
+    <header class="ux-ch-h"><span class="in-n">06 · Where it stands</span><h2 id="h-outcome">Live for specific customers</h2></header>
     <div class="ux-row"><h3>Shipped and built</h3><div class="ux-body">
       <ol class="ux-fig ux-time" aria-label="What is in the product and what is built">
-        <li class="ship"><time>In the product</time><b>The board</b><span>Mentions inside the Assignee menu, and a reason asked when a task closes.</span></li>
+        <li class="ship"><time>Before</time><b>Hear’s board</b><span>In the product: mentions inside the Assignee menu, and a reason asked when a task closes.</span></li>
         <li class="ship"><time>30 Mar 2026</time><b>My first board</b><span>It kept mentions inside the Assignee menu.</span></li>
-        <li class="ship"><time>Built</time><b>Mentions me, and the reason on the card</b><span>Its own filter, and the close reason on every closed card. Live for specific customers.</span></li>
+        <li class="ship"><time>Now</time><b>Mentions me, and the reason on the card</b><span>Built, and live for specific customers.</span></li>
       </ol>
       <p class="ux-ask">Want the spec or the code behind this? <a href="mailto:ofirnona123@gmail.com?subject=Hi%20Ofir">Email me</a> or see <a href="../ofir-nona-cv.pdf" target="_blank" rel="noopener">my CV</a>.</p>
     </div></div>
   </section>
 
   <nav class="ux-rail" aria-label="Chapters">
-    <a href="#problem"><i>01</i>Problem</a>
+    <a href="#problem"><i>01</i>Orphan alert</a>
     <a href="#model"><i>02</i>Model</a>
-    <a href="#decision"><i>03</i>Decision</a>
-    <a href="#task"><i>04</i>Interaction</a>
+    <a href="#decision"><i>03</i>Who needs me</a>
+    <a href="#task"><i>04</i>Card</a>
     <a href="#closing"><i>05</i>Ending</a>
-    <a href="#outcome"><i>06</i>Outcome</a>
+    <a href="#outcome"><i>06</i>Where it stands</a>
     <span class="ux-rail-p" aria-hidden="true"><span></span></span>
   </nav>
 

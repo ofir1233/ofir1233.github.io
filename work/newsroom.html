@@ -42,7 +42,7 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/wf-story.css?v=3">
 <link rel="stylesheet" href="../v7/hf-story.css?v=11">
 <link rel="stylesheet" href="../v7/news-hf.css?v=3">
-<link rel="stylesheet" href="../v7/case-flow.css?v=4">
+<link rel="stylesheet" href="../v7/case-flow.css?v=5">
 <link rel="stylesheet" href="../v7/nw-ux.css?v=1">
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
@@ -168,64 +168,54 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <p class="in-tag">Newsroom</p>
     <h1>AI stories you can check against the calls</h1>
     <p class="ux-lead">Hear’s AI reads every call a contact center takes. Newsroom tells what changed as short stories, and each story shows what it is based on.</p>
-    <dl class="ux-meta">
-      <div><dt>Role</dt><dd>Only designer at Hear</dd></div>
-      <div><dt>Status</dt><dd>A concept, not in the product</dd></div>
-      <div><dt>Built</dt><dd>With Claude Code, July 2026</dd></div>
-      <div><dt>Data</dt><dd>Demo numbers</dd></div>
+    <dl class="ux-meta m3">
+      <div><dt>Role</dt><dd>Hear’s only designer<br>Designed and built it</dd></div>
+      <div><dt>Built</dt><dd>With Claude Code, Jul 2026<br>Checked against production, 7 Sep</dd></div>
+      <div><dt>Status</dt><dd>A concept, not in the product<br>Demo data on this page</dd></div>
     </dl>
   </header>
   <div class="ux-vis ux-cover" data-step="0" aria-hidden="true"></div>
+  <p class="ux-cvcap">Newsroom’s front page: findings from four parts of Hear (signals, agent evaluations, compliance checks and alerts) as 31 short stories from the last 7 days, a tab for each source.</p>
 
-  <section class="ux-ch" id="context" aria-labelledby="h-context">
-    <header class="ux-ch-h"><span class="in-n">01 · The context</span><h2 id="h-context">Four parts of Hear, one front page</h2></header>
-    <div class="ux-row"><h3>Four sources, one feed</h3><div class="ux-body">
-      <p>Four parts of Hear raise findings from calls: signals, agent evaluations, compliance checks and alerts. One signal here is Cancellation intent: calls where the customer says they want to cancel. Newsroom puts all four on one front page as short stories, with a tab for each source. Here, the last 7 days hold 31 stories.</p>
-    </div></div>
-  </section>
+  
 
   <section class="ux-ch" id="problem" aria-labelledby="h-problem">
-    <header class="ux-ch-h"><span class="in-n">02 · The problem</span><h2 id="h-problem">An AI headline can sound more certain than the data</h2></header>
+    <header class="ux-ch-h"><span class="in-n">01 · The problem</span><h2 id="h-problem">An AI headline can sound more certain than the data</h2></header>
     <div class="ux-vis" data-step="1" aria-hidden="true"></div>
     <div class="ux-row"><h3>Found in the production code</h3><div class="ux-body">
-      <p>On 7 Sep 2026, I checked my design against Hear’s production code. I found a customer’s AI report whose chart drew a range with two exact percentages. Behind it, Hear stores a sentence comparing two periods, plus a yes or no for a drastic change. It stores no low or high for the range. The AI wrote them into the page.</p>
-      <div class="ux-fig ux-ba nx-gap" aria-label="What Hear stores, against what the AI drew">
-        <div class="ux-b"><small>What Hear stores</small><ol><li>A sentence comparing two periods</li><li>Yes or no: a drastic change</li></ol></div>
-        <div class="ux-a"><small>What the AI drew</small><ol><li>A range with two exact percentages</li><li>A low and a high nobody stored</li></ol></div>
-      </div>
+      <p>On 7 Sep 2026, I <b>checked my design against Hear’s production code</b>. I found a customer’s AI report whose chart drew <b>a range with two exact percentages</b>. Behind it, Hear stores a sentence comparing two periods, plus a yes or no for a drastic change. <b>It stores no low or high for the range. The AI wrote them into the page.</b></p>
+      <p class="ux-rule"><b>An AI page can say more than its data.</b> Where nothing stores a range, the page shouldn’t draw one.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="decision" aria-labelledby="h-decision">
-    <header class="ux-ch-h"><span class="in-n">03 · The decision</span><h2 id="h-decision">Every story shows what it is based on</h2></header>
+    <header class="ux-ch-h"><span class="in-n">02 · The basis</span><h2 id="h-decision">Every story shows what it is based on</h2></header>
     <div class="ux-vis" data-step="2" aria-hidden="true"></div>
     <div class="ux-row"><h3>Four things on the lead story</h3><div class="ux-body">
-      <p>I gave the lead story four things: its source and time, a dated peak, a usual day drawn as a dashed line to measure the rise against, and one line on why the story is here, with its strength and a link to its calls. The card has no buttons. A click opens the story. Its counts (58, 17, 211) are an example of how a trend reads once its numbers are stored. Step 04 says why.</p>
+      <p>I gave the lead story four things: <b>its source and time, a dated peak, a usual day</b> drawn as a dashed line to measure the rise against, and <b>one line on why the story is here</b>, with its strength and a link to its calls. The card has no buttons. A click opens the story. Its counts (58, 17, 211) are an example of how a trend reads once its numbers are stored. Step 04 says why.</p>
+      <p class="ux-rule"><b>Show the basis, not only the claim.</b> A reader can check every story against the calls behind it.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="rule" aria-labelledby="h-rule">
-    <header class="ux-ch-h"><span class="in-n">04 · The rule</span><h2 id="h-rule">Only as exact as the data</h2></header>
+    <header class="ux-ch-h"><span class="in-n">03 · The rule</span><h2 id="h-rule">Only as exact as the data</h2></header>
     <div class="ux-vis" data-step="3" aria-hidden="true"></div>
     <div class="ux-row"><h3>Set aside: a number on every story</h3><div class="ux-body">
-      <p>I set aside one option: a number on every story. A trend has no threshold anyone set, and today Hear keeps its change only in words. So a trend story uses words too, over a window like “since Oct 11”. Alerts, compliance checks and evaluations name the real threshold someone set. The lead story’s 3.4 times, 58 and 17 are for when a trend’s numbers are stored. I wrote this rule into Newsroom’s code in July 2026, two months before the check in step 02.</p>
-      <div class="ux-fig ux-ba nx-rule" aria-label="A trend speaks in words; an alert, a compliance check or an evaluation names its threshold">
-        <div class="ux-b"><small>A trend · no threshold set</small><p>Words, over a window: “since Oct 11”</p></div>
-        <div class="ux-b"><small>Alert · compliance · evaluation</small><p>The real threshold someone set</p></div>
-      </div>
+      <p>I set aside one option: <b>a number on every story</b>. A trend has no threshold anyone set, and today Hear keeps its change only in words. So <b>a trend story uses words too</b>, over a window like “since Oct 11”. Alerts, compliance checks and evaluations <b>name the real threshold someone set</b>. The lead story’s 3.4 times, 58 and 17 are for when a trend’s numbers are stored. I wrote this rule into Newsroom’s code in <b>July 2026, two months before the check</b> in step 02.</p>
+      <p class="ux-rule"><b>A number only where someone set one.</b> A trend speaks in words over a window; a threshold that a person set is shown as it is.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="recap" aria-labelledby="h-recap">
-    <header class="ux-ch-h"><span class="in-n">05 · The interaction</span><h2 id="h-recap">The month, played as a story</h2></header>
+    <header class="ux-ch-h"><span class="in-n">04 · The recap</span><h2 id="h-recap">The month, played as a story</h2></header>
     <div class="ux-vis" data-step="4" aria-hidden="true"></div>
     <div class="ux-row"><h3>It starts on Play</h3><div class="ux-body">
-      <p>Once a month the front page carries a recap. Here it is September, in three short slides. I made it start only when you press Play. It counts 38,214 calls, 9% more than August, marks the busiest day, Monday Sep 21, and names the biggest change: refund calls doubled for one week, from 963 to 2,014. It gives the dates and no cause.</p>
+      <p>Once a month the front page carries a recap. Here it is September, in three short slides. I made it <b>start only when you press Play</b>. It counts 38,214 calls, 9% more than August, marks the busiest day, Monday Sep 21, and names the biggest change: refund calls doubled for one week, from 963 to 2,014. <b>It gives the dates and no cause.</b></p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="outcome" aria-labelledby="h-outcome">
-    <header class="ux-ch-h"><span class="in-n">06 · Outcome</span><h2 id="h-outcome">Where it stands</h2></header>
+    <header class="ux-ch-h"><span class="in-n">05 · Where it stands</span><h2 id="h-outcome">A concept, checked against production</h2></header>
     <div class="ux-row"><h3>Built, checked, a concept</h3><div class="ux-body">
       <ol class="ux-fig ux-time" aria-label="What I did, in order">
         <li class="ship"><time>Jul 2026</time><b>Designed and built with Claude Code</b><span>Run in Hebrew, right to left, too.</span></li>
@@ -238,12 +228,11 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
   </section>
 
   <nav class="ux-rail" aria-label="Chapters">
-    <a href="#context"><i>01</i>Context</a>
-    <a href="#problem"><i>02</i>Problem</a>
-    <a href="#decision"><i>03</i>Decision</a>
-    <a href="#rule"><i>04</i>Rule</a>
-    <a href="#recap"><i>05</i>Interaction</a>
-    <a href="#outcome"><i>06</i>Outcome</a>
+    <a href="#problem"><i>01</i>Problem</a>
+    <a href="#decision"><i>02</i>Basis</a>
+    <a href="#rule"><i>03</i>Rule</a>
+    <a href="#recap"><i>04</i>Recap</a>
+    <a href="#outcome"><i>05</i>Where it stands</a>
     <span class="ux-rail-p" aria-hidden="true"><span></span></span>
   </nav>
 

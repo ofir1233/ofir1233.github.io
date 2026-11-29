@@ -139,3 +139,60 @@ html body .ux-c .ux-vis .in-stage::before{ content:""; position:absolute; inset:
   .ux-c .ux-flow li + li::before{ left:24px; top:-12px; width:1.5px; height:10px; }
   .ux-c .ux-flow li + li::after{ left:21.5px; top:-7px; transform:rotate(135deg); }
 }
+
+/* ── The pattern every case follows now (owner, 29.11: "as if Yi Xiang approved it himself"), first worked out on Hear Design Lab ── */
+
+/* key words in the running text carry weight, so a page can be read by skimming */
+.ux-c .ux-body > p b{ font-weight:600; color:var(--ux-ink); }
+.ux-c .ux-row + .ux-row{ margin-top:28px; }
+/* the facts: three columns, two short lines each */
+.ux-c .ux-meta.m3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+/* one line under the cover says what it shows */
+.ux-c .ux-cvcap{ max-width:880px; margin:12px auto 0; font-size:14px; line-height:1.45; color:var(--ux-mute); }
+
+/* Don't / Do pairs: a coloured rule on top, a tag, a small screen in Hear's look on a pale ground, a caption; one bold rule under the pair */
+.ux-c .ux-dd{ margin-top:28px; }
+.ux-c .ux-pair{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.ux-c .ux-pair + .ux-rule + .ux-pair{ margin-top:36px; }
+.ux-c .ux-cd{ position:relative; margin:0; padding:14px; border-radius:14px; background:#eeece8; overflow:hidden; }
+.ux-c .ux-cd::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; }
+.ux-c .ux-cd.no::before{ background:#FF6F52; } .ux-c .ux-cd.yes::before{ background:#4BA373; }
+.ux-c .ux-tg{ display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px 0 4px; border-radius:999px; font-size:13px; font-weight:600; color:#fff; }
+.ux-c .ux-tg i{ display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; background:#fff; font-style:normal; font-size:11px; line-height:1; }
+.ux-c .no .ux-tg{ background:#FF6F52; } .ux-c .no .ux-tg i{ color:#FF6F52; }
+.ux-c .yes .ux-tg{ background:#4BA373; } .ux-c .yes .ux-tg i{ color:#4BA373; }
+.ux-c .ux-scr{ display:grid; place-items:center; min-height:150px; margin-top:12px; padding:18px; border-radius:10px; background:#fff; box-shadow:inset 0 0 0 1px rgba(16,34,60,.06); }
+.ux-c .ux-cd figcaption{ margin-top:10px; font-size:14px; line-height:1.4; color:var(--ux-mute); }
+.ux-c .ux-rule{ margin:14px 0 0; font-size:16px; line-height:1.55; color:var(--ux-mute); }
+.ux-c .ux-rule b{ color:var(--ux-ink); font-weight:600; }
+/* the small screens, in Hear's look */
+.ux-c .ux-w{ width:100%; max-width:290px; box-sizing:border-box; padding:12px 14px; border-radius:12px; background:#fff; font-family:"Byrd", system-ui, sans-serif; color:#181818; font-size:13px; line-height:1.4;
+  box-shadow:0 0 0 1px rgba(16,34,60,.08), 0 10px 24px -14px rgba(10,40,80,.35); }
+.ux-c .ux-w p{ margin:0; }
+.ux-c .ux-w .h{ margin-bottom:8px; font-size:14px; font-weight:600; }
+.ux-c .ux-w .h small{ margin-left:6px; font-size:12px; font-weight:400; color:#6A7078; }
+.ux-c .ux-w .mu{ color:#6A7078; font-size:12px; }
+.ux-c .ux-w .r{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0; border-top:1px solid rgba(24,36,48,.08); }
+.ux-c .ux-w .pill{ display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; box-shadow:inset 0 0 0 1.5px #CBD3DA; font-size:12px; font-weight:500; color:#3d444c; white-space:nowrap; }
+.ux-c .ux-w .pill.ink{ background:#232323; color:#fff; box-shadow:none; }
+.ux-c .ux-w .pill.blue{ background:#DCEFFE; color:#0B4F8A; box-shadow:none; }
+.ux-c .ux-w .pill.lil{ background:#F4E5F8; color:#7A3E98; box-shadow:none; }
+.ux-c .ux-w .sc{ display:inline-grid; place-items:center; min-width:30px; height:20px; padding:0 6px; border-radius:999px; background:#FF6F52; color:#fff; font-size:12px; font-weight:600; }
+.ux-c .ux-w .ai{ margin-top:8px; padding:8px 10px; border-radius:8px; background:#F4E5F8; color:#3d444c; }
+.ux-c .ux-w .ai small{ display:block; margin-bottom:2px; font-size:12px; font-weight:600; color:#7A3E98; }
+.ux-c .ux-w .row{ display:flex; flex-wrap:wrap; gap:6px; }
+
+/* some key results */
+.ux-c .ux-res{ margin-top:24px; padding:18px 20px 20px; border-radius:12px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); }
+.ux-c .ux-res > p{ margin:0; font-size:15px; font-weight:600; color:var(--ux-ink); }
+.ux-c .ux-res dl{ display:grid; grid-template-columns:repeat(var(--n, 3), minmax(0, 1fr)); gap:14px; margin:14px 0 0; }
+.ux-c .ux-res dt{ font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.ux-c .ux-res dd{ margin:6px 0 0; font-size:28px; line-height:1; font-weight:600; letter-spacing:-.02em; color:var(--ux-ink); font-variant-numeric:tabular-nums; }
+.ux-c .ux-res dd small{ display:block; margin-top:6px; font-size:13.5px; line-height:1.35; font-weight:400; letter-spacing:0; color:var(--ux-mute); }
+
+@media (max-width:860px){
+  .ux-c .ux-meta.m3{ grid-template-columns:1fr 1fr; }
+  .ux-c .ux-pair{ grid-template-columns:1fr; gap:12px; }
+  .ux-c .ux-scr{ min-height:0; }
+  .ux-c .ux-res dl{ grid-template-columns:1fr 1fr; }
+}

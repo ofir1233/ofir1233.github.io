@@ -28,3 +28,9 @@
   .an.ux-c .an-say li{ grid-template-columns:22px minmax(0, 1fr); }
   .an.ux-c .an-say span{ grid-column:2; }
 }
+/* the close-reasons bar stays one pill line on a phone too (owner, 29.11: the pill wrapped to two lines and its round frame no longer
+   fit the content): the label "Close reasons" steps out, and the five reasons sit closer */
+@media (max-width:860px){
+  .an.ux-c .an-rs{ flex-wrap:nowrap; max-width:none; white-space:nowrap; padding:5px 6px; border-radius:999px; gap:4px; }
+  .an.ux-c .an-rs > span:first-child{ display:none; }
+}

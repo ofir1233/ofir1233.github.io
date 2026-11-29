@@ -42,7 +42,7 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/wf-story.css?v=3">
 <link rel="stylesheet" href="../v7/hf-story.css?v=11">
 <link rel="stylesheet" href="../v7/scores-hf.css?v=3">
-<link rel="stylesheet" href="../v7/case-flow.css?v=4">
+<link rel="stylesheet" href="../v7/case-flow.css?v=5">
 <link rel="stylesheet" href="../v7/es-ux.css?v=2">
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
@@ -204,24 +204,19 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <p class="in-tag">Compliance</p>
     <h1>Every AI score connects back to the calls behind it</h1>
     <p class="ux-lead">Hear’s AI scores every agent on every call. I designed each score so its evidence is one click away.</p>
-    <dl class="ux-meta">
-      <div><dt>Role</dt><dd>Only designer at Hear</dd></div>
-      <div><dt>In the product</dt><dd>Heatmap, score card</dd></div>
-      <div><dt>Proposal</dt><dd>Explore in Chat</dd></div>
-      <div><dt>Data</dt><dd>Demo numbers</dd></div>
+    <dl class="ux-meta m3">
+      <div><dt>Role</dt><dd>Hear’s only designer<br>The heatmap, built by me</dd></div>
+      <div><dt>In the product</dt><dd>Heatmap, May 2026<br>Score card, 8 Oct 2026</dd></div>
+      <div><dt>Proposal</dt><dd>Explore in Chat<br>Demo data on this page</dd></div>
     </dl>
   </header>
   <div class="ux-vis ux-cover" data-step="0" aria-hidden="true"></div>
+  <p class="ux-cvcap">Selma Kaya’s 58 on Compliance, before any evidence: three questions a score can’t answer on its own.</p>
 
   <section class="ux-ch" id="problem" aria-labelledby="h-problem">
-    <header class="ux-ch-h"><span class="in-n">01 · The problem</span><h2 id="h-problem">A score on its own does not explain much</h2></header>
+    <header class="ux-ch-h"><span class="in-n">01 · The blind score</span><h2 id="h-problem">A score on its own does not explain much</h2></header>
     <div class="ux-row"><h3>Three questions</h3><div class="ux-body">
-      <p>An agent’s scores shape who gets coached, and on what. Selma Kaya has 58 on Compliance. That raises three questions: is it truly low, is it her or the whole team, and why? Without those answers, you either trust the score blindly or ignore it.</p>
-      <ol class="ux-fig ux-flow es-qs" aria-label="The three questions, and what answers each">
-        <li><small>Question 1</small><b>Is it truly low?</b><span class="ux-st ship">The card answers</span></li>
-        <li><small>Question 2</small><b>Her, or the whole team?</b><span class="ux-st ship">The card answers</span></li>
-        <li class="ai"><small>Question 3</small><b>And why?</b><span class="ux-st prop">Ask AI answers</span></li>
-      </ol>
+      <p>An agent’s scores shape <b>who gets coached, and on what</b>. Selma Kaya has 58 on Compliance. That raises three questions: <b>is it truly low, is it her or the whole team, and why?</b> Without the answers, you either trust the score blindly or ignore it.</p>
     </div></div>
   </section>
 
@@ -229,37 +224,45 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
     <header class="ux-ch-h"><span class="in-n">02 · The signal</span><h2 id="h-signal">Only low scores call for attention</h2></header>
     <div class="ux-vis" data-step="1" aria-hidden="true"></div>
     <div class="ux-row"><h3>Split at the pass mark</h3><div class="ux-body">
-      <p>This view shows the whole team: eight agents by seven criteria. I split the color scale at the pass mark of 70: coral under it, blue from 70 up, and stronger the farther a score is from 70. Here, coral marks 10 of 56 scores.</p>
-      <figure class="ux-fig es-scale" aria-label="The color scale: coral under the pass mark of 70, blue from 70 up, stronger the farther a score is from 70">
-        <div class="es-bar2"><span class="lo"></span><span class="hi"></span><i class="pm"><b>70</b></i></div>
-        <div class="es-ends"><span>0</span><span class="m">Under 70 · coral</span><span class="m">70 and up · blue</span><span>100</span></div>
-        <figcaption class="ux-cap">Stronger the farther from 70 · here, 10 of 56 scores are coral</figcaption>
-      </figure>
+      <p>This view shows the whole team: <b>eight agents by seven criteria</b>. I split the color scale at <b>the pass mark of 70</b>: coral under it, blue from 70 up, and stronger the farther a score is from 70. Here, coral marks <b>10 of 56 scores</b>.</p>
+      <p class="ux-rule"><b>Color says pass or fail first.</b> A manager sees which scores need a look before reading a single number.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="decision" aria-labelledby="h-decision">
-    <header class="ux-ch-h"><span class="in-n">03 · The decision</span><h2 id="h-decision">One click answers the first two questions</h2></header>
+    <header class="ux-ch-h"><span class="in-n">03 · The card</span><h2 id="h-decision">One click answers the first two questions</h2></header>
     <div class="ux-vis" data-step="2" aria-hidden="true"></div>
     <div class="ux-row"><h3>Spread by range, not by agent</h3><div class="ux-body">
-      <p>Click Selma’s 58 and a card opens beside it. Is it truly low? It is 15 under the team average, the lowest of 8. Is it her or the team? The spread draws one bar per score range, not per agent, so it reads the same for 8 agents or 1,000. Here, 5 of 8 are under 70, so the card says it may be the process, not the agent. Nothing loads from the AI yet.</p>
+      <p>Click Selma’s 58 and a card opens beside it. Is it truly low? It is <b>15 under the team average, the lowest of 8</b>. Is it her or the team? The spread draws <b>one bar per score range, not per agent</b>, so it reads the same for 8 agents or 1,000. Here, 5 of 8 are under 70, so the card says <b>it may be the process, not the agent</b>. Nothing loads from the AI yet.</p>
       <figure class="ux-fig es-spread" aria-label="One bar per agent stops reading at a thousand agents; twelve score ranges read the same for eight agents or a thousand">
         <div class="es-sp"><svg viewBox="0 0 200 80" aria-hidden="true"><g class="ag"></g></svg><span>One bar per agent<small>8 read, 1,000 don’t</small></span></div>
         <div class="es-sp on"><svg viewBox="0 0 200 80" aria-hidden="true"><g class="rg"></g></svg><span>One bar per range<small>12 ranges, any team size</small></span></div>
       </figure>
+      <p class="ux-rule"><b>Design for the team you don’t have yet.</b> A bar per agent works for eight and breaks at a thousand; twelve ranges read the same at any size.</p>
     </div></div>
   </section>
 
   <section class="ux-ch" id="interaction" aria-labelledby="h-interaction">
-    <header class="ux-ch-h"><span class="in-n">04 · The interaction</span><h2 id="h-interaction">A second click asks the AI</h2></header>
+    <header class="ux-ch-h"><span class="in-n">04 · AI, second</span><h2 id="h-interaction">The AI waits for a second click</h2></header>
     <div class="ux-vis" data-step="3" aria-hidden="true"></div>
     <div class="ux-row"><h3>A separate click, on purpose</h3><div class="ux-body">
-      <p>This step is a proposal, not yet in the product. I made Explore in Chat a separate click, so a stray click does not start an AI conversation. It asks the card’s question and brings in calls behind the score, each with its moment and what Hear found. The answer starts with the team, then names Selma’s most common miss: fees stated after the agreement, in 4 of the 7 calls shown.</p>
+      <p>This step is <b>a proposal, not yet in the product</b>. I made Explore in Chat <b>a separate click</b>, so a stray click does not start an AI conversation. It asks the card’s question and brings in <b>the calls behind the score</b>, each with its moment and what Hear found. The answer starts with the team, then names Selma’s most common miss: <b>fees stated after the agreement, in 4 of the 7 calls shown</b>.</p>
     </div></div>
+    <div class="ux-dd">
+      <div class="ux-pair">
+        <figure class="ux-cd no"><span class="ux-tg"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="ux-scr"><div class="ux-w"><p class="h">Selma Kaya <small>Compliance</small></p><p class="r"><span>Compliance</span><span class="sc">58</span></p><p class="ai"><small>✦ Ask AI</small>Asking about Selma’s 58…</p></div></div>
+          <figcaption>The AI starts on the first click.</figcaption></figure>
+        <figure class="ux-cd yes"><span class="ux-tg"><i aria-hidden="true">✓</i>Do</span>
+          <div class="ux-scr"><div class="ux-w"><p class="h">Selma Kaya <small>Compliance</small></p><p class="r"><span>Against the team</span><span class="mu">15 under average</span></p><p class="r"><span>Rank</span><span class="mu">Lowest of 8</span></p><p class="row" style="margin-top:8px"><span class="pill ink">Explore in Chat</span></p></div></div>
+          <figcaption>The card answers first; the AI is its own click.</figcaption></figure>
+      </div>
+      <p class="ux-rule"><b>The AI is a second step, never the first.</b></p>
+    </div>
   </section>
 
   <section class="ux-ch" id="outcome" aria-labelledby="h-outcome">
-    <header class="ux-ch-h"><span class="in-n">05 · Outcome</span><h2 id="h-outcome">Where it stands</h2></header>
+    <header class="ux-ch-h"><span class="in-n">05 · Where it stands</span><h2 id="h-outcome">Shipped in three days; the AI step is still a proposal</h2></header>
     <div class="ux-row"><h3>Shipped and proposed</h3><div class="ux-body">
       <ol class="ux-fig ux-time" aria-label="Timeline">
         <li class="ship"><time>May 2026</time><b>The compliance heatmap</b><span>Built by me, in the product. Developers later reused it on Agent evaluation.</span></li>
@@ -272,11 +275,11 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
   </section>
 
   <nav class="ux-rail" aria-label="Chapters">
-    <a href="#problem"><i>01</i>Problem</a>
+    <a href="#problem"><i>01</i>Blind score</a>
     <a href="#signal"><i>02</i>Signal</a>
-    <a href="#decision"><i>03</i>Decision</a>
-    <a href="#interaction"><i>04</i>Interaction</a>
-    <a href="#outcome"><i>05</i>Outcome</a>
+    <a href="#decision"><i>03</i>Card</a>
+    <a href="#interaction"><i>04</i>AI, second</a>
+    <a href="#outcome"><i>05</i>Where it stands</a>
     <span class="ux-rail-p" aria-hidden="true"><span></span></span>
   </nav>
 
