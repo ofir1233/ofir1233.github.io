@@ -43,7 +43,7 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 <link rel="stylesheet" href="../v7/hf-story.css?v=11">
 <link rel="stylesheet" href="../v7/intro-hf.css?v=11">
 <link rel="stylesheet" href="../v7/case-flow.css?v=4">
-<link rel="stylesheet" href="../v7/iy-ux.css?v=3">
+<link rel="stylesheet" href="../v7/iy-ux.css?v=6">
 <link rel="icon" href="../favicon.svg?v=1" type="image/svg+xml">
 </head>
 <body>
@@ -207,19 +207,42 @@ addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){
 
   <section class="ux-ch" id="problem" aria-labelledby="h-problem">
     <header class="ux-ch-h"><span class="in-n">03 · The problem</span><h2 id="h-problem">Figma alone is no longer enough</h2></header>
-    <div class="ux-vis" data-step="2" aria-hidden="true"></div>
-    <div class="ux-row"><h3>What a mockup can’t show</h3><div class="ux-body">
-      <p>A mockup has tidy data, one language and one width. The product does not. In Hear a report holds 76 calls where the mockup drew 50, Hebrew reads right to left and turns numbers around, a date depends on the reader’s time zone, and an AI writes answers no one can draw in advance.</p>
-      <table class="ux-fig iy-tbl">
-        <thead><tr><th scope="col"></th><th scope="col">In the mockup</th><th scope="col">In the product</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Calls in a report</th><td>50</td><td>76</td></tr>
-          <tr><th scope="row">Language</th><td>One</td><td>Hebrew too, right to left</td></tr>
-          <tr><th scope="row">A date</th><td>Fixed</td><td>Depends on the reader’s time zone</td></tr>
-          <tr><th scope="row">An answer</th><td>Drawn in advance</td><td>Written by an AI</td></tr>
-        </tbody>
-      </table>
+    <div class="ux-row"><h3>Design against the real thing</h3><div class="ux-body">
+      <p>A mockup has tidy data, one language and one width. The product does not. Three rules I design by, each one checked in the Lab, not in a picture.</p>
     </div></div>
+
+    <div class="iy-dd">
+      <div class="iy-pair">
+        <figure class="iy-c no"><span class="iy-t"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="iy-scr"><div class="iy-win"><p class="iy-h">Data <small>Northwind</small></p>
+            <p class="iy-r"><span>Refunds &amp; Credits</span><em class="lo">38</em></p><p class="iy-r"><span>Online Booking</span><em>82</em></p><p class="iy-r"><span>Trip Status</span><em>71</em></p></div></div>
+          <figcaption>Only the full table is drawn.</figcaption></figure>
+        <figure class="iy-c yes"><span class="iy-t"><i aria-hidden="true">✓</i>Do</span>
+          <div class="iy-scr two"><div class="iy-win iy-empty"><p class="iy-h">Data</p><b>No calls yet</b><span>Upload calls to see them here.</span></div><div class="iy-win iy-empty"><p class="iy-h">Data</p><b>No calls match</b><span>Clear a filter to see more.</span></div></div>
+          <figcaption>The empty table says why it is empty.</figcaption></figure>
+      </div>
+      <p class="iy-rule"><b>Real states:</b> a screen is not only its full version. An empty table has two different reasons, nothing uploaded or nothing matching, and each one says so. This one shipped in Data in May 2026.</p>
+
+      <div class="iy-pair">
+        <figure class="iy-c no"><span class="iy-t"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="iy-scr"><div class="iy-win"><p class="iy-h">Disclosure review</p><p class="iy-r"><span><small>Score</small> 89%</span><span><small>Phone</small> +1 415 555 6137</span></p></div></div>
+          <figcaption>Designed in English, translated later.</figcaption></figure>
+        <figure class="iy-c yes"><span class="iy-t"><i aria-hidden="true">✓</i>Do</span>
+          <div class="iy-scr"><div class="iy-win" dir="rtl"><p class="iy-h">בדיקת גילוי נאות</p><p class="iy-r"><span><small>ציון</small> <bdi dir="ltr">89%</bdi></span><span><small>טלפון</small> <bdi dir="ltr">+1 415 555 6137</bdi></span></p></div></div>
+          <figcaption>Checked in Hebrew, right to left.</figcaption></figure>
+      </div>
+      <p class="iy-rule"><b>Right to left:</b> Hear runs in Hebrew too. The whole row turns around and the numbers inside it must not, so a screen is checked in Hebrew, not only in English.</p>
+
+      <div class="iy-pair">
+        <figure class="iy-c no"><span class="iy-t"><i aria-hidden="true">×</i>Don’t</span>
+          <div class="iy-scr"><div class="iy-win"><p class="iy-h ai">✦ Ask AI</p><p class="iy-ph">Lorem ipsum dolor sit amet.</p></div></div>
+          <figcaption>A box sized for placeholder text.</figcaption></figure>
+        <figure class="iy-c yes"><span class="iy-t"><i aria-hidden="true">✓</i>Do</span>
+          <div class="iy-scr"><div class="iy-win"><p class="iy-h ai">✦ Ask AI</p><p class="iy-ans">Third-party disclosure fired most: 305 of 403 alerts (76%).</p></div></div>
+          <figcaption>Sized for what the model really writes.</figcaption></figure>
+      </div>
+      <p class="iy-rule"><b>AI-written content:</b> an AI writes its answer at run time, and no one can draw it in advance. The box is designed around real answers from a real model, short or long.</p>
+    </div>
   </section>
 
   <section class="ux-ch" id="principle" aria-labelledby="h-principle">

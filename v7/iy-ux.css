@@ -1,14 +1,5 @@
 /* v7 - Hear Design Lab (the Introduction), its own diagrams (owner, 29.11). Names start iy- (intro-hf.css owns ih-). */
 
-/* 03: the mockup against the product */
-.ih.ux-c .iy-tbl{ width:100%; border-collapse:collapse; font-size:14.5px; }
-.ih.ux-c .iy-tbl th, .ih.ux-c .iy-tbl td{ padding:11px 12px 11px 0; text-align:left; vertical-align:baseline; border-bottom:1px solid var(--ux-line); }
-.ih.ux-c .iy-tbl thead th{ padding-top:0; font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); border-bottom-color:var(--ux-ink); }
-.ih.ux-c .iy-tbl thead th:last-child{ color:var(--ux-deep); }
-.ih.ux-c .iy-tbl tbody th{ font-weight:600; color:var(--ux-ink); width:30%; }
-.ih.ux-c .iy-tbl td{ color:var(--ux-soft); }
-.ih.ux-c .iy-tbl td:last-child{ color:var(--ux-ink); }
-
 /* 06: 47 kept of 52 */
 .ih.ux-c .iy-bar{ display:flex; gap:3px; height:34px; }
 .ih.ux-c .iy-bar span{ flex:var(--w) 1 0; display:flex; align-items:center; border-radius:6px; }
@@ -18,3 +9,44 @@
 .ih.ux-c .iy-kept .ux-cap{ margin-top:10px; }
 .ih.ux-c .iy-kept .ux-cap span{ color:#B5371D; }
 
+
+
+/* 03 (owner, 29.11: "how would Yi Xiang do this part?"): a guideline, not a scene. Three Don't / Do pairs side by side across the
+   column, each a small screen in Hear's look on a pale ground, with a red or green rule on top and a tag; under each pair one
+   bold rule and its reason. */
+.ih.ux-c .iy-dd{ margin-top:36px; }
+.ih.ux-c .iy-pair{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.ih.ux-c .iy-pair + .iy-rule + .iy-pair{ margin-top:40px; }
+.ih.ux-c .iy-c{ position:relative; margin:0; padding:14px; border-radius:14px; background:#eeece8; overflow:hidden; }
+.ih.ux-c .iy-c::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; }
+.ih.ux-c .iy-c.no::before{ background:#FF6F52; } .ih.ux-c .iy-c.yes::before{ background:#4BA373; }
+.ih.ux-c .iy-t{ display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px 0 4px; border-radius:999px; font-size:13px; font-weight:600; color:#fff; }
+.ih.ux-c .iy-t i{ display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; background:#fff; font-style:normal; font-size:11px; line-height:1; }
+.ih.ux-c .no .iy-t{ background:#FF6F52; } .ih.ux-c .no .iy-t i{ color:#FF6F52; }
+.ih.ux-c .yes .iy-t{ background:#4BA373; } .ih.ux-c .yes .iy-t i{ color:#4BA373; }
+.ih.ux-c .iy-scr{ display:grid; place-items:center; min-height:150px; margin-top:12px; padding:18px; border-radius:10px; background:#fff; box-shadow:inset 0 0 0 1px rgba(16,34,60,.06); }
+.ih.ux-c .iy-scr.two{ grid-template-columns:1fr 1fr; gap:10px; }
+.ih.ux-c .iy-c figcaption{ margin-top:10px; font-size:14px; line-height:1.4; color:var(--ux-mute); }
+.ih.ux-c .iy-rule{ max-width:none; margin:14px 0 0; font-size:16px; line-height:1.55; color:var(--ux-mute); }
+.ih.ux-c .iy-rule b{ color:var(--ux-ink); font-weight:600; }
+
+/* the small screens, in Hear's look (Byrd, ink, Hear blue, coral only for a low score, lilac for the AI) */
+.ih.ux-c .iy-win{ width:100%; max-width:280px; box-sizing:border-box; padding:12px 14px; border-radius:12px; background:#fff; font-family:"Byrd", system-ui, sans-serif; color:#181818;
+  box-shadow:0 0 0 1px rgba(16,34,60,.08), 0 10px 24px -14px rgba(10,40,80,.35); }
+.ih.ux-c .iy-h{ margin:0 0 8px; font-size:14px; font-weight:600; }
+.ih.ux-c .iy-h small{ margin-left:6px; font-size:12px; font-weight:400; color:#6A7078; }
+.ih.ux-c .iy-h.ai{ color:#7A3E98; }
+.ih.ux-c .iy-r{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0; padding:6px 0; border-top:1px solid rgba(24,36,48,.08); font-size:13px; }
+.ih.ux-c .iy-r small{ color:#6A7078; font-size:12px; }
+.ih.ux-c .iy-r em{ font-style:normal; min-width:30px; height:20px; display:inline-grid; place-items:center; border-radius:999px; background:#DCEFFE; color:#0B4F8A; font-size:12px; font-weight:600; }
+.ih.ux-c .iy-r em.lo{ background:#FF6F52; color:#fff; }
+.ih.ux-c .iy-empty{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:110px; }
+.ih.ux-c .iy-empty b{ margin-top:auto; font-size:13.5px; font-weight:600; }
+.ih.ux-c .iy-empty span{ font-size:12px; line-height:1.35; color:#6A7078; }
+.ih.ux-c .iy-ph{ margin:0; padding:8px 10px; border-radius:8px; background:#F4E5F8; font-size:13px; color:#9a86a3; }
+.ih.ux-c .iy-ans{ margin:0; padding:8px 10px; border-radius:8px; background:#F4E5F8; font-size:13px; line-height:1.45; color:#3d444c; }
+
+@media (max-width:860px){
+  .ih.ux-c .iy-pair{ grid-template-columns:1fr; gap:12px; }
+  .ih.ux-c .iy-scr{ min-height:0; }
+}
