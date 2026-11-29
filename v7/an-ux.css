@@ -1,0 +1,41 @@
+/* v7 - Workflows, its own diagrams (owner, 29.11). The column, chapters, rail, card chains and timeline are v7/case-flow.css. */
+
+/* 01: what a finding says, and the two things it does not */
+.an.ux-c .an-say{ list-style:none; padding:0; }
+.an.ux-c .an-say li{ display:grid; grid-template-columns:22px 150px minmax(0, 1fr); gap:12px; align-items:baseline; padding:12px 0; border-top:1px solid var(--ux-line); }
+.an.ux-c .an-say li:last-child{ border-bottom:1px solid var(--ux-line); }
+.an.ux-c .an-say i{ position:relative; top:3px; width:16px; height:16px; border-radius:50%; }
+.an.ux-c .an-say .y i{ background:#DBEFE3; } .an.ux-c .an-say .y i::after{ content:""; position:absolute; left:5px; top:3px; width:4px; height:7px; border:solid #226A45; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+.an.ux-c .an-say .n i{ box-shadow:inset 0 0 0 1.5px #FF6F52; } .an.ux-c .an-say .n i::after{ content:""; position:absolute; left:4px; top:7.25px; width:8px; height:1.5px; background:#FF6F52; }
+.an.ux-c .an-say b{ font-size:15.5px; font-weight:600; color:var(--ux-ink); }
+.an.ux-c .an-say span{ font-size:15px; color:var(--ux-mute); }
+.an.ux-c .an-say .n span{ color:#B5371D; }
+
+/* 02: the end state branches */
+.an.ux-c .an-states li.end{ box-shadow:inset 0 0 0 1.5px var(--ux-ink); }
+.an.ux-c .an-states em{ font-style:normal; font-weight:400; color:var(--ux-soft); }
+
+/* 03: three steps today, one tap in mine */
+.an.ux-c .an-ba{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.an.ux-c .an-ba > div{ padding:14px 16px 16px; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); }
+.an.ux-c .an-ba .an-a{ box-shadow:inset 0 0 0 1.5px var(--ux-blue); }
+.an.ux-c .an-ba small{ display:block; font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.an.ux-c .an-ba .an-a small{ color:var(--ux-deep); }
+.an.ux-c .an-ba ol{ margin:12px 0 0; padding:0 0 0 18px; font-size:14.5px; line-height:1.4; color:var(--ux-mute); }
+.an.ux-c .an-ba ol li + li{ margin-top:6px; }
+.an.ux-c .an-ba ol li::marker{ font:500 11px "Geist Mono", ui-monospace, monospace; color:var(--ux-soft); }
+.an.ux-c .an-ba .an-a ol{ list-style:none; padding:0; }
+.an.ux-c .an-chip{ display:inline-flex; align-items:center; height:30px; padding:0 13px; border-radius:999px; background:#232323; color:#fff; font-size:13px; font-weight:500; }
+.an.ux-c .an-ba p{ margin:10px 0 0; font-size:14.5px; line-height:1.4; color:var(--ux-mute); }
+
+/* 05: the five reasons Hear asks for, the one this card closed with */
+.an.ux-c .an-rs{ display:flex; flex-wrap:wrap; gap:8px; }
+.an.ux-c .an-rs span{ display:inline-flex; align-items:center; height:30px; padding:0 13px; border-radius:999px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--ux-line); font-size:13px; font-weight:500; color:var(--ux-mute); }
+.an.ux-c .an-rs span.on{ background:#DBEFE3; color:#226A45; box-shadow:none; }
+.an.ux-c .an-why .ux-cap{ margin-top:12px; }
+
+@media (max-width:860px){
+  .an.ux-c .an-say li{ grid-template-columns:22px minmax(0, 1fr); }
+  .an.ux-c .an-say span{ grid-column:2; }
+  .an.ux-c .an-ba{ grid-template-columns:1fr; }
+}
