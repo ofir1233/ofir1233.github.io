@@ -1,24 +1,13 @@
-/* v7 - Topics, the UX layer (owner, 29.11: "show UX knowledge"; reference: a case study with a quiet first screen, a fact strip,
-   named chapters, a chapter list that follows the reader, and diagrams in place of paragraphs).
-   1. On a wide screen the opening holds the first screen alone: its fact strip ends level with the foot of the painted stage, so
-      step 01 starts below the fold.
+/* v7 - Topics, the UX layer (owner, 29.11: "show UX knowledge", "the structure like his, content centred"; reference: a case study
+   in one centred column with a quiet opening, a fact strip, named chapters, a chapter list that follows the reader, and diagrams in
+   place of paragraphs).
    2. Step 03's plot: the thirteen topics by calls and score, the Topics screen's own demo data (as in v7/topics-hf.js).
    3. The chapter rail in the left margin: it comes in once the opening has gone, marks the chapter being read and fills a hairline
       with how far the reader is through the case. Shown only where the margin has room for it. */
 (() => {
   const page = document.querySelector('.in-page.tq-hf');
   if (!page) return;
-  const hero = page.querySelector('.in-hero'), stage = page.querySelector('.in-stage');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* 1. the opening fills the first screen down to the stage's foot */
-  const wide = () => innerWidth >= 1100;
-  const sizeHero = () => {
-    if (!wide() || !stage) { hero.style.minHeight = ''; return; }
-    // the stage's foot on the first screen: its sticky top plus its height (the same at any scroll)
-    const top = hero.getBoundingClientRect().top + scrollY, foot = (parseFloat(getComputedStyle(stage).top) || 0) + stage.offsetHeight;
-    hero.style.minHeight = Math.max(0, Math.round(foot - top)) + 'px';
-  };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 2. calls against score */
   const T = [['Online Booking', 4412, 43], ['Trip Status', 3968, 63], ['E-ticket Delivery', 2451, 72], ['Itinerary Questions', 2377, 43],
@@ -48,7 +37,8 @@
   const links = rail ? [...rail.querySelectorAll('a')] : [];
   const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
   const fill = rail && rail.querySelector('.ux-rail-p span');
-  const room = () => { const r = page.querySelector('.in-steps').getBoundingClientRect(); return wide() && r.left >= 180; };
+  const wide = () => innerWidth >= 1100;
+  const room = () => { const r = page.querySelector('.ux-hero').getBoundingClientRect(); return wide() && r.left >= 190; };
   /* where the margin is too narrow for the rail, the chapter reads on from the case's name in the top bar, as a running head:
      "Topics · 03 The decision". The old line lifts and fades (160ms), the new one rises (220ms, after 60ms), as on the other cases */
   const runCh = document.querySelector('.tb-run .tb-ch');
@@ -83,7 +73,7 @@
     scrollTo({ top: scrollY + r.top - innerHeight * .52 + 40, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
-  const all = () => { sizeHero(); plot(); spy(); };
+  const all = () => { plot(); spy(); };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(all, 120); });
   all();

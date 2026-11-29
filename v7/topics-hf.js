@@ -4,11 +4,23 @@
    painted sky. The boxes take the Topics screen's own five blues (hear-v7/plan/topics/topics.css): the lower the score, the deeper the
    blue. The rows are calls from the Data screen's demo (hear-v7/plan/screens/screens.js); the topics, scores and Ask AI's answer are
    the Topics screen's demo data. */
+/* 29.11 (owner: "the structure like his, content centred"): the page is one centred column, and each chapter draws its own scene from
+   the template #tq-stage, held at its step. When a scene comes into view it plays in from the step before, so the story still moves. */
 (() => {
-  const sv = document.getElementById('in-sv');
-  if (!sv) return;
-  const stage = sv.parentElement, steps = [...document.querySelectorAll('.in-st')], meter = stage.querySelector('.in-meter');
-  const mk = (tag, cls, id) => { const e = document.createElement(tag); e.className = cls; if (id) e.id = id; sv.append(e); return e; };
+  const tpl = document.getElementById('tq-stage'), holders = [...document.querySelectorAll('.ux-vis[data-step]')];
+  if (!tpl || !holders.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scenes = holders.map(h => { h.append(tpl.content.cloneNode(true)); return scene(h.querySelector('.in-stage'), +h.dataset.step); });
+  addEventListener('resize', () => scenes.forEach(f => f.resize()));
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); scenes[holders.indexOf(e.target)].play(); } }), { threshold: .45 });
+    holders.forEach(h => io.observe(h));
+  } else scenes.forEach(f => f.play());
+})();
+
+function scene(stage, N) {
+  const sv = stage.querySelector('.in-sv');
+  const mk = (tag, cls, id) => { const e = document.createElement(tag); e.className = cls; if (id) e.dataset.k = id; sv.append(e); return e; };
   const esc = s => s.replace(/&/g, '&amp;');
 
   /* the topics: name, calls, score (the equal-weight average of satisfaction, silence time and handle time) */
@@ -29,7 +41,7 @@
       `<b>${esc(n)}</b><small>${c.toLocaleString('en-US')} calls</small><span class="sc">${s}</span>`; return e; });
   const OPS = ['List', 'Flow', 'Circles', 'Boxes'].map((t, i) => { const e = mk('div', 'in-op' + (i === 3 ? ' on' : ''), 'o' + i); e.textContent = t; return e; });
   const LB = Array.from({ length: 2 }, (_, i) => mk('div', 'in-lb', 'b' + i));
-  const W = ['tw', 'sp', 'ap'].map(id => document.getElementById(id));
+  const W = ['tw', 'sp', 'ap'].map(id => { const e = sv.querySelector('.w-' + id); e.dataset.k = id; return e; });
 
   /* a squarified treemap of the topics inside one rectangle, 4px between boxes */
   const tree = (x, y, w, h) => {
@@ -60,11 +72,11 @@
   const layout = (RW, RH) => { const S = [], HD = 52, NB = 44;
     // 1. a table of calls: the same thirteen shapes are its rows, and nothing says which topic a call is
     S[0] = (() => { const o = { tw: [0, 0, RW, RH - NB, 1] }, rh = (RH - NB - HD - 8) / 13;
-      BX.forEach((b, i) => { o[b.id] = [0, HD + i * rh, RW, rh, 1, 0, 'row'] });
+      BX.forEach((b, i) => { o[b.dataset.k] = [0, HD + i * rh, RW, rh, 1, 0, 'row'] });
       return { o, lb: [{ t: '22,150 calls in one table. No topics.', x: 0, y: RH - 32 }] }; })();
     // 2. four shapes tried, boxes chosen
     S[1] = (() => { const o = { tw: [0, 48, RW, RH - 48 - NB, 1] }, cw = (RW - 24) / 4;
-      OPS.forEach((e, i) => { o[e.id] = [i * (cw + 8), 0, cw, 34, 1]; });
+      OPS.forEach((e, i) => { o[e.dataset.k] = [i * (cw + 8), 0, cw, 34, 1]; });
       boxes(o, 10, 48 + HD, RW - 20, RH - 48 - NB - HD - 10);
       return { o, lb: [{ t: 'Size is calls · Shade is score, darker is lower', x: 0, y: RH - 32 }] }; })();
     // 3. the most to gain, beside the lowest score
@@ -82,27 +94,25 @@
   const apply = (n, force) => {
     if (n === cur && !force) return;
     const back = n < cur; cur = n; sv.dataset.s = n;
-    stage.style.setProperty('--s', n); stage.style.setProperty('--sky', (n / (steps.length - 1) * 100).toFixed(1) + '%');
+    stage.style.setProperty('--s', n); stage.style.setProperty('--sky', (n / 3 * 100).toFixed(1) + '%');
     const { o, lb, tag = {} } = S[n];
-    ALL.forEach(el => {
-      const v = o[el.id] || [...(last[el.id] || [200, 200, 0, 0]).slice(0, 4), 0];
-      last[el.id] = v;
+    ALL.forEach(el => { const id = el.dataset.k;
+      const v = o[id] || [...(last[id] || [200, 200, 0, 0]).slice(0, 4), 0];
+      last[id] = v;
       const [x, y, w, h, op, r = 0, cls = ''] = v;
       el.style.transform = `translate(${x}px, ${y}px)` + (r ? ` rotate(${r}deg)` : '');
       el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.opacity = op;
-      if (el.classList.contains('in-bx')) { const k = +el.id.slice(1);
+      if (el.classList.contains('in-bx')) { const k = +id.slice(1);
         ['row', 'tiny', 'mini', 'lit'].forEach(c => el.classList.toggle(c, cls.split(' ').includes(c)));
         if (tag[k]) el.dataset.tag = tag[k]; else delete el.dataset.tag;
         el.style.setProperty('--dl', (back ? 12 - k : k) * 30 + 'ms'); }
-      else if (el.classList.contains('in-op')) el.style.setProperty('--dl', +el.id.slice(1) * 70 + 'ms');
+      else if (el.classList.contains('in-op')) el.style.setProperty('--dl', +id.slice(1) * 70 + 'ms');
       else el.style.setProperty('--dl', '0ms');
     });
     LB.forEach(b => { b.style.opacity = 0; });
     clearTimeout(lbT);
     lbT = setTimeout(() => LB.forEach((b, i) => { const l = lb[i]; if (!l) return;
       b.innerHTML = l.t; b.style.transform = `translate(${l.x}px, ${l.y}px)`; b.style.opacity = 1; }), first ? 0 : 700);
-    steps.forEach((s, i) => s.classList.toggle('on', i === n));
-    [...meter.children].forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   };
 
   /* fit the room into the stage, inside its margin of sky */
@@ -110,20 +120,15 @@
     sv.style.width = RW + 'px'; sv.style.height = RH + 'px';
     sv.style.transform = `translate(${m.x + (w - RW * s) / 2}px, ${m.t + (h - RH * s) / 2}px) scale(${s})`;
     S = layout(RW, RH); };
-  /* the step in front is the last one whose top has passed the reading line; on a phone the line sits just under the stage */
-  const line = () => innerWidth <= 860 ? stage.getBoundingClientRect().bottom + 90 : innerHeight * .52;
-  const pick = () => { const m = line(); let n = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < m) n = i; }); apply(n); };
-  let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, { passive: true });
-  addEventListener('resize', () => { sv.classList.add('still'); fit(); apply(cur, true); requestAnimationFrame(() => sv.classList.remove('still')); });
-
-  steps.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + steps[i].querySelector('h2').textContent); meter.append(b);
-    b.addEventListener('click', () => { const r = steps[i].getBoundingClientRect(); scrollTo({ top: scrollY + r.top - line() + 40, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); });
 
   /* Hear's world: a cloud far behind and one in front, low on the left, from the home page's art (as in v7/wf-story.js) */
   const art = (cls, name) => { const p = document.createElement('picture'); p.className = 'hf-art ' + cls; p.setAttribute('aria-hidden', 'true');
     p.innerHTML = `<source type="image/avif" srcset="../img/topics/${name}.avif?v=1"><img src="../img/topics/${name}.webp" alt="" decoding="async" draggable="false">`; return p; };
-  sv.before(art('hf-cb', 'cloud-back')); sv.after(art('hf-cf', 'cloud-front'));
-
-  sv.classList.add('still'); fit(); pick(); first = false;
-  requestAnimationFrame(() => requestAnimationFrame(() => sv.classList.remove('still')));
-})();
+  /* drawn at its own step, still; play() brings it in from the step before */
+  sv.classList.add('still'); fit(); apply(N > 0 ? N - 1 : 0, true); if (N === 0) apply(0, true);
+  const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => sv.classList.remove('still')));
+  return {
+    play() { if (N === 0) { first = false; settle(); return; } settle(); setTimeout(() => { first = false; apply(N); }, 60); },
+    resize() { sv.classList.add('still'); fit(); apply(cur, true); settle(); }
+  };
+}

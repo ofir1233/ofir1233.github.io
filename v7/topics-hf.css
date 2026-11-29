@@ -1,4 +1,5 @@
-/* v7 - Topics in high fidelity (work/topics.html, v7/topics-hf.js), owner 25.11. The page, the steps and the stage come from
+/* 29.11: the windows are matched by class as well as id (:is keeps the id's weight), so the scene can be drawn once per chapter.
+   v7 - Topics in high fidelity (work/topics.html, v7/topics-hf.js), owner 25.11. The page, the steps and the stage come from
    v7/intro.css; Hear's look and the painted stage from v7/hf-story.css. The shapes move as in the wireframe (position, size and fade,
    staggered by --dl); here they are drawn as Hear draws them. Every corner, text size and depth is one of the kit's tokens
    (owner, 25.11: "every box speaks a slightly different language"). */
@@ -23,18 +24,18 @@
 .tq-hf .in-w .bar .hf-lb{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
 /* the window's title changes with the step: a table of calls, then the topics */
-#tw .bar b{ transition:opacity .3s ease .2s; }
-#tw .bar .t1{ position:absolute; left:16px; opacity:0; }
-.tq:not([data-s="0"]) #tw .t0{ opacity:0; } .tq:not([data-s="0"]) #tw .t1{ opacity:1; }
+:is(.w-tw, #tw) .bar b{ transition:opacity .3s ease .2s; }
+:is(.w-tw, #tw) .bar .t1{ position:absolute; left:16px; opacity:0; }
+.tq:not([data-s="0"]) :is(.w-tw, #tw) .t0{ opacity:0; } .tq:not([data-s="0"]) :is(.w-tw, #tw) .t1{ opacity:1; }
 /* the count stands 8px after "Topics", as it does after "Online Booking" ("Topics" is 13px wider than the "Calls" it replaces) */
-#tw .bar .hf-lb{ margin-left:13px; }
-.tq[data-s="3"] #tw .bar .hf-lb{ opacity:0; }
+:is(.w-tw, #tw) .bar .hf-lb{ margin-left:13px; }
+.tq[data-s="3"] :is(.w-tw, #tw) .bar .hf-lb{ opacity:0; }
 
 /* the map of topics is set into the window: one well behind the boxes, 6px inside the plate's rim and 6px around the map, so a
    box that steps back in step 3 leaves its place in the well. It comes in as the rows turn into boxes */
-#tw::after{ content:""; position:absolute; left:6px; right:6px; top:48px; bottom:6px; border-radius:var(--r-well); background:var(--well); box-shadow:var(--well-sh);
+:is(.w-tw, #tw)::after{ content:""; position:absolute; left:6px; right:6px; top:48px; bottom:6px; border-radius:var(--r-well); background:var(--well); box-shadow:var(--well-sh);
   opacity:0; transition:opacity .3s ease; }
-.tq:is([data-s="1"], [data-s="2"]) #tw::after{ opacity:1; transition:opacity .45s ease .35s; }
+.tq:is([data-s="1"], [data-s="2"]) :is(.w-tw, #tw)::after{ opacity:1; transition:opacity .45s ease .35s; }
 
 /* a topic: a box sized by calls, shaded by score in the Topics screen's five blues, deeper is lower. Every box has one anatomy:
    12px of air, the name, its calls 4px under it, the score on the floor */
@@ -84,9 +85,9 @@
   font-size:var(--t-md); font-weight:500; line-height:1.2; color:var(--h-ink2); white-space:nowrap; transition:opacity .4s ease; }
 
 /* Online Booking: its score and the three behind it; handle time is the weak one, and the line under them says why and what first */
-#sp .bar{ height:48px; }
+:is(.w-sp, #sp) .bar{ height:48px; }
 /* the three scores are one figure, set in one well under the title (16px in, as the title; 4px of air around the rows) */
-#sp::before{ content:""; position:absolute; left:16px; right:16px; top:44px; height:80px; border-radius:var(--r-well); background:var(--well); box-shadow:var(--well-sh); }
+:is(.w-sp, #sp)::before{ content:""; position:absolute; left:16px; right:16px; top:44px; height:80px; border-radius:var(--r-well); background:var(--well); box-shadow:var(--well-sh); }
 /* the topic's score is the kit's score pill in the topic's own blue (43 is the box's shade, not an alert) */
 .tq-pill{ margin-left:auto; background:var(--h-blue); color:#fff; }
 .tq-sc{ position:relative; display:grid; grid-template-columns:152px minmax(0, 1fr) 24px; align-items:center; column-gap:12px; height:24px; margin:0 20px; padding:0 8px; font-size:var(--t-md); font-weight:500; color:var(--h-ink2); }
@@ -103,7 +104,7 @@
 .tq-sc.hot{ border-radius:var(--r-ctl); transition:background-color .2s ease, box-shadow .2s ease; }
 .tq[data-s="3"] .tq-sc.hot{ background:var(--lit); box-shadow:var(--lit-sh); transition-delay:.35s; }
 /* the well gives the pressed row a little more floor, so the two rims do not pinch at the bottom corners */
-.tq[data-s="3"] #sp::before{ height:82px; }
+.tq[data-s="3"] :is(.w-sp, #sp)::before{ height:82px; }
 .tq[data-s="3"] .tq-why{ display:none; }
 /* the two answers, why and what first, are one kind of part: the well, a small blue overline, the line in the kit's ink */
 .tq-why, .tq-fix{ border-radius:var(--r-well); background:var(--well); box-shadow:var(--well-sh); font-size:var(--t-md); font-weight:500; line-height:1.4; color:var(--h-ink); }
@@ -127,12 +128,12 @@
 .tq-src{ margin:12px 16px 0 !important; font-size:var(--t-sm); font-weight:500; line-height:1.3; color:var(--h-mut); }
 
 /* the panels' parts come in after the boxes have moved, one after another; they leave at once */
-#sp > *:not(.bar), #ap > *:not(.bar){ opacity:0; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease; }
-.tq[data-s="3"] #sp > *:not(.bar){ opacity:1; transform:none; transition:none; }
-.tq[data-s="2"] #sp > *:not(.bar), .tq[data-s="3"] #ap > *:not(.bar){ opacity:1; transform:none; transition:opacity .45s ease var(--a), transform .6s cubic-bezier(.2,.8,.2,1) var(--a); }
-#sp .tq-sc:nth-of-type(2){ --a:.45s; } #sp .tq-sc:nth-of-type(3){ --a:.55s; } #sp .tq-sc:nth-of-type(4){ --a:.65s; } #sp .tq-why{ --a:1.1s; }
-#ap .tq-q{ --a:.75s; } #ap .tq-lead{ --a:1.3s; }
-#ap .tq-as{ --a:1.5s; } #ap .tq-fix{ --a:2.1s; } #ap .tq-src{ --a:2.5s; }
+:is(.w-sp, #sp) > *:not(.bar), :is(.w-ap, #ap) > *:not(.bar){ opacity:0; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease; }
+.tq[data-s="3"] :is(.w-sp, #sp) > *:not(.bar){ opacity:1; transform:none; transition:none; }
+.tq[data-s="2"] :is(.w-sp, #sp) > *:not(.bar), .tq[data-s="3"] :is(.w-ap, #ap) > *:not(.bar){ opacity:1; transform:none; transition:opacity .45s ease var(--a), transform .6s cubic-bezier(.2,.8,.2,1) var(--a); }
+:is(.w-sp, #sp) .tq-sc:nth-of-type(2){ --a:.45s; } :is(.w-sp, #sp) .tq-sc:nth-of-type(3){ --a:.55s; } :is(.w-sp, #sp) .tq-sc:nth-of-type(4){ --a:.65s; } :is(.w-sp, #sp) .tq-why{ --a:1.1s; }
+:is(.w-ap, #ap) .tq-q{ --a:.75s; } :is(.w-ap, #ap) .tq-lead{ --a:1.3s; }
+:is(.w-ap, #ap) .tq-as{ --a:1.5s; } :is(.w-ap, #ap) .tq-fix{ --a:2.1s; } :is(.w-ap, #ap) .tq-src{ --a:2.5s; }
 
 @media (max-width: 860px){
   /* the phone's table rows are 17px tall: the score keeps the kit's shape one size down, so two never touch */
@@ -142,7 +143,7 @@
   .tq-why{ margin:10px 16px 0 !important; padding:4px 12px; font-size:var(--t-sm); }
   /* Ask AI is the tallest window: its head and rows close up, the first fix takes the cause strip's shape (overline beside
      the line) and the source line is left to the desktop, so nothing is cut by the window's floor */
-  #ap .bar{ height:40px; padding-top:12px; }
+  :is(.w-ap, #ap) .bar{ height:40px; padding-top:12px; }
   .tq-lead, .tq-as, .tq-fix{ margin-left:16px !important; margin-right:16px !important; }
   .tq-lead{ margin-top:8px !important; }
   .tq-as{ margin-top:4px !important; }
@@ -152,4 +153,4 @@
   .tq-lead, .tq-as li, .tq-fix{ font-size:var(--t-sm); }
   .tq-src{ display:none; }
 }
-@media (prefers-reduced-motion: reduce){ .in-bx > *, #sp > *, #ap > *, .tq-sc i::after{ transition:none !important; } }
+@media (prefers-reduced-motion: reduce){ .in-bx > *, :is(.w-sp, #sp) > *, :is(.w-ap, #ap) > *, .tq-sc i::after{ transition:none !important; } }
