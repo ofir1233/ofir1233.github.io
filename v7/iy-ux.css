@@ -50,3 +50,109 @@
   .ih.ux-c .iy-pair{ grid-template-columns:1fr; gap:12px; }
   .ih.ux-c .iy-scr{ min-height:0; }
 }
+
+/* ── The page in Yi Xiang's pattern (owner, 29.11: "work the whole page the way he would") ───────────────────────────────────── */
+
+/* key words in the running text carry weight, so the page can be read by skimming */
+.ih.ux-c .ux-body > p b{ font-weight:600; color:var(--ux-ink); }
+.ih.ux-c .ux-row + .ux-row{ margin-top:28px; }
+
+/* the opening's facts: three columns, two short lines each */
+.ih.ux-c .iy-meta{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+
+/* the cover: the same screen twice, side by side: a picture of it, then the Lab running it */
+.ih.ux-c .iy-cover .in-stage{ display:grid; place-items:center; }
+.ih.ux-c .iy-cmp{ position:relative; z-index:1; width:88%; display:grid; grid-template-columns:minmax(0, 1fr) 36px minmax(0, 1.12fr); align-items:stretch; }
+.ih.ux-c .iy-side{ display:flex; flex-direction:column; gap:10px; }
+.ih.ux-c .iy-arr{ position:relative; align-self:center; height:1.5px; margin:0 8px; background:rgba(255,255,255,.75); }
+.ih.ux-c .iy-arr::after{ content:""; position:absolute; right:0; top:-3.5px; width:7px; height:7px; border-top:1.5px solid rgba(255,255,255,.75); border-right:1.5px solid rgba(255,255,255,.75); transform:rotate(45deg); }
+.ih.ux-c .iy-card{ width:100%; box-sizing:border-box; padding:20px 22px; border-radius:16px; background:#fff; font-family:"Byrd", system-ui, sans-serif; color:#181818;
+  box-shadow:0 0 0 1px rgba(16,34,60,.06), 0 22px 44px -22px rgba(10,40,80,.5); }
+.ih.ux-c .iy-mock .iy-card{ background:#f3f3f1; color:#6A7078; box-shadow:inset 0 0 0 1.5px #CBD3DA; }
+.ih.ux-c .iy-card p{ margin:0; }
+.ih.ux-c .iy-k{ font-size:17px; font-weight:600; }
+.ih.ux-c .iy-d{ display:inline-block; margin-top:8px !important; padding:4px 12px; border-radius:999px; box-shadow:inset 0 0 0 1.5px #CBD3DA; font-size:13px; }
+.ih.ux-c .iy-n{ margin-top:12px; padding:8px 12px; border-radius:10px; box-shadow:inset 0 0 0 1px #CBD3DA; }
+.ih.ux-c .iy-n.on{ background:#DCEFFE; box-shadow:inset 0 0 0 1.5px #63BEFE; }
+.ih.ux-c .iy-n small{ display:block; font-size:12px; color:#6A7078; }
+.ih.ux-c .iy-n b{ font-size:26px; font-weight:600; letter-spacing:-.02em; }
+.ih.ux-c .iy-line{ display:flex; justify-content:space-between; margin-top:10px !important; font-size:13.5px; }
+.ih.ux-c .iy-ai{ margin-top:10px; padding:8px 12px; border-radius:10px; background:#F4E5F8; }
+.ih.ux-c .iy-mock .iy-ai{ background:#ecebe8; }
+.ih.ux-c .iy-ai small{ font-size:12.5px; font-weight:600; color:#7A3E98; }
+.ih.ux-c .iy-mock .iy-ai small{ color:#8a8f96; }
+.ih.ux-c .iy-ai p{ margin-top:4px !important; font-size:13.5px; line-height:1.4; }
+.ih.ux-c .iy-lb{ align-self:flex-start; height:26px; display:inline-flex; align-items:center; padding:0 11px; border-radius:999px; background:rgba(255,255,255,.85); color:#5f656d; font:500 12px/1 "Geist Mono", ui-monospace, monospace; letter-spacing:.03em; text-transform:uppercase; }
+.ih.ux-c .iy-lb.on{ background:#fff; color:#0B6FCF; }
+.ih.ux-c .iy-cap{ margin-top:12px; font-size:14px; line-height:1.45; color:var(--ux-mute); }
+
+/* 01: the one number of the context */
+.ih.ux-c .iy-big{ display:grid; grid-template-columns:1fr 40px 1fr; align-items:center; max-width:480px; }
+.ih.ux-c .iy-big > div{ padding:14px 16px; border-radius:10px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); }
+.ih.ux-c .iy-big > div.on{ box-shadow:inset 0 0 0 1.5px var(--ux-blue); }
+.ih.ux-c .iy-big b{ display:block; font-size:34px; line-height:1; font-weight:600; letter-spacing:-.03em; color:var(--ux-soft); }
+.ih.ux-c .iy-big .on b{ color:var(--ux-deep); }
+.ih.ux-c .iy-big span{ display:block; margin-top:6px; font-size:13.5px; color:var(--ux-mute); }
+.ih.ux-c .iy-big > i{ position:relative; height:1.5px; margin:0 8px; background:#a9a49c; }
+.ih.ux-c .iy-big > i::after{ content:""; position:absolute; right:0; top:-3px; width:5px; height:5px; border-top:1.5px solid #a9a49c; border-right:1.5px solid #a9a49c; transform:rotate(45deg); }
+
+/* 03: where a design first meets the real thing */
+.ih.ux-c .iy-when{ display:grid; gap:12px; }
+.ih.ux-c .iy-wr{ display:grid; grid-template-columns:110px minmax(0, 1fr); align-items:center; gap:12px; }
+.ih.ux-c .iy-wr small{ font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.ih.ux-c .iy-wr ol{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+.ih.ux-c .iy-wr li{ position:relative; padding:9px 10px; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); font-size:13.5px; line-height:1.3; color:var(--ux-ink); }
+.ih.ux-c .iy-wr li + li::before{ content:""; position:absolute; left:-12px; top:50%; width:8px; height:1.5px; background:#a9a49c; }
+.ih.ux-c .iy-wr li.hit.no{ background:#FFE3DB; box-shadow:inset 0 0 0 1.5px #FF6F52; color:#B5371D; font-weight:600; }
+.ih.ux-c .iy-wr li.hit.yes{ background:#DBEFE3; box-shadow:inset 0 0 0 1.5px #4BA373; color:#226A45; font-weight:600; }
+
+/* 04: the design system as a spec strip */
+.ih.ux-c .iy-spec{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:28px 0 0; border-top:1px solid var(--ux-ink); }
+.ih.ux-c .iy-spec div{ padding:12px 12px 12px 0; border-bottom:1px solid var(--ux-line); }
+.ih.ux-c .iy-spec dt{ font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.ih.ux-c .iy-spec dd{ margin:6px 0 0; font-size:15px; color:var(--ux-ink); }
+.ih.ux-c .iy-spec dd b{ font-size:20px; font-weight:600; }
+
+/* 05: some key results */
+.ih.ux-c .iy-res{ padding:18px 20px 20px; border-radius:12px; background:#fff; box-shadow:inset 0 0 0 1px var(--ux-line); }
+.ih.ux-c .iy-res-h{ margin:0; font-size:15px; font-weight:600; color:var(--ux-ink); }
+.ih.ux-c .iy-res dl{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin:14px 0 16px; }
+.ih.ux-c .iy-res dt{ font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); }
+.ih.ux-c .iy-res dd{ margin:6px 0 0; font-size:30px; line-height:1; font-weight:600; letter-spacing:-.02em; color:var(--ux-ink); font-variant-numeric:tabular-nums; }
+.ih.ux-c .iy-res .k dd{ color:#226A45; } .ih.ux-c .iy-res .r dd{ color:#B5371D; }
+.ih.ux-c .iy-res .iy-bar{ height:10px; }
+.ih.ux-c .iy-res .iy-bar span{ border-radius:3px; }
+
+@media (max-width:860px){
+  .ih.ux-c .iy-meta{ grid-template-columns:1fr 1fr; }
+  .ih.ux-c .iy-cmp{ width:90%; grid-template-columns:1fr; gap:10px; }
+  .ih.ux-c .iy-arr{ display:none; }
+  .ih.ux-c .iy-mock .iy-line, .ih.ux-c .iy-mock .iy-d{ display:none; }
+  .ih.ux-c .iy-card{ padding:14px 16px; }
+  .ih.ux-c .iy-wr{ grid-template-columns:1fr; gap:6px; }
+  .ih.ux-c .iy-wr ol{ grid-template-columns:1fr 1fr; gap:8px 16px; }
+  .ih.ux-c .iy-wr li:nth-child(3)::before{ display:none; }
+  .ih.ux-c .iy-res dl{ grid-template-columns:1fr 1fr; }
+  .ih.ux-c .iy-big b{ font-size:28px; }
+}
+/* the two cards stand the same height, so each row sits level with its twin */
+.ih.ux-c .iy-card{ flex:1; display:flex; flex-direction:column; }
+.ih.ux-c .iy-card .iy-ai{ margin-top:auto; }
+.ih.ux-c .iy-card .iy-d{ align-self:flex-start; }
+@media (max-width:860px){
+  html body .ih.ux-c .iy-cover .in-stage{ aspect-ratio:auto; padding:28px 0 32px; }
+  .ih.ux-c .iy-mock .iy-ai{ display:none; }
+}
+
+/* 02, third pair: the Don't box is sized for one imagined line, and the real answer is cut off */
+.ih.ux-c .iy-ph.iy-clip{ color:#3d444c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* 04: the colour tokens as a spec table, each colour with one job */
+.ih.ux-c .iy-tok{ width:100%; border-collapse:collapse; font-size:14.5px; }
+.ih.ux-c .iy-tok th, .ih.ux-c .iy-tok td{ padding:10px 12px 10px 0; text-align:left; vertical-align:middle; border-bottom:1px solid var(--ux-line); }
+.ih.ux-c .iy-tok thead th{ padding-top:0; font:var(--ux-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--ux-soft); border-bottom-color:var(--ux-ink); }
+.ih.ux-c .iy-tok tbody th{ font-weight:600; color:var(--ux-ink); white-space:nowrap; }
+.ih.ux-c .iy-tok tbody th i{ display:inline-block; width:14px; height:14px; margin-right:10px; border-radius:4px; background:var(--c); vertical-align:-2px; }
+.ih.ux-c .iy-tok code{ font:500 12.5px/1 "Geist Mono", ui-monospace, monospace; color:var(--ux-mute); }
+.ih.ux-c .iy-tok td:last-child{ color:var(--ux-ink); }
+.ih.ux-c .ux-body > p.iy-tok-n{ margin-top:14px; font-size:15px; }
