@@ -128,3 +128,4 @@
 - 29.11 Workflows (work/actions.html) moved to the centred column (case-flow), its diagrams in v7/an-ux.css; the timeline is shared as .ux-time (Compliance uses it too).
 - 29.11 Data (work/data.html) moved to the centred column, its diagrams in v7/da-ux.css; before/after is shared as .ux-ba (Workflows uses it too).
 - 29.11 Newsroom (work/newsroom.html) moved to the centred column (case-flow); its diagrams in v7/nw-ux.css use the nx- prefix (news-hf.css already owns nw-src, nw-fp, nw-rule).
+- 29.11 Fixed: my diagram classes an-rs (Workflows) and da-tabs/da-keys/da-n (Data) clashed with the scene styles and bent the close-reasons pill; renamed to ax-rs and dx-*. Introduction (work/design-lab.html) moved to the centred column, its diagrams in v7/iy-ux.css. All six cases are now on case-flow; wf-story.js is no longer loaded by any case page.
