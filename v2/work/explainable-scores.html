@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* a page opens at its top: a reload or a reopened tab never lands mid-page. A link to a #section still lands on it, then the address drops the #section so the next visit starts at the top. Back still returns to where the reader was */
+(function(){try{var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},h=history,de=document.documentElement,moved=false,
+strip=function(){if(location.hash)h.replaceState(h.state,'',location.pathname+location.search);};
+if(n.type!=='back_forward'){
+if('scrollRestoration' in h)h.scrollRestoration='manual';
+if(location.hash&&n.type==='reload')strip();
+if(!location.hash){['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){moved=true;},{passive:true,once:true});});
+var top=function(){if(moved||!scrollY)return;var b=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,0);de.style.scrollBehavior=b;};
+top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',top);}
+addEventListener('load',function(){setTimeout(function(){if('scrollRestoration' in h)h.scrollRestoration='auto';strip();},700);});}
+addEventListener('hashchange',function(){setTimeout(strip,0);});
+addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){}});
+}catch(e){}})();</script>
+<title>Explainable scores · Ofir Nona</title>
+<meta name="description" content="I designed Compliance and Agent evaluation for Hear, an AI platform for contact centers, so people can check an AI score against its calls.">
+<meta name="theme-color" content="#101614">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ofir1233.github.io/v2/work/explainable-scores.html">
+<meta property="og:title" content="Explainable scores · Ofir Nona">
+<meta property="og:description" content="I designed Compliance and Agent evaluation for Hear, an AI platform for contact centers, so people can check an AI score against its calls.">
+<meta property="og:image" content="https://ofir1233.github.io/v2/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ofir Nona, senior product designer. A Topics screen from Hear Design Lab with demo data.">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{var t=localStorage.getItem('ofir-theme')==='light'?'light':'dark',m=document.querySelector('meta[name="theme-color"]');document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#101614':'#f3f4f2';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Livvic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="lab-live.css">
+<link rel="stylesheet" href="lab-compliance.css">
+<link rel="stylesheet" href="lab-agent-eval.css">
+<link rel="stylesheet" href="lab-stage.css">
+<style>
+/* explainable-scores: page-only pieces */
+.es-scale { background: var(--card); border-radius: 22px; padding: clamp(18px, 2.6vw, 28px); display: grid; gap: 10px; }
+.es-scale .es-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.es-scale .es-cell { height: 46px; border-radius: 8px; display: grid; place-items: center; font: 600 14px/1 var(--body); font-variant-numeric: tabular-nums; color: #1b1b1b; }
+.es-scale .es-band { display: grid; grid-template-columns: 3fr 2fr; gap: 6px; font: 600 14px/1.3 var(--body); color: var(--mute); }
+.es-scale .es-band span { border-top: 2px solid #8b9599; padding-top: 8px; }
+.es-scale .es-band span + span { border-color: #ff6b59; color: var(--paper); }
+.es-narrow { display: grid; place-items: center; }
+.es-narrow img { width: auto; max-width: 100%; border-radius: 10px; }
+@media (min-width: 761px) { .shot.pad.es-narrow { padding-bottom: 56px; } }
+.shot.pad.es-light { background: #fff; }
+/* light theme: that white pad sits on the white sheet, so a hairline and the window shadow frame it as a product screen */
+:root:not([data-theme="dark"]) .sheet .shot.pad.es-light { box-shadow: 0 0 0 1px rgba(20,32,27,.08), var(--win-shadow); }
+/* print and PDF take the light look (see case.css) */
+@media print { :root[data-theme="dark"] .sheet .shot.pad.es-light { box-shadow: 0 0 0 1px rgba(20,32,27,.08), var(--win-shadow); } }
+.es-prose ol + p { margin-top: 1em; }
+.es-gap { margin-top: clamp(36px, 5vw, 64px); }
+@media (max-width: 1239px) { .ct-hero.es-stage .ct-stage { --ct-band: 55cqw; --ct-top: 45cqw; } }
+@media (max-width: 719px) { .ct-hero.es-stage .ct-stage { --ct-band: 80cqw; --ct-top: 65cqw; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="home" href="../index.html#product">Ofir<span>.</span> <i>← All work</i></a>
+    <nav aria-label="Case studies"><a class="pill pill-cv" href="../ofir-nona-cv.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a><a class="pill" href="design-lab.html">← Design Lab</a><a class="pill solid" href="actions.html" aria-label="Next case: Actions">Actions →</a></nav>
+    <button type="button" class="theme-tg" aria-label="Switch to light theme" aria-pressed="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="main">
+  <header class="cs-hero wrap">
+    <div class="label">Case study · <b>Explainable scores</b></div>
+    <h1>Every AI score should lead back to the calls behind it</h1>
+    <dl class="brief"><div><dt>The challenge</dt><dd>Hear is an AI platform for contact centers. People coach agents and check compliance from AI scores, so they need to audit them.</dd></div><div><dt>What I designed</dt><dd>I designed Compliance, which checks agents against the contact center's rules. I also designed Agent evaluation, which scores each agent. I took it from my first version to V4 + Filter.</dd></div><div><dt>Where it stands</dt><dd>Screens from Oct 2026 in Hear Design Lab, a working replica of Hear. Not every version in the Lab is finished.</dd></div></dl>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Design and build in the Lab, with Claude Code</dd></div>
+      <div><dt>When</dt><dd>Mar–Oct 2026</dd></div>
+      <div><dt>Scope</dt><dd>Compliance heatmap and popover · Agent evaluation chart · score answers in Ask AI</dd></div>
+      <div><dt>Shown with</dt><dd>Design Lab · demo data</dd></div>
+    </dl>
+    <nav class="toc" aria-label="On this page"><a class="pill" href="#problem"><span>01</span> The problem</a><a class="pill" href="#grid"><span>02</span> Compliance</a><a class="pill" href="#cell"><span>03</span> The popover</a><a class="pill" href="#answers"><span>04</span> Ask AI</a><a class="pill" href="#decisions"><span>05</span> Decisions</a></nav>
+    <figure class="ct-fig ct-hero es-stage" id="demo" data-lx-stage style="--pw:114cqw;--px:0cqw;--py:-15.6cqw;--wx:3.5cqw;--wy:10.3cqw;--ww:43cqw;--pw-m:100cqw;--px-m:0cqw;--py-m:-12cqw;--pw-s:136cqw;--px-s:-20cqw;--py-s:-11cqw">
+      <div class="ct-stage">
+        <div class="ct-band"></div>
+        <div class="ct-win">
+          <div class="ct-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ct-tag">Design Lab · demo data</span></div>
+          <div class="lx" data-lab="compliance" role="img" aria-label="Compliance: criterion trends, the agents heatmap, one cell's popover, and an Ask AI answer that names the calls behind the score."></div>
+        </div>
+      </div>
+      <div class="ct-rail"><button type="button" class="lx-pp" aria-label="Pause the demo"></button><ol class="lx-beats" aria-label="Steps in the demo"></ol><p class="lx-now" aria-hidden="true"></p></div>
+      <figcaption><b>From a grid to the evidence.</b> The demo narrows from every criterion to one score and its Ask&nbsp;AI answer.</figcaption></figure>
+  </header>
+
+  <section class="chapter" id="problem">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">01 · <b>The problem</b></div><h2>An unexplained score leaves two bad options</h2></div>
+        <div class="prose">
+          <p class="lead">These scores are about people, and when nothing explains one, the person reading it can only trust the number blindly or ignore it.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body">
+          <p>Agent evaluation started as my first version in the Lab. In the Lab's July 2026 build, it showed scores over time and per skill, with tables of teams and agents. Nothing said why a score was what it was, and Compliance wasn't built yet.</p>
+          
+          <p>Both screens follow three principles.</p></div></details>
+        </div>
+      </div>
+      <ol class="steps rv xtra">
+        <li><strong>Show what matters first</strong><span>A full grid of agents and criteria where only the failing scores get color.</span></li>
+        <li><strong>Explain every number</strong><span>Any score opens into its place in the team, then into the evidence behind it.</span></li>
+        <li><strong>Act from the same screen</strong><span>Explore in Chat, open the agent's evaluation or draft coaching notes, without losing the context.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="chapter sheet" id="grid">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">02 · <b>Compliance</b></div><h2>A grid that stays quiet until something fails</h2></div>
+        <div class="prose">
+          <p class="lead">Only failing cells get color, so a row of grays looks fine before anyone reads a number.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"><p>The Compliance home shows each criterion's trend against a dashed target line. The Agents tab holds the grid, with agents across and criteria down. Each cell is one agent's score on one rule over the selected date range.</p>
+          <p>The last row counts each agent's failing criteria, so the worst columns stand out.</p></div></details>
+        </div>
+      </div>
+      <figure class="rv"><div class="shot"><img src="../img/cs-explainable-scores-heatmap-nw.webp" data-zoom alt="The Compliance Agents heatmap in dark theme: five criteria as rows, about twenty agents as columns, cells in grays with coral cells where a score fails, a Failing criteria row at the bottom, a Problems only switch and a five-step legend, and one cell's popover open" width="1600" height="793" loading="lazy"><span class="live">Design Lab · demo data</span></div>
+        <figcaption><b>Compliance · Agents.</b> Criteria by agent, dark theme, with one cell's popover open.</figcaption></figure>
+      <div class="two solo es-gap">
+        <figure class="rv">
+          <div class="es-scale" role="img" aria-label="The five legend steps: 90 and up in dark slate, 80 in gray, 70 in light gray, all passing; 60 in light coral and under 60 in coral, both failing">
+            <div class="es-row" aria-hidden="true"><span class="es-cell" style="background:#435e5f;color:#fff">≥90</span><span class="es-cell" style="background:#8b9599">80</span><span class="es-cell" style="background:#d6d6d6">70</span><span class="es-cell" style="background:#f0a799">60</span><span class="es-cell" style="background:#ff6b59">&lt;60</span></div>
+            <div class="es-band" aria-hidden="true"><span>Passing · grays</span><span>Failing · coral</span></div>
+          </div>
+          <figcaption><b>The scale, redrawn.</b> The five steps of the Compliance legend, in the light theme's colors.</figcaption>
+        </figure>
+        <div class="prose xtra">
+          <p>In the light theme, the legend's three passing steps are grays, from dark slate to light gray. Only the two failing steps are coral, and they are exactly the cells the bottom row counts.</p>
+          <p>Every cell still prints its score, so color is never the only cue. Beside the legend sits a <b>Problems only</b> switch.</p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter ink side" id="cell">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">03 · <b>The popover</b></div><h2>One agent, placed against the whole team</h2></div>
+        <div class="prose"><p class="lead">Clicking a cell opens a popover that puts the score in context and says what its main button will do.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"></div></details></div>
+      </div>
+      <div class="two">
+        <figure class="rv"><div class="shot pad es-narrow"><img src="../img/cs-explainable-scores-popover-nb.webp" style="width: 310px" alt="The cell popover: the agent name, the criterion and selected date range, the score with its difference from the team average and its rank, a histogram across all agents with the team average marked, a line saying what the next button does, an Explore in Chat button and an Open agent evaluation link" width="310" height="496" loading="lazy"><span class="live">Design Lab · demo data</span></div>
+          <figcaption><b>The cell popover.</b> Cropped from the Compliance screen, dark theme.</figcaption></figure>
+        <div class="prose xtra">
+          <ul>
+            <li>The header names the agent, criterion and date range, so the number is never read without its scope.</li>
+            <li>The score sits next to its difference from the team average, and its rank among all agents.</li>
+            <li>A small histogram shows every agent's score on this criterion, with the team average as a dashed line and this agent's bar lit up.</li>
+            <li>One sentence comes before the buttons: “Opens Chat, which looks up this agent's calls. Nothing extra loads until you click.”</li>
+            <li>Then two ways forward: <b>Explore in Chat</b> as the main button, and <b>Open agent evaluation</b> as a quieter link.</li>
+          </ul>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter sheet side" id="answers">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">04 · <b>Ask AI</b></div><h2>An answer that shows its evidence</h2></div>
+        <div class="prose"><p class="lead"><b>Explore in Chat</b> sends the cell to Ask AI, and its answer names the calls that lowered the score.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"><p>The question arrives already written, with the agent, the criterion and the score in it. The page and the project stay attached as context chips at the top of the chat.</p></div></details></div>
+      </div>
+      <div class="two">
+        <figure class="rv"><div class="shot pad es-light es-narrow"><img src="../img/cs-explainable-scores-ask-ai-nb.webp" style="width: 420px" alt="An Ask AI answer: the score as the average of a stated number of calls over a date range, a list headed Calls that pulled it down most with each call's score, the missed step and a short quote, a Pattern paragraph saying it may be a script or process issue, not only coaching, then answer actions and Related follow-ups" width="420" height="680" loading="lazy"><span class="live">Design Lab · demo data</span></div>
+          <figcaption><b>An answer about one score.</b> From the Compliance screen, light theme.</figcaption></figure>
+        <div class="prose es-prose xtra">
+          <p>An answer asked from a cell has four parts, and the first three point at something you can check:</p>
+          <ol>
+            <li><b>What the score is.</b> The average of a stated number of calls, between two stated dates.</li>
+            <li><b>Calls that pulled it down most.</b> Each with its call number, its score, the missed step and a short quote from the call.</li>
+            <li><b>Pattern.</b> How often the step was missed, and how many other agents miss it too.</li>
+            <li><b>Related.</b> Open the lowest-scoring call, compare with the team average or draft coaching notes.</li>
+          </ol>
+          <p>When other agents miss the same step, the answer says the cause may be the script or the process, before it offers <b>Draft coaching notes</b>. A score about one person doesn't automatically become that person's fault.</p>
+          
+        </div>
+      </div>
+
+      <div class="prose xtra es-gap">
+        <h3 style="margin-top:0">The chart explains itself too</h3>
+        <p>In Agent evaluation, the score chart's subtitle states its own encoding: height and color are that period's score. Low periods turn coral, like the failing cells in Compliance, and a Poor to Good scale sits under the bars. The controls are written out on the chart: scroll to zoom, drag to select, double-click to reset.</p>
+        <h3>Two ways into the same chat</h3>
+        <p>Ask AI also opens from the top of the sidebar. It says “Ask about what you're looking at” and keeps the page and project as context.</p>
+      </div>
+
+      <figure class="ct-fig ct-plain rv es-gap" data-lx-stage>
+        <div class="ct-stage">
+          <div class="ct-win">
+            <div class="ct-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ct-tag">Design Lab · demo data</span></div>
+            <div class="lx" data-lab="agent-eval" role="img" aria-label="Agent evaluation: the score over time, a zoom into a dip, and a general Ask AI answer about it."></div>
+          </div>
+        </div>
+        <div class="ct-rail"><button type="button" class="lx-pp" aria-label="Pause the demo"></button><ol class="lx-beats" aria-label="Steps in the demo"></ol><p class="lx-now" aria-hidden="true"></p></div>
+        <figcaption><b>A question from the sidebar.</b> Asked why the score dropped, Ask AI gives a general answer, unlike the cell answer above.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="chapter ink" id="decisions">
+    <div class="wrap">
+      <div class="ch-head"><div><div class="label">05 · <b>Decisions</b></div><h2>Where the design forked</h2></div><div class="prose"><p class="lead">I kept both ways into Ask AI, the cell and the sidebar, and rebuilt the score chart to control its hover.</p><details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"></div></details></div></div>
+
+      <article class="decision rv xtra">
+        <div class="label">Decision 1 · <b>Starting point</b></div>
+        <h3>Where should a question about a score start?</h3>
+        <ul class="opts">
+          <li class="opt"><strong>A blank chat</strong><span>Ask AI from the sidebar. You write the question and say which number you mean.</span></li>
+          <li class="opt chosen"><strong>The cell itself</strong><span>Explore in Chat, the popover's main button, sends the cell's agent, criterion and score with the question.</span></li>
+        </ul>
+        <p class="because"><b>Result:</b> I kept both. A question from a cell already names its score, so the answer can point to the calls behind it. The sidebar takes open questions about the page.</p>
+      </article>
+
+      <article class="decision rv xtra">
+        <div class="label">Decision 2 · <b>The score chart's hover</b></div>
+        <h3>Keep the first chart, or rebuild it to control what hover shows?</h3>
+        <ul class="opts">
+          <li class="opt"><strong>Keep the first chart</strong><span>The area chart from my first version (Recharts). It already drew the score over time.</span></li>
+          <li class="opt chosen"><strong>Rebuild it for the hover</strong><span>In March 2026 I swapped it for a new chart (ApexCharts), for finer control over the tooltip and markers.</span></li>
+        </ul>
+        <p class="because"><b>Result:</b> in V4 + Filter, hovering a bar shows the day, the score out of 100 and how many calls it rests on.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a class="next" href="actions.html"><div><div class="label" style="margin-bottom:12px">Next case study</div><h2>Actions</h2></div><span class="next-thumb" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><img src="../img/clip-actions-poster-c-nw.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="arrow" aria-hidden="true">→</span></a>
+    <div class="sources"><p>Hear Design Lab screens, rebuilt in code with demo data. Quoted phrases come from the Lab's commit messages and on-screen copy.</p></div>
+  </div>
+</main>
+<footer><div class="wrap"><div class="cs-contact"><p class="cs-contact-t">Get in touch</p><ul class="cs-contact-links"><li><a href="mailto:ofirnona123@gmail.com">ofirnona123@gmail.com</a></li><li><a href="https://www.linkedin.com/in/ofir-nuna-548a431a0/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗︎</span></a></li><li><a href="../ofir-nona-cv.pdf" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">↗︎</span></a></li></ul></div>© 2026 Ofir Nona · <a href="../index.html">Back to all work</a></div></footer>
+<script src="lab-live.js" defer></script>
+<script src="lab-compliance.js" defer></script>
+<script src="lab-agent-eval.js" defer></script>
+<script src="case.js"></script>
+<script src="lab-stage.js" defer></script>
+</body>
+</html>
