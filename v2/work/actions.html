@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* a page opens at its top: a reload or a reopened tab never lands mid-page. A link to a #section still lands on it, then the address drops the #section so the next visit starts at the top. Back still returns to where the reader was */
+(function(){try{var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},h=history,de=document.documentElement,moved=false,
+strip=function(){if(location.hash)h.replaceState(h.state,'',location.pathname+location.search);};
+if(n.type!=='back_forward'){
+if('scrollRestoration' in h)h.scrollRestoration='manual';
+if(location.hash&&n.type==='reload')strip();
+if(!location.hash){['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){moved=true;},{passive:true,once:true});});
+var top=function(){if(moved||!scrollY)return;var b=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,0);de.style.scrollBehavior=b;};
+top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',top);}
+addEventListener('load',function(){setTimeout(function(){if('scrollRestoration' in h)h.scrollRestoration='auto';strip();},700);});}
+addEventListener('hashchange',function(){setTimeout(strip,0);});
+addEventListener('pagehide',function(){try{h.scrollRestoration='auto';}catch(e){}});
+}catch(e){}})();</script>
+<title>Actions · Ofir Nona</title>
+<meta name="description" content="I designed Actions for Hear, where findings become tasks with a source, an owner and a close reason, and AI Tasks, where a person reviews AI proposals.">
+<meta name="theme-color" content="#101614">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ofir1233.github.io/v2/work/actions.html">
+<meta property="og:title" content="Actions · Ofir Nona">
+<meta property="og:description" content="I designed Actions for Hear, where findings become tasks with a source, an owner and a close reason, and AI Tasks, where a person reviews AI proposals.">
+<meta property="og:image" content="https://ofir1233.github.io/v2/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ofir Nona, senior product designer. A Topics screen from Hear Design Lab with demo data.">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{var t=localStorage.getItem('ofir-theme')==='light'?'light':'dark',m=document.querySelector('meta[name="theme-color"]');document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#101614':'#f3f4f2';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Livvic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="lab-live.css">
+<link rel="stylesheet" href="lab-actions.css">
+<link rel="stylesheet" href="lab-stage.css">
+<style>
+.actions-sub { margin: clamp(48px, 7vw, 88px) 0 clamp(18px, 2.4vw, 28px); }
+.actions-sub + .prose { margin-bottom: clamp(20px, 3vw, 32px); }
+.actions-crop { background: #efefed; padding: clamp(16px, 3vw, 32px) clamp(16px, 3vw, 32px) 52px; }
+.actions-crop img { width: auto; max-width: 100%; margin-inline: auto; border-radius: 10px; }
+/* two crops side by side share one frame height, the smaller crop centered in its frame */
+@media (min-width: 861px) { #closing .two:not(.xtra) { align-items: stretch; } #closing .two:not(.xtra) > figure { display: grid; grid-template-rows: 1fr auto; } #closing .two:not(.xtra) .actions-crop { display: grid; align-content: center; } }
+.actions-anat { list-style: none; counter-reset: a; margin: 0 !important; display: grid; gap: 12px !important; }
+.actions-anat li { counter-increment: a; display: grid; grid-template-columns: 28px 1fr; gap: 0 10px; }
+.actions-anat li::before { content: counter(a, decimal-leading-zero); font: 600 14px/1.75 var(--body); font-variant-numeric: tabular-nums; color: var(--coral); }
+.actions-strip { overflow-x: auto; overscroll-behavior-x: contain; }
+.actions-crop .lx { width: min(var(--sw), 100%); margin-inline: auto; border-radius: 10px; }
+.actions-hint { display: none; margin-top: 10px; font: 600 14px/1.3 var(--body); color: var(--mute); }
+.actions-col h3 { margin: 0 0 .6em; }
+.actions-two-top { margin-top: clamp(28px, 4vw, 44px); }
+.actions-col ul + p { margin-top: 1em; }
+@media (max-width: 760px) {
+  .actions-crop { padding-bottom: clamp(16px, 3vw, 32px); }
+  .actions-strip .lx { width: 1150px; max-width: none; }
+  .actions-hint { display: block; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="home" href="../index.html#product">Ofir<span>.</span> <i>← All work</i></a>
+    <nav aria-label="Case studies"><a class="pill pill-cv" href="../ofir-nona-cv.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a><a class="pill" href="explainable-scores.html">← Explainable scores</a><a class="pill solid" href="newsroom.html" aria-label="Next case: Newsroom">Newsroom →</a></nav>
+    <button type="button" class="theme-tg" aria-label="Switch to light theme" aria-pressed="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="main">
+  <header class="cs-hero wrap">
+    <div class="label">Case study · <b>Actions</b></div>
+    <h1>Findings become work a person owns</h1>
+    <dl class="brief"><div><dt>The challenge</dt><dd>Hear, an AI platform for contact centers, raises findings through alerts, signals and evaluations. Each needs an owner and an outcome.</dd></div><div><dt>What I designed</dt><dd>The Actions board, where each finding becomes a task with a source and an assignee, and AI Tasks, a coded prototype where a person reviews what the AI proposes.</dd></div><div><dt>Where it stands</dt><dd>The board runs as V2 in Hear Design Lab, a working replica of Hear.</dd></div></dl>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Design and build in the Lab, with Claude Code</dd></div>
+      <div><dt>When</dt><dd>Mar–Oct 2026 · screens from Oct</dd></div>
+      <div><dt>Scope</dt><dd>Actions board and task panel · earlier: AI Tasks, Alerts</dd></div>
+      <div><dt>Shown with</dt><dd>Design Lab · demo data</dd></div>
+    </dl>
+    <nav class="toc" aria-label="On this page"><a class="pill" href="#problem"><span>01</span> The problem</a><a class="pill" href="#board"><span>02</span> The board</a><a class="pill" href="#closing"><span>03</span> Closing the loop</a><a class="pill" href="#ai-tasks"><span>04</span> AI Tasks</a><a class="pill" href="#alerts"><span>05</span> Alerts</a></nav>
+    <figure class="ct-fig ct-hero" id="demo" data-lx-stage>
+      <div class="ct-stage">
+        <div class="ct-band"></div>
+        <div class="ct-win">
+          <div class="ct-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ct-tag">Design Lab · demo data</span></div>
+          <div class="lx" data-lab="actions" role="img" aria-label="Actions board: a quick filter, then one task opened and updated in its side panel, with a teammate @mentioned."></div>
+        </div>
+      </div>
+      <div class="ct-rail"><button type="button" class="lx-pp" aria-label="Pause the demo"></button><ol class="lx-beats" aria-label="Steps in the demo"></ol><p class="lx-now" aria-hidden="true"></p></div>
+      <figcaption><b>One task, step by step.</b> Each change in the side panel also updates the task's card on the board.</figcaption></figure>
+  </header>
+
+  <!-- 01 · ink -->
+  <section class="chapter" id="problem">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">01 · <b>The problem</b></div><h2>A finding isn't finished until someone owns it</h2></div>
+        <div class="prose">
+          <p class="lead">I designed Actions so every task shows who has it, or says “Not assigned” when nobody does yet.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"><p>Alerts fire when a monitor trips. Signals classify calls, and agent evaluations score each contact-center agent. Those screens report that something happened, not who is dealing with it or how it ended.</p></div></details>
+        </div>
+      </div>
+      <figure class="rv"><div class="shot"><span class="live">Design Lab · demo data</span><div class="lx" data-lab="actions" data-still="board" style="aspect-ratio: 1178 / 740" role="img" aria-label="The Actions board in four columns, Pending, In progress, Done and Cancelled, with the High priority filter on and the other cards faded."></div></div>
+        <figcaption><b>The Actions board, V2 in the Lab's version switch.</b> Every card names its source, and the High priority filter fades the rest.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 02 · sheet -->
+  <section class="chapter sheet" id="board">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">02 · <b>The board</b></div><h2>Every card follows one order, from urgency to owner</h2></div>
+        <div class="prose"><p class="lead">Top to bottom, a card shows how urgent it is, where it came from, what happened and who has it.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"><p>Cards sit in four columns, Pending, In progress, Done and Cancelled, under the filter bar.</p></div></details></div>
+      </div>
+      <figure class="ct-fig ct-still rv">
+        <div class="ct-stage">
+          <div class="ct-band"></div>
+          <div class="ct-win">
+            <div class="ct-bar" aria-hidden="true"><i></i><i></i><i></i><span class="ct-tag">Design Lab · demo data</span></div>
+            <div class="ct-pad"><div class="lx" data-lab="actions" data-still="card" style="aspect-ratio: 277 / 206" role="img" aria-label="One Actions card: a high-priority alert about a refund, with a Mentions you strip and its owner and progress."></div></div>
+          </div>
+        </div>
+        <ol class="ct-anat" aria-label="The parts of a card, top to bottom"><li><span class="n">01</span><b>Priority.</b> High, Medium or Low, with a signal-bar icon.</li><li><span class="n">02</span><b>Source and age.</b> Alert, Signal, Agent evaluation, Call, Report or Feedback form, then Today, Yesterday or a date.</li><li><span class="n">03</span><b>What happened.</b> A plain title and two lines of context.</li><li class="on"><span class="n">04</span><b>Mentions.</b> A “Mentions you” strip with the comment count, on cards where someone has tagged you.</li><li><span class="n">05</span><b>Owner and progress.</b> The assignee (or “Not assigned”), action items done out of the total, comments and attachments.</li></ol>
+        <div class="ct-foot"><figcaption><b>A card from the board.</b> The same task is opened in the demo at the top of the page.</figcaption><a class="ct-jump" href="#demo" data-beat="2">Watch it open</a></div>
+      </figure>
+      <p class="why xtra"><b>Design choice:</b> being mentioned gets its own strip on the card, so you see you're needed before you open anything.</p>
+
+      <h3 class="actions-sub">Filters that ask whose, which and from where</h3>
+      <figure class="rv"><div class="shot actions-strip"><div class="lx" data-lab="actions" data-still="filters" style="aspect-ratio: 1346 / 92" role="img" aria-label="The Actions filter bar: scope buttons such as Assigned to me, six dropdowns, then quick filters with counts."></div></div>
+        <span class="actions-hint" aria-hidden="true">Swipe to see the whole bar</span>
+        <figcaption><b>The filter bar.</b> Each quick filter shows how many tasks match it. Design Lab · demo data.</figcaption></figure>
+      <div class="two actions-two-top xtra">
+        <div class="prose"><p>Left to right, the bar answers three questions. <b>Whose work?</b> Everyone, Assigned to me, Mentioned me or Not assigned. <b>Which tasks?</b> Assignee, Status, Priority, Labels, Date and Close reason. <b>From where?</b> Quick filters such as From alerts, From agent evaluation and No call attached.</p></div>
+        <div class="prose"><p>On the first board, mentions were an option inside the Assignee dropdown. On the current board, Assigned to me and Mentioned me have their own control.</p>
+          <p class="why">A quick filter fades the cards that don't match instead of removing them, so the board keeps its shape.</p></div>
+      </div>
+
+      <h3 class="actions-sub xtra">The board's first day</h3>
+      <div class="prose xtra"><p>I built the first board in late March 2026 and, the same day, aligned its colors to design-system tokens.</p></div>
+      <article class="decision rv xtra" style="margin-top:clamp(28px,4vw,44px)">
+        <div class="label">Decision 1 · <b>Status color, day one</b></div>
+        <h3>What color should a task that's waiting be?</h3>
+        <ul class="opts">
+          <li class="opt"><strong>Coral</strong><span>The first color for Pending. Coral is also Hear's brand accent.</span></li>
+          <li class="opt chosen"><strong>Neutral gray</strong><span>Switched the same day, then darkened step by step.</span></li>
+        </ul>
+        <p class="because"><b>Result:</b> by the end of the day, Pending was a darker neutral gray, chosen “for clear visibility.” The brand color no longer marked a task that is only waiting.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 · ink -->
+  <section class="chapter ink" id="closing">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">03 · <b>Closing the loop</b></div><h2>Closed work keeps its reason</h2></div>
+        <div class="prose">
+          <p class="lead">A task ends in the Done or Cancelled column, and either way it says why: <b>Resolved</b>, <b>Duplicate</b>, <b>Not actionable</b> or <b>Escalated</b>.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"><p>A duplicate points to the task it repeats: “Same incident as … Closed as a duplicate.” Feedback about the website search closes as Not actionable, with a line that says it isn't a contact-center issue.</p></div></details>
+        </div>
+      </div>
+      <div class="two">
+        <figure class="rv"><div class="shot actions-crop"><span class="live">Design Lab · demo data</span><div class="lx" data-lab="actions" data-still="reasons" role="img" aria-label="The Close reasons summary at the top of Done, with counts for Resolved, Duplicate, Not actionable and Escalated." style="--sw:404px; aspect-ratio: 277 / 192"></div></div>
+          <figcaption><b>Close reasons.</b> The summary at the top of Done covers the most recent tasks in both Done and Cancelled.</figcaption></figure>
+        <figure class="rv"><div class="shot actions-crop"><span class="live">Design Lab · demo data</span><div class="lx" data-lab="actions" data-still="cancelled" role="img" aria-label="The Cancelled column: a duplicate task and a not-actionable feedback task, each tagged with its close reason." style="--sw:413px; aspect-ratio: 280 / 446"></div></div>
+          <figcaption><b>The Cancelled column.</b> Each closed card carries its reason as a tag.</figcaption></figure>
+      </div>
+
+      <h3 class="actions-sub xtra">Inside a task, changes stay on the record</h3>
+      <div class="two xtra">
+        <div class="prose">
+          <p>A card opens into a side panel, and its activity log records each change, such as Created, Assigned to and Moved to In progress.</p>
+          <p><b>Open call</b> and <b>Ask AI</b> sit at the top of the panel, so the call linked to the task is one click away.</p>
+        </div>
+        <div class="prose">
+          <p class="why" style="margin-top:0"><b>Design choice:</b> I built the board around how teams follow up, so every task keeps its source and its close reason for the team to learn from.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · sheet -->
+  <section class="chapter sheet" id="ai-tasks">
+    <div class="wrap">
+      <div class="ch-head center">
+        <div><div class="label">04 · <b>AI Tasks · Earlier work · June&nbsp;2026</b></div><h2>AI Tasks: the AI proposes and a person decides</h2></div>
+        <div class="prose"><p class="lead">In AI Tasks, a coded prototype in the Lab, a person chooses Approve, Modify or Decline for each group of proposed changes.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"><p>Actions starts from findings. AI Tasks starts from the AI's own proposals, such as an operation to run or a change to the setup.</p></div></details></div>
+      </div>
+      <div class="two xtra">
+        <div class="prose actions-col">
+          <h3>Three modes share one page</h3>
+          <p>Requests come in three modes: Operation Requests, System Improvements and Scheduled Tasks, the last a read-only list. The page's own copy reads “AI-proposed setup changes waiting for your review.”</p>
+          <p>On one side is what's waiting. On the other is a log of past decisions.</p>
+        </div>
+        <div class="prose actions-col">
+          <h3>One decision per group</h3>
+          <p>A request opens in a review drawer. For each group of changes, it shows:</p>
+          <ul>
+            <li>counts of what will be created, updated and deleted</li>
+            <li>each field's old value, struck through, beside the new one</li>
+            <li>the AI's reasoning for that group</li>
+            <li>Approve, Modify or Decline</li>
+          </ul>
+          <p>Automatic operations sit in their own list, in plain view, under “These operations do not require approval.” The Submit decisions button stays off until every group has a decision.</p>
+        </div>
+      </div>
+
+      <div class="stack xtra" style="margin-top:clamp(36px,5vw,56px)">
+        <article class="decision rv">
+          <div class="label">Decision 2 · <b>AI Tasks, lo-fi vs. build</b></div>
+          <h3>What should lead the page: status, or the kind of request?</h3>
+          <ul class="opts">
+            <li class="opt"><strong>Status first: the lo-fi, “Mission Control”</strong><span>Three view tabs, then a page-wide strip of four counts (Awaiting Approval, Approved, Completed, Rejected) above two panels.</span></li>
+            <li class="opt chosen"><strong>Kind of request first: the build, “AI Tasks”</strong><span>The mode is the main axis, and switching it re-slices the list, the log and the counts together.</span></li>
+          </ul>
+          <p class="because"><b>Result:</b> one switch sets the whole page. Status counts became four small filter cards inside the log, next to past decisions.</p>
+        </article>
+        <article class="decision rv">
+          <div class="label">Decision 3 · <b>AI Tasks, what a proposal shows</b></div>
+          <h3>Should each proposal carry a risk rating?</h3>
+          <ul class="opts">
+            <li class="opt"><strong>A risk rating</strong><span>Tried in an earlier version of the page.</span></li>
+            <li class="opt chosen"><strong>No rating</strong><span>The person judges the change itself: the old and new values, and the AI's reasoning.</span></li>
+          </ul>
+          <p class="because"><b>Result:</b> I removed the rating because the Lab's screens stay close to what Hear has. The commit message calls it a “non-real 'risk' concept.”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · ink -->
+  <section class="chapter ink" id="alerts">
+    <div class="wrap">
+      <div class="ch-head">
+        <div><div class="label">05 · <b>Alerts · Earlier work · June to July&nbsp;2026</b></div><h2>Alerts: rebuilt around a data table</h2></div>
+        <div class="prose"><p class="lead">Alerts are one source of Actions tasks. I rebuilt the Alerts page, and on the same day its new filter panel replaced the Data page's filter strip.</p>
+          <details class="more"><summary><span class="more-dot" aria-hidden="true"></span><span class="rm">Read more</span><span class="less">Show less</span></summary><div class="more-body"><p>The first build followed a low-fidelity wireframe almost one to one, and I rebuilt the page a few days later.</p></div></details></div>
+      </div>
+      <article class="decision rv xtra">
+        <div class="label">Decision 4 · <b>Alerts, first build vs. rebuild</b></div>
+        <h3>Keep the first build's extras, or rebuild around a data table?</h3>
+        <ul class="opts">
+          <li class="opt"><strong>Keep the first build</strong><span>Compare mode, filter chips, a last-7-days sparkline on every row, KPI deltas and multi-select with bulk actions.</span></li>
+          <li class="opt chosen"><strong>Rebuild</strong><span>A data table, a stacked chart in the design system's colors, a chart that expands, count-up stat cards, a limit on active monitors and a filter panel other pages can share.</span></li>
+        </ul>
+        <p class="because"><b>Result:</b> the rebuild replaced the first build, without those extras.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a class="next" href="newsroom.html"><div><div class="label" style="margin-bottom:12px">Next case study</div><h2>Newsroom</h2></div><span class="next-thumb" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><img src="../img/clip-news-poster-c.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="arrow" aria-hidden="true">→</span></a>
+    <div class="sources"><p>Hear Design Lab screens, rebuilt in code with demo data. Quoted phrases come from the Lab's commit messages and on-screen copy.</p></div>
+  </div>
+</main>
+<footer><div class="wrap"><div class="cs-contact"><p class="cs-contact-t">Get in touch</p><ul class="cs-contact-links"><li><a href="mailto:ofirnona123@gmail.com">ofirnona123@gmail.com</a></li><li><a href="https://www.linkedin.com/in/ofir-nuna-548a431a0/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗︎</span></a></li><li><a href="../ofir-nona-cv.pdf" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">↗︎</span></a></li></ul></div>© 2026 Ofir Nona · <a href="../index.html">Back to all work</a></div></footer>
+<script src="lab-live.js" defer></script>
+<script src="lab-actions.js" defer></script>
+<script src="case.js"></script>
+<script src="lab-stage.js" defer></script>
+</body>
+</html>
