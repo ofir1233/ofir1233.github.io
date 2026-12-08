@@ -71,7 +71,122 @@
     const plain = await subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
     return new TextDecoder().decode(plain);
   };
-  const show = html => { document.open(); document.write(html); document.close(); };
+
+  // One Pause button on every slide, added as the talk is written into the page, so the sealed talk stays as it is.
+  // A press holds the Lab windows and the dot field on the frame they are on; a second press, P, or moving on to the
+  // next step or slide carries on from that same frame. The field reads a clock that stands still while paused, so it
+  // does not jump ahead by the time it was held.
+  function pauseKit() {
+    const root = document.documentElement, realNow = performance.now.bind(performance);
+    const raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window);
+    let paused = false, off = 0, at = 0, hid = 0;
+    const held = new Map(), vids = new Set();
+    performance.now = () => (paused ? at : realNow()) - off;
+    window.requestAnimationFrame = cb => {
+      if (paused) { const id = -(++hid); held.set(id, cb); return id; }
+      const id = raf(t => { if (paused) held.set(id, cb); else cb(t - off); });
+      return id;
+    };
+    window.cancelAnimationFrame = id => { held.delete(id); if (id > 0) caf(id); };
+    const drain = () => raf(t => {
+      if (paused) return;
+      const due = [...held.values()]; held.clear();
+      due.forEach(cb => { try { cb(t - off); } catch (e) { setTimeout(() => { throw e; }); } });
+    });
+    // the Lab player stops every window while LX.dialog is set, and keeps each one's own play state for when it lifts
+    const labs = () => {
+      const LX = window.LX;
+      if (!LX) return;
+      if (!LX.csHold) {
+        let own = LX.dialog;
+        Object.defineProperty(LX, 'dialog', { configurable: true, get: () => paused || !!own, set: v => { own = v; } });
+        LX.csHold = true;
+      }
+      (LX.players || []).forEach(p => { try { p.sync(); } catch (e) {} });
+    };
+    const wrap = document.createElement('div');
+    wrap.className = 'cs-pp';
+    wrap.setAttribute('data-own-keys', '');
+    wrap.innerHTML = '<button type="button" aria-pressed="false" aria-label="Pause the demos" title="Pause (P)">'
+      + '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+      + '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.3v13.4a.7.7 0 0 0 1.1.6l10.3-6.7a.7.7 0 0 0 0-1.2L9.1 4.7A.7.7 0 0 0 8 5.3z"/></svg>'
+      + '<span class="t">Pause</span></button>';
+    const btn = wrap.firstChild, label = btn.querySelector('.t');
+    const set = on => {
+      if (on === paused) return;
+      if (on) { at = realNow(); paused = true; } else { off += realNow() - at; paused = false; drain(); }
+      labs();
+      if (on) document.querySelectorAll('video').forEach(v => { if (!v.paused) { v.pause(); vids.add(v); } });
+      else { vids.forEach(v => { const p = v.play(); if (p) p.catch(() => {}); }); vids.clear(); }
+      root.classList.toggle('cs-paused', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Play the demos' : 'Pause the demos');
+      btn.title = on ? 'Play (P)' : 'Pause (P)';
+      label.textContent = on ? 'Play' : 'Pause';
+      const say = document.getElementById('announce');
+      if (say) say.textContent = on ? 'Demos paused' : 'Demos playing';
+    };
+    // a mouse press leaves the focus where it was, so Space and Enter keep moving the talk
+    btn.addEventListener('mousedown', e => e.preventDefault());
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!paused); });
+    addEventListener('keydown', e => {
+      if ((e.key !== 'p' && e.key !== 'P') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      set(!paused);
+    });
+    // the talk has already drawn its first slide by now: start from the address it wrote (#/slide/step), and when that
+    // can't be read, the first change the talk reports while paused counts as moving on
+    const at0 = location.hash.match(/^#\/([\w-]+)(?:\/(\d+))?/), s0 = at0 && document.getElementById(at0[1]);
+    let was = s0 && { slide: s0, step: +(at0[2] || 0), read: document.body.classList.contains('is-read'), overview: !!document.querySelector('.deck.is-overview') };
+    document.addEventListener('deck:render', ({ detail: d }) => {
+      const b = was;
+      if (!d) return;
+      was = { slide: d.slide, step: d.step, read: d.read, overview: d.overview };
+      if (paused && (!b || d.slide !== b.slide || d.step !== b.step || d.read !== b.read || d.overview !== b.overview)) set(false);
+    });
+    document.body.append(wrap);
+    const keys = document.querySelector('#help dl');
+    if (keys) {
+      const q = [...keys.querySelectorAll('dt')].find(x => x.textContent.trim() === '?');
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = 'P'; dd.textContent = 'Pause the demos';
+      if (q) { keys.insertBefore(dt, q); keys.insertBefore(dd, q); } else keys.append(dt, dd);
+    }
+  }
+  // a labelled pill at the end of the bottom bar, where the slide count ends; the bar makes room for it, and it stays
+  // in the same corner on the cover, in the overview and in read mode
+  const PAUSE_CSS = [
+    ':root { --cs-pw: max(112px, calc(140 * var(--u, 1px))); --cs-ph: max(38px, calc(48 * var(--u, 1px)));',
+    '  --cs-pr: max(128 * var(--u, 1px), (100vw - 1920 * var(--u, 1px)) / 2 + 128 * var(--u, 1px)); }',
+    '.chrome { padding-right: calc(var(--cs-pr) + var(--cs-pw) + 28 * var(--u, 1px)) !important; }',
+    '.cs-pp { position: fixed; z-index: 6; right: max(12px, var(--cs-pr)); bottom: max(10px, calc(42 * var(--u, 1px) - var(--cs-ph) / 2)); }',
+    '.cs-pp button { display: flex; align-items: center; justify-content: center; gap: max(8px, calc(10 * var(--u, 1px)));',
+    '  width: var(--cs-pw); height: var(--cs-ph); padding: 0; border: 1.5px solid var(--accent, #7cc4a6); border-radius: 99px;',
+    '  background: var(--surface, #151d1a); color: var(--accent, #7cc4a6); cursor: pointer;',
+    '  font: 600 max(12px, calc(16 * var(--u, 1px))) / 1 var(--mono, ui-monospace, monospace); letter-spacing: .1em; text-transform: uppercase;',
+    '  box-shadow: 0 0 0 4px rgba(124, 196, 166, .1), 0 10px 28px -12px rgba(0, 0, 0, .7);',
+    '  transition: color .2s, background-color .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; }',
+    '.cs-pp button:hover { background: #1f2d27; box-shadow: 0 0 0 6px rgba(124, 196, 166, .16), 0 10px 28px -12px rgba(0, 0, 0, .7); }',
+    '.cs-pp button:focus-visible { outline: 2px solid var(--text-1, #eef3f0); outline-offset: 3px; }',
+    '.cs-pp svg { flex: none; width: max(14px, calc(18 * var(--u, 1px))); height: max(14px, calc(18 * var(--u, 1px))); fill: currentColor; }',
+    '.cs-pp .i-play { display: none; }',
+    '.cs-paused .cs-pp .i-pause { display: none; }',
+    '.cs-paused .cs-pp .i-play { display: block; }',
+    '.cs-paused .cs-pp button { background: var(--accent, #7cc4a6); color: var(--accent-ink, #0c1210); }',
+    '.cs-paused .cs-pp button:hover { background: #95d3b9; }',
+    'body.is-read .cs-pp { --cs-pw: 120px; --cs-ph: 42px; right: 20px; bottom: 20px; }',
+    'body.is-read .cs-pp button { font-size: 13px; border-color: var(--rp-accent); background: var(--rp-card); color: var(--rp-accent); box-shadow: var(--rp-nav-shadow); }',
+    '.cs-paused body.is-read .cs-pp button { background: var(--rp-accent); color: var(--rp-on-accent); }',
+    '@media print { .cs-pp { display: none !important; } }',
+  ].join('\n');
+  const withPause = html => {
+    const add = '<style>' + PAUSE_CSS + '</style><script>(' + pauseKit + ')();<\/script>';
+    const i = html.lastIndexOf('</body>');
+    return i < 0 ? html + add : html.slice(0, i) + add + html.slice(i);
+  };
+  const show = html => { document.open(); document.write(withPause(html)); document.close(); };
   const store = (k, keep) => { try { (keep ? localStorage : sessionStorage).setItem(SLOT, k); } catch (e) {} };
   const stored = () => { try { return sessionStorage.getItem(SLOT) || localStorage.getItem(SLOT); } catch (e) { return null; } };
 
