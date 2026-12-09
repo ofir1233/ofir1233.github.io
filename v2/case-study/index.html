@@ -181,17 +181,164 @@
     '.cs-paused body.is-read .cs-pp button { background: var(--rp-accent); color: var(--rp-on-accent); }',
     '@media print { .cs-pp { display: none !important; } }',
   ].join('\n');
-  const withPause = html => {
-    const add = '<style>' + PAUSE_CSS + '</style><script>(' + pauseKit + ')();<\/script>';
+
+  // The Topics · Ask AI slide gets a Current / New switch in its window's bar, added the same way, so the sealed talk
+  // stays as it is. Current is the Lab demo the talk plays. New is the Topics screen itself: the Lab's React app,
+  // exported on its own and packed into one file, topics-next.bin, sealed under a key of its own. That key is sealed
+  // under the talk's key (TOPICS.wrapped), so only a reader who opened the talk can open the new version.
+  // The file is fetched and opened as the talk nears the slide; the screen starts the first time New is chosen and keeps
+  // its state after that. V switches too. With New on, the clicker's keys (and P, B) still move the talk.
+  const TOPICS = { wrapped: 'aVtfzrAr4j0rumA1O5nw58xnHZMgdusFXDl+nPVnZR89c+FH2kxb9ga5NWDILtv4MriKaN/pVzIh2Aw5', bin: 'topics-next.bin?v=1f117b8023' };
+  function versionKit(talkKey, wrapped, binUrl) {
+    const slide = document.getElementById('topics-ultra');
+    const fig = slide && slide.querySelector('figure.window');
+    const bar = fig && fig.querySelector('.window-bar');
+    if (!bar || !talkKey || !(window.crypto && crypto.subtle) || !('DecompressionStream' in window)) return;
+    const lx = fig.querySelector('.lx');
+    const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    let opening = null, src = null, frame = null, on = false, wasPlaying = false;
+    const open = () => opening || (opening = (async () => {
+      const k1 = await crypto.subtle.importKey('raw', bytes(talkKey), 'AES-GCM', false, ['decrypt']);
+      const w = bytes(wrapped);
+      const k2 = await crypto.subtle.importKey('raw', await crypto.subtle.decrypt({ name: 'AES-GCM', iv: w.slice(0, 12) }, k1, w.slice(12)), 'AES-GCM', false, ['decrypt']);
+      const res = await fetch(binUrl);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const sealed = new Uint8Array(await res.arrayBuffer());
+      const zipped = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: sealed.slice(0, 12) }, k2, sealed.slice(12));
+      const html = await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      return (src = URL.createObjectURL(new Blob([html], { type: 'text/html' })));
+    })().catch(e => { opening = null; throw e; }));
+
+    // the switch sits after the window's three dots; the bar's label and its Lab design chip keep the right edge
+    const sw = document.createElement('div');
+    sw.className = 'cs-vt';
+    sw.setAttribute('role', 'radiogroup');
+    sw.setAttribute('aria-label', 'Version of the demo');
+    sw.setAttribute('data-own-keys', '');
+    sw.innerHTML = '<b aria-hidden="true">Version</b>'
+      + '<button type="button" role="radio" aria-checked="true" data-v="0" title="The Lab demo (V)">Current</button>'
+      + '<button type="button" role="radio" aria-checked="false" data-v="1" title="The new Topics screen, live (V)">New</button>';
+    bar.insertBefore(sw, bar.querySelector('span'));
+    const stage = document.createElement('div');
+    stage.className = 'cs-vt-stage';
+    stage.innerHTML = '<p class="cs-vt-msg" role="status"></p>';
+    fig.append(stage);
+    const msg = stage.firstChild;
+    // the screen is drawn at 1440 × 900, the Lab window's own canvas, and scaled to the window
+    const fit = () => { if (stage.clientWidth) stage.style.setProperty('--vt-k', (stage.clientWidth / 1440).toFixed(5)); };
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
+    fit();
+    const mount = () => {
+      if (frame || !src) return;
+      frame = document.createElement('iframe');
+      frame.title = 'Topics, the new version, on demo data';
+      frame.addEventListener('load', () => setTimeout(() => stage.classList.add('is-ready'), 250));
+      frame.src = src;
+      stage.prepend(frame);
+    };
+    // the Lab demo behind stands still while New shows, and carries on if it was playing when Current comes back
+    const player = () => { const p = lx && lx._lx; return p && typeof p.sync === 'function' ? p : null; };
+    const hold = () => { const p = player(); if (p && p.user) { wasPlaying = !p.done; p.user = false; p.sync(); } };
+    const set = v => {
+      if (v === on) return;
+      on = v;
+      fig.classList.toggle('cs-v-new', on);
+      sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String((b.dataset.v === '1') === on)));
+      const say = document.getElementById('announce');
+      if (say) say.textContent = on ? 'Topics demo: the new version' : 'Topics demo: the current version';
+      if (on) {
+        wasPlaying = false;
+        hold();
+        if (frame) return;
+        msg.textContent = 'Opening the new version…';
+        open().then(mount, () => { msg.textContent = 'The new version didn’t open. Reload the page and try again.'; });
+      } else {
+        const p = player();
+        if (p && wasPlaying && !p.done && slide.classList.contains('is-active')) { p.user = true; p.sync(); if (p.show) p.show(p.cur); }
+        wasPlaying = false;
+      }
+    };
+    // a mouse press leaves the focus where it was, so Space and Enter keep moving the talk
+    sw.addEventListener('mousedown', e => e.preventDefault());
+    sw.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      e.stopPropagation();
+      set(b.dataset.v === '1');
+    });
+    addEventListener('keydown', e => {
+      if ((e.key !== 'v' && e.key !== 'V') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+      if (!slide.classList.contains('is-active') || document.querySelector('.deck.is-overview')) return;
+      e.preventDefault();
+      set(!on);
+    });
+    // the screen has the focus once it is clicked: it hands the talk's keys back here, and they move the talk as usual
+    addEventListener('message', e => {
+      const m = e.data, w = frame && frame.contentWindow;
+      if (!m || m.type !== 'cs-vt-key' || !w || !e.source) return;
+      let mine = e.source === w;
+      try { mine = mine || e.source.parent === w; } catch (x) {}
+      if (!mine) return;
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: m.key, code: m.code, shiftKey: !!m.shiftKey, bubbles: true, cancelable: true }));
+    });
+    // open the file as the talk reaches the slide before, so New answers at once; keep the Lab still while New shows
+    const near = s => s === slide || s === slide.previousElementSibling;
+    const warm = () => open().catch(() => {});
+    document.addEventListener('deck:render', ({ detail: d }) => {
+      if (!d || !d.slide) return;
+      if (near(d.slide)) warm();
+      if (on && d.slide === slide) setTimeout(hold, 0);
+    });
+    const at0 = location.hash.match(/^#\/([\w-]+)/), s0 = at0 && document.getElementById(at0[1]);
+    if (s0 && near(s0)) warm();
+    const keys = document.querySelector('#help dl');
+    if (keys) {
+      const q = [...keys.querySelectorAll('dt')].find(x => x.textContent.trim() === '?');
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = 'V'; dd.textContent = 'Topics demo version';
+      if (q) { keys.insertBefore(dt, q); keys.insertBefore(dd, q); } else keys.append(dt, dd);
+    }
+  }
+  // a segmented pill in the window's light bar, in the bar's own mono type; the chosen side is filled in dark green
+  const VT_CSS = [
+    '.cs-vt { display: inline-flex; flex: none; align-items: center; gap: calc(3 * var(--u, 1px)); margin-left: calc(14 * var(--u, 1px));',
+    '  padding: calc(3 * var(--u, 1px)); border: calc(1.5 * var(--u, 1px)) solid rgba(69, 66, 60, .38); border-radius: 999px; }',
+    '.cs-vt b { padding: 0 calc(6 * var(--u, 1px)) 0 calc(9 * var(--u, 1px)); font: 500 calc(14 * var(--u, 1px)) / 1 var(--mono, ui-monospace, monospace);',
+    '  letter-spacing: .07em; text-transform: uppercase; color: #6b665e; }',
+    '.cs-vt button { height: calc(26 * var(--u, 1px)); padding: 0 calc(12 * var(--u, 1px)); border: 0; border-radius: 999px; background: transparent;',
+    '  color: #45423c; cursor: pointer; font: 600 calc(15 * var(--u, 1px)) / 1 var(--mono, ui-monospace, monospace); letter-spacing: .07em;',
+    '  text-transform: uppercase; transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }',
+    '.cs-vt button:hover { background: rgba(69, 66, 60, .1); }',
+    '.cs-vt button[aria-checked="true"] { background: #1f5c47; color: #f4f1ea; cursor: default; }',
+    '.cs-vt button:focus-visible { outline: 2px solid #1f5c47; outline-offset: 2px; }',
+    '.cs-vt-stage { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1440 / 900; overflow: hidden; background: #eeeeee; visibility: hidden; }',
+    '.window.cs-v-new .cs-vt-stage { visibility: visible; }',
+    '.window.cs-v-new .lx { visibility: hidden; }',
+    '.cs-vt-stage iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform: scale(var(--vt-k, .5)); transform-origin: 0 0;',
+    '  opacity: 0; transition: opacity .3s; }',
+    '.cs-vt-stage.is-ready iframe { opacity: 1; }',
+    '.cs-vt-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 500 calc(16 * var(--u, 1px)) / 1.3 var(--mono, ui-monospace, monospace); color: #5a5650; }',
+    '.cs-vt-stage.is-ready .cs-vt-msg { display: none; }',
+    '.deck.is-overview .cs-vt-stage { visibility: hidden; }',
+    '@media (max-width: 719px) { body.is-read .cs-vt, body.is-read .cs-vt-stage { display: none; } }',
+    '@media print { .cs-vt, .cs-vt-stage { display: none !important; } }',
+  ].join('\n');
+
+  const withKits = (html, k) => {
+    const add = '<style>' + PAUSE_CSS + '\n' + VT_CSS + '</style><script>(' + pauseKit + ')();<\/script>'
+      + '<script>(' + versionKit + ')(' + JSON.stringify(k) + ', ' + JSON.stringify(TOPICS.wrapped) + ', '
+      + JSON.stringify(new URL(TOPICS.bin, location.href).href) + '); document.currentScript.remove();<\/script>';
     const i = html.lastIndexOf('</body>');
     return i < 0 ? html + add : html.slice(0, i) + add + html.slice(i);
   };
-  const show = html => { document.open(); document.write(withPause(html)); document.close(); };
+  const show = (html, k) => { document.open(); document.write(withKits(html, k)); document.close(); };
   const store = (k, keep) => { try { (keep ? localStorage : sessionStorage).setItem(SLOT, k); } catch (e) {} };
   const stored = () => { try { return sessionStorage.getItem(SLOT) || localStorage.getItem(SLOT); } catch (e) { return null; } };
 
   const tryKey = async (k, keep) => {
-    try { const html = await open(b64(k)); store(k, keep); show(html); return true; }
+    try { const html = await open(b64(k)); store(k, keep); show(html, k); return true; }
     catch (e) { try { sessionStorage.removeItem(SLOT); localStorage.removeItem(SLOT); } catch (x) {} return false; }
   };
 
