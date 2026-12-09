@@ -182,12 +182,12 @@
     '@media print { .cs-pp { display: none !important; } }',
   ].join('\n');
 
-  // The Topics · Ask AI slide gets a Current / New switch in its window's bar, added the same way, so the sealed talk
-  // stays as it is. Current is the Lab demo the talk plays. New is the Topics screen itself: the Lab's React app,
+  // The Topics · Ask AI slide gets a V1 / V2 switch in its window's bar, added the same way, so the sealed talk
+  // stays as it is. V1 is the Lab demo the talk plays. V2 is the Topics screen itself: the Lab's React app,
   // exported on its own and packed into one file, topics-next.bin, sealed under a key of its own. That key is sealed
   // under the talk's key (TOPICS.wrapped), so only a reader who opened the talk can open the new version.
-  // The file is fetched and opened as the talk nears the slide; the screen starts the first time New is chosen and keeps
-  // its state after that. V switches too. With New on, the clicker's keys (and P, B) still move the talk.
+  // The file is fetched and opened as the talk nears the slide; the screen starts the first time V2 is chosen and keeps
+  // its state after that. V switches too. With V2 on, the clicker's keys (and P, B) still move the talk.
   const TOPICS = { wrapped: 'aVtfzrAr4j0rumA1O5nw58xnHZMgdusFXDl+nPVnZR89c+FH2kxb9ga5NWDILtv4MriKaN/pVzIh2Aw5', bin: 'topics-next.bin?v=1f117b8023' };
   function versionKit(talkKey, wrapped, binUrl) {
     const slide = document.getElementById('topics-ultra');
@@ -216,8 +216,8 @@
     sw.setAttribute('aria-label', 'Version of the demo');
     sw.setAttribute('data-own-keys', '');
     sw.innerHTML = '<b aria-hidden="true">Version</b>'
-      + '<button type="button" role="radio" aria-checked="true" data-v="0" title="The Lab demo (V)">Current</button>'
-      + '<button type="button" role="radio" aria-checked="false" data-v="1" title="The new Topics screen, live (V)">New</button>';
+      + '<button type="button" role="radio" aria-checked="true" data-v="0" title="V1: the Lab demo (V)">V1</button>'
+      + '<button type="button" role="radio" aria-checked="false" data-v="1" title="V2: the new Topics screen, live (V)">V2</button>';
     bar.insertBefore(sw, bar.querySelector('span'));
     const stage = document.createElement('div');
     stage.className = 'cs-vt-stage';
@@ -236,7 +236,7 @@
       frame.src = src;
       stage.prepend(frame);
     };
-    // the Lab demo behind stands still while New shows, and carries on if it was playing when Current comes back
+    // the Lab demo behind stands still while V2 shows, and carries on if it was playing when V1 comes back
     const player = () => { const p = lx && lx._lx; return p && typeof p.sync === 'function' ? p : null; };
     const hold = () => { const p = player(); if (p && p.user) { wasPlaying = !p.done; p.user = false; p.sync(); } };
     const set = v => {
@@ -283,7 +283,7 @@
       if (!mine) return;
       document.body.dispatchEvent(new KeyboardEvent('keydown', { key: m.key, code: m.code, shiftKey: !!m.shiftKey, bubbles: true, cancelable: true }));
     });
-    // open the file as the talk reaches the slide before, so New answers at once; keep the Lab still while New shows
+    // open the file as the talk reaches the slide before, so V2 answers at once; keep the Lab still while V2 shows
     const near = s => s === slide || s === slide.previousElementSibling;
     const warm = () => open().catch(() => {});
     document.addEventListener('deck:render', ({ detail: d }) => {
