@@ -945,3 +945,14 @@ bdi { white-space: nowrap; }
 .drawer .logo-line { width: 112px; }
 @media (max-width: 940px) { .nav.is-solid { --logo-h: 48px; } }
 .voucher:not(:nth-child(3)) .wordmark, .head-card .wordmark { aspect-ratio: 1404 / 898; -webkit-mask-image: url(../logo/jellyfish-on-light.svg); mask-image: url(../logo/jellyfish-on-light.svg); }
+/* The veil over the film (the owner's call, as on Studio Heres): one even black layer, and black rising from the foot */
+.hero .hero__film::before { background:
+  linear-gradient(to top, #000 0%, rgba(0, 0, 0, .86) 14%, rgba(0, 0, 0, .5) 34%, rgba(0, 0, 0, 0) 62%),
+  linear-gradient(180deg, rgba(0, 0, 0, .35) 0, rgba(0, 0, 0, 0) 150px),
+  rgba(0, 0, 0, .46); }
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero .hero__film::before { background:
+    linear-gradient(to top, #000 0%, rgba(0, 0, 0, .88) 24%, rgba(0, 0, 0, .62) 46%, rgba(0, 0, 0, 0) 68%),
+    linear-gradient(180deg, rgba(0, 0, 0, .4) 0, rgba(0, 0, 0, 0) 130px),
+    rgba(0, 0, 0, .24); }
+}
