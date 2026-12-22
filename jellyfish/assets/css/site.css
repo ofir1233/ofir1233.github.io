@@ -869,3 +869,38 @@ bdi { white-space: nowrap; }
 @keyframes jf-push { from { transform: scale(1.12); } }
 @keyframes jf-wipe { from { clip-path: inset(calc(100% + 12px) -12px -12px -12px); } to { clip-path: inset(-12px); } }
 @keyframes jf-zoom { from { transform: scale(1.12); } }
+
+/* Header 2026-12: the matryoshka totem. Over the film the whole totem hangs from the top of the screen, dead centre, with the links
+   on both sides; once the bar turns solid it becomes one line, JELLY (her head) FISH. Both are masks, so they take the bar's colour. */
+.logo-totem, .logo-line { display: block; background: currentColor; }
+.logo-totem { aspect-ratio: 547 / 1468; -webkit-mask: url(../logo/totem.svg) center / contain no-repeat; mask: url(../logo/totem.svg) center / contain no-repeat; }
+.logo-line { aspect-ratio: 1939 / 339; -webkit-mask: url(../logo/line.svg) center / contain no-repeat; mask: url(../logo/line.svg) center / contain no-repeat; }
+.nav .wrap { position: relative; }
+.nav__brand, .nav:not(.is-solid) .nav__brand { visibility: visible; }
+.nav__brand { position: absolute; z-index: 1; left: 50%; top: 0; height: 100%; width: 206px; margin-left: -103px; display: block; color: inherit; }
+.nav__brand > span { position: absolute; left: 50%; transition: opacity .3s, transform .45s cubic-bezier(.2, .7, .2, 1); }
+.nav__brand .logo-line { width: 206px; top: 50%; transform: translate(-50%, -50%); }
+.nav__brand .logo-totem { height: var(--totem, clamp(150px, 31svh, 300px)); top: 18px; transform: translate(-50%, 0); }
+.nav.is-solid .logo-totem { opacity: 0; transform: translate(-50%, -40%); pointer-events: none; }
+.nav:not(.is-solid) .logo-line { opacity: 0; transform: translate(-50%, 0); }
+.nav__links { flex: 1 1 0; gap: clamp(16px, 1.9vw, 34px); }
+.nav__links a { font-size: 16px; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
+.nav__links--start { justify-content: flex-end; padding-inline-end: 132px; }
+.nav__links--end { justify-content: flex-start; padding-inline-start: 132px; }
+.nav__end { position: absolute; inset-inline-end: max(var(--gutter), env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); }
+.nav:not(.is-solid) .nav__end .btn { background: transparent; border-color: currentColor; }
+.nav:not(.is-solid) .nav__end .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+/* the links need room on both sides of the logo: below 1270px the menu button takes over */
+@media (max-width: 1379px) { .nav__links { gap: 15px; } .nav__links a { font-size: 15px; } .nav__links--start { padding-inline-end: 118px; } .nav__links--end { padding-inline-start: 118px; } }
+@media (max-width: 1269px) { .nav__links { display: none; } .menu-btn { display: grid; } .nav__end { inset-inline-start: auto; } }
+@media (max-width: 767px) { .nav { --totem: min(27svh, 232px); } .nav__brand { width: 176px; margin-left: -88px; } .nav__brand .logo-line { width: 176px; } .nav__brand .logo-totem { top: 14px; } }
+.drawer .logo-line { flex: none; width: 176px; align-self: center; margin: -44px 0 26px; }
+.drawer .close { margin-bottom: 0; }
+/* the old lockup is gone from the opening: the totem above it is the logo */
+.hero h1.hero__logo { margin: 0; width: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .site--home .nav__brand { animation: jf-hang 1.1s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
+}
+@keyframes jf-hang { from { transform: translateY(-110%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nav__brand > span { transition: none; } }
+@media print { .nav__brand .logo-totem { display: none; } }
