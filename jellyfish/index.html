@@ -14,7 +14,7 @@
 <meta property="og:description" content="Jellyfish Tattoo, סטודיו לקעקועים ולפירסינג שחוזר לבאר שבע. פיין ליין, בוטני ודוטוורק אורנמנטלי. מיני ג׳ליפיש ב-350 ₪ בכל חמישי. קביעת תור בוואטסאפ.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://ofir1233.github.io/jellyfish/">
-<meta property="og:image" content="https://ofir1233.github.io/jellyfish/assets/img/og.jpg?v=101f6f7b">
+<meta property="og:image" content="https://ofir1233.github.io/jellyfish/assets/img/og.jpg?v=7853db4f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jellyfish Tattoo: יש הרבה מקעקעים. מעט אמנים. לקביעת תור בוואטסאפ">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Heebo:wght@300..600&display=swap">
 <link rel="preload" href="assets/fonts/jellyfish-display/JellyfishDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=da914dff">
+<link rel="stylesheet" href="assets/css/site.css?v=84ce7e99">
 <script>/* Always open at the top (fresh load, reload, reopened tab, back from another site). Only a link between our own pages
    to a #section (aftercare -> index.html#prices) or the back button after leaving through one keeps its place. */
 (function(w,h){try{if("scrollRestoration" in h)h.scrollRestoration="manual"}catch(e){}
@@ -41,7 +41,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;try{left=s&&s.getItem("jf-left");s&&s.removeItem("jf-left")}catch(x){}if(left===location.pathname)return;keep=false;user=false;top();setTimeout(top,50)});
 })(window,history)</script>
 <script>document.documentElement.classList.add("js")</script>
-<script src="assets/js/site.js?v=8ec98170" defer></script>
+<script src="assets/js/site.js?v=5d879b57" defer></script>
 <script src="assets/vendor/gsap/gsap.min.js?v=5e6e6cba" defer></script>
 <script src="assets/vendor/gsap/ScrollTrigger.min.js?v=00a3e5c7" defer></script>
 <script src="assets/js/motion.js?v=135e3430" defer></script>
@@ -93,20 +93,14 @@ w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;t
 </dialog>
 
 <main id="main">
-<!-- HERO: a collage of the studio's real tattoos over the whole screen (the owner's call), under one black veil with black
-     rising from the foot; the drawn headline and the booking button over it -->
+<!-- HERO: the studio film over the whole screen (the owner's call), a warm ink wash on the reading side with paper grain over
+     the film, the parchment lockup and the booking pill over it, painted leaves over its far foot -->
 <header class="hero" id="top">
   <div class="hero__film" aria-hidden="true">
-    <div class="hero__bg collage">
-      <img class="c-mandala" src="assets/img/real/c-mandala.jpg?v=3c182a20" alt="" width="580" height="1170" fetchpriority="high">
-      <img class="c-koi" src="assets/img/real/c-koi.jpg?v=8ee2e360" alt="" width="400" height="640" fetchpriority="high">
-      <img class="c-arm" src="assets/img/real/c-arm.jpg?v=0f5953ed" alt="" width="270" height="420">
-      <img class="c-chest" src="assets/img/real/c-chest.jpg?v=bf4e86b7" alt="" width="600" height="410">
-      <img class="c-sacred" src="assets/img/real/c-sacred.jpg?v=9590e720" alt="" width="350" height="600">
-      <img class="c-buddha" src="assets/img/real/c-buddha.jpg?v=4fe173f0" alt="" width="270" height="560">
-      <img class="c-wave" src="assets/img/real/c-wave.jpg?v=a2b7d8d0" alt="" width="480" height="270">
-      <img class="c-japanese" src="assets/img/real/c-japanese.jpg?v=74bb7287" alt="" width="330" height="930">
-    </div>
+    <video class="hero__bg" poster="assets/video/hero-bg.jpg?v=13692df2" autoplay muted loop playsinline preload="auto">
+      <source src="assets/video/hero-bg-d.mp4?v=6bf5f4f4" type="video/mp4" media="(min-width: 768px)">
+      <source src="assets/video/hero-bg-m.mp4?v=f07b7974" type="video/mp4">
+    </video>
   </div>
   <div class="wrap hero__grid">
     <div class="hero__text">
@@ -125,6 +119,10 @@ w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;t
       </div>
     </div>
   </div>
+  <button class="hero__toggle" id="hero-toggle" type="button" aria-label="עצירת הווידאו">
+    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>
+  </button>
   <!-- the leaves only show from 1000px up: phones get an empty pixel instead of the 220 KB painting -->
   <picture><source media="(max-width: 999px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="orn hero__leaves js-art" src="assets/orn/leaves-br.webp?v=e0b0faae" alt="" aria-hidden="true" width="980" height="980"></picture>
 </header>
