@@ -14,7 +14,7 @@
 <meta property="og:description" content="Jellyfish Tattoo, סטודיו לקעקועים ולפירסינג שחוזר לבאר שבע. פיין ליין, בוטני ודוטוורק אורנמנטלי. מיני ג׳ליפיש ב-350 ₪ בכל חמישי. קביעת תור בוואטסאפ.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://ofir1233.github.io/jellyfish/">
-<meta property="og:image" content="https://ofir1233.github.io/jellyfish/assets/img/og.jpg?v=7853db4f">
+<meta property="og:image" content="https://ofir1233.github.io/jellyfish/assets/img/og.jpg?v=101f6f7b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jellyfish Tattoo: יש הרבה מקעקעים. מעט אמנים. לקביעת תור בוואטסאפ">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Heebo:wght@300..600&display=swap">
 <link rel="preload" href="assets/fonts/jellyfish-display/JellyfishDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=ce4e230d">
+<link rel="stylesheet" href="assets/css/site.css?v=da914dff">
 <script>/* Always open at the top (fresh load, reload, reopened tab, back from another site). Only a link between our own pages
    to a #section (aftercare -> index.html#prices) or the back button after leaving through one keeps its place. */
 (function(w,h){try{if("scrollRestoration" in h)h.scrollRestoration="manual"}catch(e){}
@@ -41,7 +41,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;try{left=s&&s.getItem("jf-left");s&&s.removeItem("jf-left")}catch(x){}if(left===location.pathname)return;keep=false;user=false;top();setTimeout(top,50)});
 })(window,history)</script>
 <script>document.documentElement.classList.add("js")</script>
-<script src="assets/js/site.js?v=5d879b57" defer></script>
+<script src="assets/js/site.js?v=8ec98170" defer></script>
 <script src="assets/vendor/gsap/gsap.min.js?v=5e6e6cba" defer></script>
 <script src="assets/vendor/gsap/ScrollTrigger.min.js?v=00a3e5c7" defer></script>
 <script src="assets/js/motion.js?v=135e3430" defer></script>
@@ -93,14 +93,20 @@ w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;t
 </dialog>
 
 <main id="main">
-<!-- HERO: the studio film over the whole screen (the owner's call), a warm ink wash on the reading side with paper grain over
-     the film, the parchment lockup and the booking pill over it, painted leaves over its far foot -->
+<!-- HERO: a collage of the studio's real tattoos over the whole screen (the owner's call), under one black veil with black
+     rising from the foot; the drawn headline and the booking button over it -->
 <header class="hero" id="top">
   <div class="hero__film" aria-hidden="true">
-    <video class="hero__bg" poster="assets/video/hero-bg.jpg?v=13692df2" autoplay muted loop playsinline preload="auto">
-      <source src="assets/video/hero-bg-d.mp4?v=6bf5f4f4" type="video/mp4" media="(min-width: 768px)">
-      <source src="assets/video/hero-bg-m.mp4?v=f07b7974" type="video/mp4">
-    </video>
+    <div class="hero__bg collage">
+      <img class="c-mandala" src="assets/img/real/c-mandala.jpg?v=3c182a20" alt="" width="580" height="1170" fetchpriority="high">
+      <img class="c-koi" src="assets/img/real/c-koi.jpg?v=8ee2e360" alt="" width="400" height="640" fetchpriority="high">
+      <img class="c-arm" src="assets/img/real/c-arm.jpg?v=0f5953ed" alt="" width="270" height="420">
+      <img class="c-chest" src="assets/img/real/c-chest.jpg?v=bf4e86b7" alt="" width="600" height="410">
+      <img class="c-sacred" src="assets/img/real/c-sacred.jpg?v=9590e720" alt="" width="350" height="600">
+      <img class="c-buddha" src="assets/img/real/c-buddha.jpg?v=4fe173f0" alt="" width="270" height="560">
+      <img class="c-wave" src="assets/img/real/c-wave.jpg?v=a2b7d8d0" alt="" width="480" height="270">
+      <img class="c-japanese" src="assets/img/real/c-japanese.jpg?v=74bb7287" alt="" width="330" height="930">
+    </div>
   </div>
   <div class="wrap hero__grid">
     <div class="hero__text">
@@ -119,10 +125,6 @@ w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;t
       </div>
     </div>
   </div>
-  <button class="hero__toggle" id="hero-toggle" type="button" aria-label="עצירת הווידאו">
-    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>
-    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>
-  </button>
   <!-- the leaves only show from 1000px up: phones get an empty pixel instead of the 220 KB painting -->
   <picture><source media="(max-width: 999px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="orn hero__leaves js-art" src="assets/orn/leaves-br.webp?v=e0b0faae" alt="" aria-hidden="true" width="980" height="980"></picture>
 </header>
@@ -158,6 +160,12 @@ w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;t
         <span class="studio__links"><a class="link-ig" href="eliran.html">לסיפור של אלירן</a><a class="link-ig" href="https://www.instagram.com/jellyfish_tattoo_/" target="_blank" rel="noopener">לעבודות באינסטגרם</a></span>
       </div>
     </div>
+    <div class="studio__photos">
+      <img src="assets/img/real/studio-room.jpg?v=bbe0c455" alt="הסטודיו מבפנים: מיטת הקעקועים, ספה, דלפק וקירות מלאים בציורים" width="1086" height="1448" loading="lazy">
+      <img src="assets/img/real/studio-wall.jpg?v=1edbf251" alt="קיר הסטודיו: מראה מכוסה מדבקות, ציורים ממוסגרים ומסכות עץ" width="900" height="1200" loading="lazy">
+      <img src="assets/img/real/studio-sign.jpg?v=5d67da30" alt="שלט מצויר עם המילה Tattoo ודמות אישה, על הספה בסטודיו" width="900" height="1200" loading="lazy">
+      <img src="assets/img/real/studio-art.jpg?v=ecbb4b93" alt="ציור גדול של דמות עם ניבים ועיני טורקיז על קיר הסטודיו" width="1086" height="724" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -168,17 +176,17 @@ w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;t
     <h2 class="display" id="styles-h">שלושה סגנונות. קו אחד.</h2>
     <div class="styles" tabindex="0" role="region" aria-label="שלושה סגנונות">
       <figure class="style-card">
-        <img class="media" src="assets/img/work-hand-line.jpg?v=11847eb6" alt="קו ונקודה בקו דק על גב כף היד" loading="lazy">
+        <img class="media" src="assets/img/real/work-sacred.jpg?v=c06a2609" alt="מעגלים וקווים דקים בצורת גאומטריה מקודשת על האמה" width="768" height="960" loading="lazy">
         <h3>פיין ליין</h3>
         <p>קו דק ומדויק, שמות, סימנים וצורות קטנות. מתוכנן לגודל שלא מיטשטש עם השנים.</p>
       </figure>
       <figure class="style-card">
         <img class="media" src="assets/img/work-forearm-poppy.jpg?v=80670fd2" alt="פרג בקו דק על האמה" loading="lazy">
         <h3>בוטני</h3>
-        <p>פרחים, ענפים ועלים שזורמים עם קווי הגוף: עצם הבריח, האמה, הקרסול.</p>
+        <p>פרחים, ענפים ועלים שזורמים עם קווי הגוף: עצם הבריח, האמה, הקרסול. <span class="ph">[תמונת המחשה]</span></p>
       </figure>
       <figure class="style-card">
-        <img class="media" src="assets/img/work-ribs-blackwork.jpg?v=a6704907" alt="משיכות שחורות זורמות לאורך הצלעות" loading="lazy">
+        <img class="media" src="assets/img/real/work-mandala.jpg?v=1829d3d9" alt="מנדלה ורצועות של דוגמאות מנקודות על הכתף והזרוע" width="1000" height="1250" loading="lazy">
         <h3>דוטוורק אורנמנטלי</h3>
         <p>עיטורים וצל שבנויים מנקודות, אחת אחרי השנייה. ציר וסימטריה שעובדים עם הגוף.</p>
       </figure>
@@ -187,37 +195,40 @@ w.addEventListener("pageshow",function(e){if(!e.persisted)return;var left=null;t
   </div>
 </section>
 
-<!-- FRESH VS HEALED -->
+<!-- WORK: the studio's own photographs -->
 <section class="band band--paper" id="work" aria-labelledby="work-h" style="padding-top:0">
   <div class="wrap">
-    <div class="kicker"><span lang="en" class="latin muted-on-paper">Fresh. And healed.</span></div>
-    <h2 class="display" id="work-h">טרי. ומחלים.</h2>
-    <p class="lead muted-on-paper" style="margin-bottom:32px">קעקוע נבחן אחרי שהוא מחלים, לא ביום שעשו אותו. לכן אנחנו מראים את שניהם.</p>
-    <p class="draft-note" style="margin:-16px 0 24px">[תמונות המחשה. יוחלפו בעבודות של הסטודיו]</p>
-    <div class="filters" role="group" aria-label="סינון עבודות">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">הכול</button>
-      <button class="chip" type="button" data-filter="healed" aria-pressed="false">מחלים</button>
-      <button class="chip" type="button" data-filter="fresh" aria-pressed="false">טרי</button>
-    </div>
-    <div class="gallery">
-      <figure class="tile" data-kind="healed"><span class="tag">מחלים</span>
-        <img src="assets/img/work-collarbone-branch.jpg?v=c85f4314" alt="ענף זית בקו דק על עצם הבריח" loading="lazy">
-        <figcaption><span>ענף, עצם הבריח</span><span lang="en" class="mono">COLLARBONE</span></figcaption></figure>
-      <figure class="tile" data-kind="fresh"><span class="tag tag--fresh">טרי</span>
-        <img src="assets/img/work-forearm-poppy.jpg?v=80670fd2" alt="פרג בקו דק על האמה" loading="lazy">
-        <figcaption><span>פרג, אמה</span><span lang="en" class="mono">FOREARM</span></figcaption></figure>
-      <figure class="tile" data-kind="healed"><span class="tag">מחלים</span>
-        <img src="assets/img/work-ribs-blackwork.jpg?v=a6704907" alt="משיכות מכחול שחורות על הצלעות" loading="lazy">
-        <figcaption><span>משיכות מכחול, צלעות</span><span lang="en" class="mono">RIBS</span></figcaption></figure>
-      <figure class="tile" data-kind="healed"><span class="tag">מחלים</span>
-        <img src="assets/img/work-ankle-band.jpg?v=59de4ed3" alt="צמיד דק עם סהר סביב הקרסול" loading="lazy">
-        <figcaption><span>צמיד וסהר, קרסול</span><span lang="en" class="mono">ANKLE</span></figcaption></figure>
-      <figure class="tile" data-kind="fresh"><span class="tag tag--fresh">טרי</span>
-        <img src="assets/img/work-hand-line.jpg?v=11847eb6" alt="קו ונקודה על גב כף היד" loading="lazy">
-        <figcaption><span>קו ונקודה, כף יד</span><span lang="en" class="mono">HAND</span></figcaption></figure>
-      <figure class="tile" data-kind="healed"><span class="tag">מחלים</span>
-        <img src="assets/img/work-back-jellyfish.jpg?v=ee2ca9c2" alt="מדוזה בקו דק לאורך הגב" loading="lazy">
-        <figcaption><span>מדוזה, גב</span><span lang="en" class="mono">BACK</span></figcaption></figure>
+    <div class="kicker"><span lang="en" class="latin muted-on-paper">From the studio</span></div>
+    <h2 class="display" id="work-h">עבודות מהסטודיו.</h2>
+    <p class="lead muted-on-paper" style="margin-bottom:32px">שרוולים, כתף, חזה, אמה ורגל. לחיצה על תמונה פותחת אותה בגדול.</p>
+    <div class="gallery gallery--real">
+      <figure class="tile">
+        <img src="assets/img/real/work-japanese-full.jpg?v=e01f8def" alt="שרוול יפני בצבע: דמות בקימונו אדום ודג קוי" width="768" height="960" loading="lazy">
+        <figcaption><span>שרוול יפני בצבע</span><span lang="en" class="mono">SLEEVE</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-mandala.jpg?v=1829d3d9" alt="מנדלה ורצועות של דוגמאות מנקודות על הכתף והזרוע" width="1000" height="1250" loading="lazy">
+        <figcaption><span>מנדלה, כתף וזרוע</span><span lang="en" class="mono">SHOULDER</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-geometric-arm.jpg?v=a8b3b929" alt="שרוול גאומטרי שחור שממשיך אל החזה" width="1000" height="1250" loading="lazy">
+        <figcaption><span>שרוול גאומטרי וחזה</span><span lang="en" class="mono">SLEEVE &amp; CHEST</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-buddha.jpg?v=9c10115f" alt="ראש בודהה עם גלים שחורים לאורך הרגל" width="688" height="860" loading="lazy">
+        <figcaption><span>בודהה, רגל</span><span lang="en" class="mono">LEG</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-koi.jpg?v=061d63f4" alt="דג קוי כתום ועלה אדום על האמה" width="768" height="960" loading="lazy">
+        <figcaption><span>דג קוי, אמה</span><span lang="en" class="mono">FOREARM</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-sacred.jpg?v=c06a2609" alt="מעגלים וקווים דקים בצורת גאומטריה מקודשת על האמה" width="768" height="960" loading="lazy">
+        <figcaption><span>גאומטריה בקו דק, אמה</span><span lang="en" class="mono">FOREARM</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-geometric-chest.jpg?v=747df339" alt="דוגמת כוכבים ופסים שחורים על החזה" width="740" height="925" loading="lazy">
+        <figcaption><span>דוגמת כוכבים, חזה</span><span lang="en" class="mono">CHEST</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-japanese-inner.jpg?v=f34dbd92" alt="גלים בסגנון יפני בצד הפנימי של הזרוע" width="600" height="750" loading="lazy">
+        <figcaption><span>גלים, פנים הזרוע</span><span lang="en" class="mono">INNER ARM</span></figcaption></figure>
+      <figure class="tile">
+        <img src="assets/img/real/work-geometric-side.jpg?v=70604381" alt="שרוול גאומטרי שחור מהצד, ומאזניים וחרב על הצלעות" width="747" height="934" loading="lazy">
+        <figcaption><span>שרוול גאומטרי, מהצד</span><span lang="en" class="mono">SLEEVE</span></figcaption></figure>
     </div>
     <div class="section-cta">
       <a class="btn btn--book js-wa" href="https://wa.me/972525659677"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.3 8.4c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.5.6c.5.9 1.2 1.6 2.1 2.1l.6-.5c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.9-.6.3-1.6.4-3.2-.6-1.4-.9-2.4-2.1-3-3.4-.5-1.2-.4-2.1.2-2.5z" fill="currentColor"/></svg>לקביעת תור בוואטסאפ</a>

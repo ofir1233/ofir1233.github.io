@@ -130,22 +130,12 @@
     mbar.classList.add("is-on"); mbar.removeAttribute("aria-hidden"); mLink.removeAttribute("tabindex");
   }
 
-  /* Hero video: pause control (WCAG 2.2.2), paused for reduced motion */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var vid = document.querySelector(".hero__bg"), tog = document.getElementById("hero-toggle");
-  if (vid && hero) {
-    var setPaused = function (p) { hero.classList.toggle("is-paused", p); if (tog) tog.setAttribute("aria-label", p ? "הפעלת הווידאו" : "עצירת הווידאו"); };
-    if (reduce) { vid.removeAttribute("autoplay"); vid.pause(); setPaused(true); }
-    if (tog) tog.addEventListener("click", function () { if (vid.paused) { vid.play().catch(function () {}); setPaused(false); } else { vid.pause(); setPaused(true); } });
-  }
-
-  /* Hero video: stop decoding while the hero is off screen (battery), unless the visitor paused it */
-  if (vid && hero && "IntersectionObserver" in window) {
+  /* While the hero is on screen the floating booking buttons step aside */
+  if (hero && document.querySelector(".hero__bg") && "IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
       document.documentElement.classList.toggle("hero-on", es[0].isIntersecting);
-      if (hero.classList.contains("is-paused")) return;
-      if (es[0].isIntersecting) vid.play().catch(function () {}); else vid.pause();
     }).observe(hero);
   }
 
