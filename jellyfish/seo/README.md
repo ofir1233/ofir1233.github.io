@@ -34,8 +34,9 @@
 
 ## פתיחה לגוגל
 
-האתר סגור (`"open_to_search": false`). אחרי שיש דומיין וכל הפרטים: ב-`site.json` מעבירים את הכתובת הישנה ל-`old_base_url`,
-כותבים את החדשה ב-`base_url`, מסמנים `true` ובונים. זה מוריד את החסימה מכל הדפים וכותב `sitemap.xml`, `robots.txt` ו-`llms.txt`.
+הכתובת היא jellyfishtattoos.com, מ-Render (שירות jellyfish-tattoo, תיקיית `jellyfish`, עולה לבד עם כל מיזוג ל-main). מי שמגיע לכתובת הישנה ב-github.io עובר לאותו דף בחדשה (`MOVED` ב-`build.py`).
+האתר סגור לגוגל (`"open_to_search": false`). כשכל הפרטים מאושרים
+מסמנים `true` ובונים. זה מוריד את החסימה מכל הדפים וכותב `sitemap.xml`, `robots.txt` ו-`llms.txt`.
 הבנייה מסרבת כל עוד נשאר באתר פרט חסר מסומן.
 
 ## מדידה
