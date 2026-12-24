@@ -40,6 +40,8 @@ DESC_RANGE = (110, 170)
 REQUIRED = ["slug", "kind", "primary_keyword", "title", "description", "h1", "kicker", "crumb", "lead", "summary",
             "image", "whatsapp_text", "button", "sections", "faq", "lastmod"]
 KINDS = ("service", "guide")
+# GitHub Pages still serves this folder at the old address: whoever comes there is sent to the same page at the new one.
+MOVED = '<script>location.hostname==="ofir1233.github.io"&&location.replace("%s"+location.pathname.replace(/^\\/jellyfish\\/?/,"")+location.search+location.hash)</script><!-- moved -->\n' % BASE
 
 # ---------------------------------------------------------------- text helpers
 
@@ -553,6 +555,9 @@ def update_pages(pages):
         new = re.sub(r"  <!-- seo:pages -->.*?<!-- /seo:pages -->\n", "", src, flags=re.S)
         new = new.replace('  <div class="wrap footer__base', row + '  <div class="wrap footer__base', 1)
         new = new.replace(SITE.get("old_base_url") or BASE, BASE)
+        new = re.sub(r"<script>[^\n]*</script><!-- moved -->\n", "", new)
+        if SITE.get("old_base_url"):
+            new = new.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + MOVED, 1)
         new = re.sub(r'<meta name="robots" content="[^"]*">',
                      f'<meta name="robots" content="{"index, follow, max-image-preview:large" if OPEN and f.name != "404.html" else "noindex"}">', new)
         if new != src:
