@@ -47,6 +47,27 @@
     document.documentElement.style.setProperty("--on-accent", "#FFFFFF");
   }
 
+  /* Our own visits are never measured: a device opened once with ?jelly-us=1 stays marked (?jelly-us=0 undoes it),
+     and so are automated browsers and a preview on a computer. Never send that link to a customer. */
+  if (params.get("jelly-us") === "1") set("localStorage", "jf-us", "1");
+  if (params.get("jelly-us") === "0") { try { localStorage.removeItem("jf-us"); } catch (e) {} }
+  var OURS = get("localStorage", "jf-us") === "1" || navigator.webdriver || /^(localhost|127\.|\[::1\]|$)/.test(location.hostname);
+
+  /* Where on the page a click came from; the names are translated in the studio's dashboard */
+  function placeOf(el) {
+    if (el.closest(".wa")) return "floating_button";
+    if (el.closest(".mbar")) return "phone_bar";
+    if (el.closest(".drawer")) return "menu";
+    if (el.closest(".nav")) return "header";
+    if (el.closest(".footer")) return "footer";
+    if (el.closest(".nl, .nlbar")) return "popup";
+    if (el.closest(".lb")) return "photo";
+    if (el.closest(".closer")) return "closer";
+    if (el.closest(".page-head, .hero")) return "top";
+    var part = el.closest("section[id]");
+    return part ? part.id : document.querySelector(".site--guide") ? "guide" : "page";
+  }
+
   /* Analytics, only after consent and only when IDs are set */
   function track(name, data) {
     try { if (window.gtag) window.gtag("event", name, data || {}); } catch (e) {}
@@ -65,7 +86,7 @@
       window.fbq("init", META_PIXEL_ID); window.fbq("track", "PageView");
     }
   }
-  if (GA4_ID || META_PIXEL_ID) {
+  if (!OURS && (GA4_ID || META_PIXEL_ID)) {
     var consent = get("localStorage", "jf-consent");
     if (consent === "yes") loadAnalytics();
     else if (consent !== "no") {
@@ -78,23 +99,40 @@
   }
 
   /* WhatsApp links */
+  var heard = "";                 // the answer to "how did you hear about us", added to every message once chosen
   function textFor(key, extra) {
     if (key === "mini" && (src === "ad" || src === "qr")) return TEXTS[src] + (extra || "");
+    if (heard && key !== "heal" && key !== "jobs") return (TEXTS.hasOwnProperty(key) ? TEXTS[key] : TEXTS.site) + (extra || "") + "\nשמעתי עליכם דרך: " + heard;
     var tag = SRC_TAG[src] && key !== "heal" && key !== "jobs" ? " · " + SRC_TAG[src] : "";
     if (key && key !== "site" && TEXTS.hasOwnProperty(key)) return TEXTS[key] + (extra || "") + tag;
     return (SRC_TAG[src] ? TEXTS[src] : TEXTS.site) + (extra || "");
   }
   function waLink(text) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
-  document.querySelectorAll(".js-wa").forEach(function (a) {
-    if (!WHATSAPP) return;
-    a.href = waLink(textFor(a.getAttribute("data-wa"), a.getAttribute("data-wa-extra")));
-    a.target = "_blank"; a.rel = "noopener";
+  function fillLinks() {
+    document.querySelectorAll(".js-wa:not([data-wa-set])").forEach(function (a) {
+      if (!WHATSAPP) return;
+      /* data-wa-text: a page's own opening words (service pages and guides); data-wa: one of the ready texts above */
+      var own = a.getAttribute("data-wa-text");
+      a.href = waLink(own ? HI + own + (heard ? "\nשמעתי עליכם דרך: " + heard : SRC_TAG[src] ? " · " + SRC_TAG[src] : "") : textFor(a.getAttribute("data-wa"), a.getAttribute("data-wa-extra")));
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+  fillLinks();
+  document.querySelectorAll('input[name="heard-from"]').forEach(function (i) {
+    i.addEventListener("change", function () { heard = i.value; fillLinks(); track("heard_about_us", { heard_from: heard }); });
   });
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest(".js-wa");
+    var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
-    set("sessionStorage", "jf-wa", "1");
-    track("whatsapp_click", { kind: a.getAttribute("data-wa") || "site", source: src || "direct" });
+    var where = { link_location: placeOf(a) };
+    if (a.classList.contains("js-wa")) {
+      set("sessionStorage", "jf-wa", "1");
+      where.kind = a.getAttribute("data-wa") || "site"; where.came_from = src || "none"; where.heard_from = heard || "not_answered";
+      track("whatsapp_click", where);
+    } else if (/^tel:/.test(a.getAttribute("href"))) track("phone_click", where);
+    else if (/waze\.com|google\.com\/maps/.test(a.href)) track("directions_click", where);
+    else if (/instagram\.com/.test(a.href)) track("instagram_click", where);
+    /* the credit in the foot (Nona Studio) is not an enquiry to the studio, so it is not counted */
   });
 
   /* Time-boxed blocks: data-until="YYYY-MM-DD" disappears on that day, data-from appears on it (Israel time) */
@@ -125,7 +163,9 @@
       var words = [].slice.call(pageBtn.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join("").trim();
       [].slice.call(mLink.childNodes).forEach(function (n) { if (n.nodeType === 3) mLink.removeChild(n); });
       var mText = document.createElement("span"); mText.textContent = words; mLink.appendChild(mText);
-      mLink.href = pageBtn.href; mLink.setAttribute("data-wa", pageBtn.getAttribute("data-wa") || "site");
+      mLink.setAttribute("data-wa", pageBtn.getAttribute("data-wa") || "site");
+      ["data-wa-extra", "data-wa-text"].forEach(function (k) { if (pageBtn.hasAttribute(k)) mLink.setAttribute(k, pageBtn.getAttribute(k)); });
+      fillLinks();
     }
     mbar.classList.add("is-on"); mbar.removeAttribute("aria-hidden"); mLink.removeAttribute("tabindex");
   }
@@ -244,7 +284,7 @@
         window.open(signup, "_blank", "noopener");
       }
       set("localStorage", "jf-nl-joined", "1");
-      track("sign_up", { method: "list" });
+      track("newsletter_signup", { link_location: "popup" });
       try { if (window.fbq) window.fbq("track", "Lead", { content_name: "list" }); } catch (x) {}
       form.hidden = true; done.hidden = false;
       if (!LIST_ENDPOINT) {
@@ -255,7 +295,7 @@
         if (dp) dp.textContent = "שלחו את ההודעה שנפתחה בוואטסאפ, ואתם ברשימה. דף הפלאש הבא יגיע אליכם 24 שעות לפני כולם.";
         /* the button resends exactly that sign-up message, in case the WhatsApp tab was blocked or closed */
         var cta = done.querySelector(".js-wa");
-        if (cta && signup) { cta.href = signup; cta.setAttribute("data-wa", "list"); cta.lastChild.textContent = "לשליחת ההודעה בוואטסאפ"; }
+        if (cta && signup) { cta.href = signup; cta.setAttribute("data-wa", "list"); cta.setAttribute("data-wa-set", ""); cta.lastChild.textContent = "לשליחת ההודעה בוואטסאפ"; }
       }
       done.focus();
     });
