@@ -1009,6 +1009,26 @@ bdi { white-space: nowrap; }
 .facts--he dt { font-family: var(--font-text); font-size: 15px; letter-spacing: 0; text-transform: none; direction: inherit; text-align: start; }
 .guide__short .facts div { border-color: var(--line); }
 .guide__short .facts dt { color: var(--clay-deep); }
+.tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 17px; line-height: 1.45; }
+.tbl th, .tbl td { text-align: start; vertical-align: top; padding: 14px 0; padding-inline-end: 20px; border-bottom: 1px solid var(--line); }
+.tbl th { font-weight: 500; }
+.tbl thead th, .tbl thead td { border-bottom-color: var(--ink); font-size: 15px; color: var(--clay-deep); padding-top: 0; }
+.prose ol { padding-inline-start: 24px; display: grid; gap: 10px; }
+.prose ol li::marker { color: var(--clay-deep); font-weight: 500; }
+@media (max-width: 600px) { .tbl table { font-size: 15px; } .tbl th, .tbl td { padding-inline-end: 12px; } }
+/* "What people look for with us", home page */
+.find { margin: 40px 0 0; border-top: 1px solid var(--ink); }
+.find > div { display: grid; grid-template-columns: 200px 1fr; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid rgba(33, 28, 24, .22); align-items: baseline; }
+.find dt { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.1; }
+.find dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 28px; }
+.find a { display: inline-block; padding-block: 8px; font-size: 18px; text-underline-offset: 5px; text-decoration-color: var(--coral); text-decoration-thickness: 1px; }
+@media (max-width: 700px) { .find > div { grid-template-columns: 1fr; } }
 .footer__pages ul { list-style: none; margin: 0; padding: 24px 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; }
 .footer__pages a { display: inline-block; padding-block: 8px; text-decoration: none; }
 .footer__pages a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 4px; }
+/* The English page reads left to right */
+html[lang="en"] .guide__more a::after { content: "→"; content: "→" / ""; }
+html[lang="en"] .wa { inset-inline: auto 24px; }
+/* The cookie question waits until the opening has scrolled away: on a phone it covered the booking button */
+html.hero-on .site--home .consent { display: none; }

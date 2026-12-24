@@ -5,11 +5,12 @@
 
   /* ===== Settings ===== */
   var WHATSAPP = "972525659677";  // wa.me format: 972 + number without the leading 0 (052-5659677)
-  var GA4_ID = "";                // [GA4 measurement ID, e.g. G-XXXXXXX]. Empty = no analytics, no consent bar
+  var GA4_ID = "G-ZZWKHKSN3L";    // GA4 property "Jellyfish Tattoo". Empty = no analytics, no consent bar
   var META_PIXEL_ID = "";         // [Meta Pixel ID]. Empty = no pixel
   var LIST_ENDPOINT = "";         // [mailing tool form URL, e.g. Brevo or Mailchimp]. Empty = sign-ups arrive as a WhatsApp message
 
   /* Ready-made WhatsApp texts. The first words tell the studio where each lead came from. */
+  var EN = document.documentElement.lang === "en";
   var HI = "היי Jellyfish 🪼 ";
   var TEXTS = {
     site: HI + "אשמח לקבוע קעקוע",
@@ -91,8 +92,8 @@
     if (consent === "yes") loadAnalytics();
     else if (consent !== "no") {
       var bar = document.createElement("div");
-      bar.className = "consent"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "עוגיות");
-      bar.innerHTML = '<p>אנחנו משתמשים בעוגיות כדי לדעת אילו פרסומים מביאים אנשים לסטודיו. <a href="privacy.html">פרטים</a></p><button class="btn btn--book" type="button" data-c="yes">אישור</button><button class="btn btn--ghost" type="button" data-c="no" style="color:inherit;border-color:currentColor">לא, תודה</button>';
+      bar.className = "consent"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", EN ? "Cookies" : "עוגיות");
+      bar.innerHTML = EN ? '<p>We use cookies to see which posts bring people to the studio. <a href="privacy.html">Details (in Hebrew)</a></p><button class="btn btn--book" type="button" data-c="yes">OK</button><button class="btn btn--ghost" type="button" data-c="no" style="color:inherit;border-color:currentColor">No, thanks</button>' : '<p>אנחנו משתמשים בעוגיות כדי לדעת אילו פרסומים מביאים אנשים לסטודיו. <a href="privacy.html">פרטים</a></p><button class="btn btn--book" type="button" data-c="yes">אישור</button><button class="btn btn--ghost" type="button" data-c="no" style="color:inherit;border-color:currentColor">לא, תודה</button>';
       bar.addEventListener("click", function (e) { var c = e.target.getAttribute("data-c"); if (!c) return; set("localStorage", "jf-consent", c); if (c === "yes") loadAnalytics(); bar.remove(); });
       (document.querySelector(".site") || document.body).appendChild(bar);
     }
@@ -113,7 +114,7 @@
       if (!WHATSAPP) return;
       /* data-wa-text: a page's own opening words (service pages and guides); data-wa: one of the ready texts above */
       var own = a.getAttribute("data-wa-text");
-      a.href = waLink(own ? HI + own + (heard ? "\nשמעתי עליכם דרך: " + heard : SRC_TAG[src] ? " · " + SRC_TAG[src] : "") : textFor(a.getAttribute("data-wa"), a.getAttribute("data-wa-extra")));
+      a.href = waLink(own ? (EN ? "Hi Jellyfish 🪼 " : HI) + own + (EN ? "" : heard ? "\nשמעתי עליכם דרך: " + heard : SRC_TAG[src] ? " · " + SRC_TAG[src] : "") : textFor(a.getAttribute("data-wa"), a.getAttribute("data-wa-extra")));
       a.target = "_blank"; a.rel = "noopener";
     });
   }
