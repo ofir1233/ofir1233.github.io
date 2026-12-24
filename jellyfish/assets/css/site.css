@@ -365,9 +365,9 @@ html:not(.js) .menu-btn { display: none; }
 .mini-photo { justify-self: center; width: min(100%, 440px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--arch); outline: 1px solid var(--ink); outline-offset: 10px; }
 .mini-more { margin: 24px 0 0; color: var(--graphite); font-size: 16px; }
 .band--blush .muted-on-ink, .band--blush .lead { color: var(--ink); }
-#mini { overflow: clip; }
-#mini .orn-mandala { z-index: 0; width: 760px; right: auto; left: -260px; bottom: -300px; --o: .35; opacity: .35; background: var(--coral); }
-#mini .wrap { position: relative; z-index: 1; }
+#small { overflow: clip; }
+#small .orn-mandala { z-index: 0; width: 760px; right: auto; left: -260px; bottom: -300px; --o: .35; opacity: .35; background: var(--coral); }
+#small .wrap { position: relative; z-index: 1; }
 
 /* Prices + policy */
 .pp { display: grid; gap: 64px; }
@@ -1033,3 +1033,17 @@ html[lang="en"] .guide__more a::after { content: "→"; content: "→" / ""; }
 html[lang="en"] .wa { inset-inline: auto 24px; }
 /* The cookie question waits until the opening has scrolled away: on a phone it covered the booking button */
 html.hero-on .site--home .consent { display: none; }
+
+/* Styles: who works in what, under the three photographs */
+.styles-more { display: grid; gap: 0 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 48px; }
+.styles-more p { margin: 0; padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.styles-more b { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.1; }
+.style-card h3 a, .styles-more a { color: inherit; text-decoration-color: var(--coral); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+/* The studio's score on Google, with the month it was read */
+.score { display: flex; align-items: center; gap: 28px; margin: 0 0 8px; }
+.score b { font-family: var(--font-display-ink); font-weight: 700; font-size: clamp(96px, 12vw, 176px); line-height: .82; font-variant-numeric: tabular-nums; }
+.score span { font-size: clamp(20px, 2vw, 26px); line-height: 1.4; max-width: 14em; }
+.score small { display: block; font-size: 15px; color: var(--mist); margin-top: 6px; }
+.voucher__amount--word { font-size: clamp(60px, 6vw, 92px); }
+.prices td { font-family: var(--font-text); font-weight: 400; font-size: 16px; }
+#quote .pp__h { position: static; margin: 0 0 16px; }

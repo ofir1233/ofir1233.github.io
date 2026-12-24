@@ -281,7 +281,7 @@
         fetch(LIST_ENDPOINT, { method: "POST", mode: "no-cors", body: d }).catch(function () {});
       } else if (WHATSAPP) {
         /* No mailing tool connected yet: the sign-up arrives as a WhatsApp message to the studio */
-        var signup = waLink(TEXTS.list + "\nשם: " + name + "\nמייל: " + email + (tel ? "\nטלפון: " + tel : "") + "\nהסכמה: סימנתי באתר ״אשמח לקבל מ-Jellyfish Tattoo עדכונים על דפי פלאש ותורים פנויים. אפשר להסיר בכל רגע.״");
+        var signup = waLink(TEXTS.list + "\nשם: " + name + "\nמייל: " + email + (tel ? "\nטלפון: " + tel : "") + "\nהסכמה: סימנתי באתר ״אשמח לקבל מ-Jellyfish Tattoo עדכונים על עיצובים חדשים ותורים פנויים. אפשר להסיר בכל רגע.״");
         window.open(signup, "_blank", "noopener");
       }
       set("localStorage", "jf-nl-joined", "1");
@@ -293,7 +293,7 @@
         var dl = done.querySelector(".latin"), dh = done.querySelector("h2"), dp = done.querySelector("p");
         if (dl) dl.textContent = "One more step";
         if (dh) dh.textContent = "עוד צעד אחד.";
-        if (dp) dp.textContent = "שלחו את ההודעה שנפתחה בוואטסאפ, ואתם ברשימה. דף הפלאש הבא יגיע אליכם 24 שעות לפני כולם.";
+        if (dp) dp.textContent = "שלחו את ההודעה שנפתחה בוואטסאפ, ואתם ברשימה. נכתוב לכם כשיהיה משהו חדש.";
         /* the button resends exactly that sign-up message, in case the WhatsApp tab was blocked or closed */
         var cta = done.querySelector(".js-wa");
         if (cta && signup) { cta.href = signup; cta.setAttribute("data-wa", "list"); cta.setAttribute("data-wa-set", ""); cta.lastChild.textContent = "לשליחת ההודעה בוואטסאפ"; }

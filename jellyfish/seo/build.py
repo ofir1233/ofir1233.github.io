@@ -536,7 +536,7 @@ def strings(x):
 
 def link_names(pages):
     names = {h["path"]: h["name"] for h in SITE["handmade_pages"]}
-    names.update({"./#mini": "מיני חמישי", "./#prices": "מחירים", "./#work": "עבודות מהסטודיו", "./#piercing": "פירסינג", "./#artists": "האמנים"})
+    names.update({"./#styles": "סגנונות", "./#book": "איך קובעים", "./#work": "עבודות מהסטודיו", "./#piercing": "פירסינג", "./#artists": "האמנים"})
     names.update({p["slug"] + ".html": p["crumb"] for p in pages})
     return names
 
