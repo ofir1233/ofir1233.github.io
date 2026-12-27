@@ -925,6 +925,8 @@ bdi { white-space: nowrap; }
   .hero .hero__toggle { left: 20px; bottom: 20px; }
   .mbar { transition: transform .35s cubic-bezier(.2, .7, .2, 1), visibility .35s; }
   html.hero-on .site--home .mbar { transform: translateY(100%); visibility: hidden; }
+  /* the list bar waits below too, so it never lies on the two buttons of the opening */
+  html.hero-on .site--home .nlbar { opacity: 0; visibility: hidden; }
 }
 @media (max-width: 999px) and (min-width: 768px) { .hero { align-items: center; } }
 @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
@@ -933,7 +935,8 @@ bdi { white-space: nowrap; }
 /* The phone film is made for a tall screen: the tattoo above, a dark calm room below, and the words stand in the calm */
 @media (max-width: 767px) and (orientation: portrait) {
   .hero { align-items: end; }
-  .hero .hero__grid { padding-block: 8px 76px; }
+  /* room to breathe under the words, more of it the taller the phone */
+  .hero .hero__grid { padding-block: 8px clamp(76px, 17svh, 230px); }
   .hero .hero__bg { object-position: 12% 50%; }
   .hero .hero__film::before { background: linear-gradient(180deg, rgba(21, 19, 18, .5) 0, rgba(21, 19, 18, 0) 130px), linear-gradient(180deg, rgba(21, 19, 18, 0) 34%, rgba(21, 19, 18, .72) 56%, rgba(21, 19, 18, .82) 100%); }
 }
@@ -951,9 +954,9 @@ bdi { white-space: nowrap; }
   rgba(0, 0, 0, .46); }
 @media (max-width: 767px) and (orientation: portrait) {
   .hero .hero__film::before { background:
-    linear-gradient(to top, #000 0%, rgba(0, 0, 0, .88) 24%, rgba(0, 0, 0, .62) 46%, rgba(0, 0, 0, 0) 68%),
+    linear-gradient(to top, #000 0%, #000 12%, rgba(0, 0, 0, .94) 24%, rgba(0, 0, 0, .82) 38%, rgba(0, 0, 0, .62) 52%, rgba(0, 0, 0, .36) 66%, rgba(0, 0, 0, .14) 79%, rgba(0, 0, 0, 0) 92%),
     linear-gradient(180deg, rgba(0, 0, 0, .4) 0, rgba(0, 0, 0, 0) 130px),
-    rgba(0, 0, 0, .24); }
+    rgba(0, 0, 0, .16); }
 }
 /* The studio's own film is upright: on a wide screen show its upper part, where the tattoo is, and keep the small line clear over the skin */
 @media (min-width: 768px) { .hero .hero__bg { object-position: 50% 32%; } }
