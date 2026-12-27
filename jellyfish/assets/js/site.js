@@ -52,7 +52,8 @@
      and so are automated browsers and a preview on a computer. Never send that link to a customer. */
   if (params.get("jelly-us") === "1") set("localStorage", "jf-us", "1");
   if (params.get("jelly-us") === "0") { try { localStorage.removeItem("jf-us"); } catch (e) {} }
-  var OURS = get("localStorage", "jf-us") === "1" || navigator.webdriver || /^(localhost|127\.|\[::1\]|$)/.test(location.hostname);
+  /* ?embed=nona is this page shown inside Nona Studio's work page (nona-studios.com/work/jellyfish/): not a visit, so no cookie bar */
+  var OURS = get("localStorage", "jf-us") === "1" || params.get("embed") === "nona" || navigator.webdriver || /^(localhost|127\.|\[::1\]|$)/.test(location.hostname);
 
   /* Where on the page a click came from; the names are translated in the studio's dashboard */
   function placeOf(el) {
